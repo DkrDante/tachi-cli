@@ -45,6 +45,7 @@ class MangaDex(Source):
     def popular(self, page: int = 1) -> list[Manga]:
         return self._list({"offset": str((page - 1) * 20), "order[followedCount]": "desc"})
 
+    API_IMAGE_HOSTS = ("uploads.mangadex.org",)
     SORTS = [("followedCount", "Popular"), ("latestUploadedChapter", "Latest updates"), ("createdAt", "Newest"),
              ("rating", "Top rated"), ("title", "A–Z")]
 

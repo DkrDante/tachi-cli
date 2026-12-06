@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --group dev
+      - run: uv run pytest -q
+      - name: Check the web app's scripts parse
+        run: |
+          for f in src/tachi/web/static/index.html src/tachi/reader/static/reader.html; do
+            python3 -c "import re,sys; print(re.findall(r'<script>(.*?)</script>', open(sys.argv[1]).read(), re.S)[-1])" "$f" > /tmp/app.js
+            node --check /tmp/app.js
+          done
+          node --check src/tachi/web/static/sw.js

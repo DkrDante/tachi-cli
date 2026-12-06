@@ -1,5 +1,9 @@
 # tachi
 
+[![tests](https://github.com/DkrDante/tachi-cli/actions/workflows/test.yml/badge.svg)](https://github.com/DkrDante/tachi-cli/actions/workflows/test.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-1a1b1f)
+[![MIT](https://img.shields.io/badge/license-MIT-1a1b1f)](LICENSE)
+
 Read manga, manhwa and manhua from about 350 sites, from your terminal or your phone.
 One small Python server, a CLI, and a web app you can add to your iPhone's home screen.
 Your library, history and reading position stay on your own computer.
@@ -44,8 +48,9 @@ implementation drives hundreds of sites.
 | MangaDex | 13 languages | Public API |
 | Asura Scans | 1 | API and Astro page data; rebuilds tile-shuffled images |
 | Flame Comics, Weeb Central, MangaPill, TCB Scans, MangaKatana | 5 | Ported by hand |
+| WEBTOONS (Originals and Canvas) | 1 | HTML listings and the mobile site's episode API |
 
-The hand-ported sources are all English, and together with MangaDex, Toonily and ManhuaPlus
+The hand-ported sources are all English, and the first five, together with MangaDex, Toonily and ManhuaPlus
 they make up the default search set.
 
 ## Install
@@ -99,6 +104,9 @@ The app has five tabs:
   sites to search.
 
 Going back from a title to Search or Browse restores the page as you left it, scroll position included.
+On a wide screen the tabs move into a sidebar:
+
+![tachi on a desktop browser](docs/screenshots/desktop.png)
 
 <table>
 <tr>
@@ -109,7 +117,7 @@ Going back from a title to Search or Browse restores the page as you left it, sc
 </table>
 
 A title's page shows the summary, genres, status, type and author, how much you've read, and one button that does
-the right thing: *Continue Chapter 175, p.12*, *Read Chapter 177* after you finish one, or *Start*. The chapter list
+the right thing: *Continue ch. 175*, *Read ch. 177* after you finish one, or *Start ch. 1*. The chapter list
 can jump to your chapter, hide read chapters and flip the order. The menu next to a chapter marks it (or it and
 everything before it) read or unread, or downloads it.
 
@@ -185,6 +193,7 @@ tachi history
 tachi sources --lang en --grep scans        # list sources
 tachi config --default-sources mangadex,toonily,manhuaplus
 tachi update-sources                        # refresh the list from keiyoushi (needs git)
+tachi doctor                                # check which sources work right now
 ```
 
 When you pick a chapter, tachi starts a local reader at `http://127.0.0.1:<port>`:
@@ -235,11 +244,22 @@ tachi's own data folder (`~/.local/share/tachi`), which the CLI and the phone ap
 ## What works and what doesn't
 
 The last sweep tested every English theme source (popular, then chapters, then pages): **78 of 110 work end to end**.
+Sites change all the time, so check for yourself:
+
+```bash
+tachi doctor                       # every English source
+tachi doctor --theme madara        # one theme
+tachi doctor -s asurascans -s webtoons --json report.json
+```
+
+It walks each source the way you would (popular list, a title's chapters, a chapter's pages, the first image)
+and reports the step where it broke and why.
+
 
 - **Cloudflare-protected sites (about 14%) fail.** Tachimanga solves Cloudflare challenges in a WebView; tachi
   doesn't try to get around them.
-- **MangaDex covers** currently come back as a browser check from MangaDex's image CDN, so MangaDex titles show a
-  placeholder cover. Chapters still load.
+- **WEBTOONS** follows keiyoushi's current extension, but it hasn't been tested against the live site yet.
+  Motion comics (animated episodes) aren't supported.
 - **Some sites are dead or have heavily customised markup**, which the real extension handles in custom Kotlin code.
 - **Most fully custom extensions still need porting by hand** (Webtoons, for example). See
   `sources/custom_en.py`: subclass `Source` and implement `search`, `popular`, `chapters` and `pages`.
@@ -254,7 +274,8 @@ uv run python src/tachi/gen_sources.py [path/to/extensions-source]   # rebuild t
 
 | Path | What's there |
 |---|---|
-| `src/tachi/sources/` | theme ports and the source registry |
+| `src/tachi/sources/` | theme ports, hand-ported sites and the source registry |
+| `src/tachi/doctor.py` | `tachi doctor`: end-to-end source checks |
 | `src/tachi/gen_sources.py` | turns keiyoushi's extensions into `data/sources.json` |
 | `src/tachi/web/` | the phone/desktop app: server, TLS, `static/index.html` |
 | `src/tachi/reader/` | the CLI's local reader |
@@ -264,4 +285,4 @@ uv run python src/tachi/gen_sources.py [path/to/extensions-source]   # rebuild t
 tachi is not affiliated with Tachiyomi, Mihon, Tachimanga, keiyoushi or any of the sites it reads from.
 Screenshots show cover art from Asura Scans; it belongs to its creators.
 
-MIT licensed.
+[MIT licensed](LICENSE).

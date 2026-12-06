@@ -3,7 +3,7 @@
 // - Downloaded chapters (their page list and images) live in the "dl" cache, written by the app.
 // - Library, title and chapter data are network-first, falling back to the last copy seen.
 // Cache keys never include the access key, so a new link or device doesn't break them.
-const SHELL = "shell-v2", API = "api-v1", COVERS = "covers-v1", DL = "dl";
+const SHELL = "shell-v3", API = "api-v1", COVERS = "covers-v2", DL = "dl";
 const SHELL_FILES = ["/", "/manifest.webmanifest", "/icon.svg", "/apple-touch-icon.png"];
 const API_CACHED = ["/api/home", "/api/manga", "/api/chapter", "/api/feed", "/api/bookmarks", "/api/details"];
 
@@ -22,7 +22,7 @@ self.addEventListener("install", e => {
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(k => k.startsWith("shell-") && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+    keys.filter(k => (k.startsWith("shell-") && k !== SHELL) || (k.startsWith("covers-") && k !== COVERS)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 const offlineJson = () => new Response(JSON.stringify({ error: "offline", offline: true }),

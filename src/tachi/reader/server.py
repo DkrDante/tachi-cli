@@ -72,8 +72,10 @@ class ReaderSession:
             return path.read_bytes(), meta.read_text()
         headers = {"Referer": page.referer or self.source.base_url + "/",
                    "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8"}
-        r = http.get(page.image_url, headers=headers)
+        r = http.get(page.image_url, headers=headers, api=self.source.api_images(page.image_url))
         ctype = r.headers.get("content-type", "")
+        if ctype.startswith(("text/", "application/json")):  # a bot check instead of the picture: don't cache it
+            raise http.HttpError(f"GET {page.image_url}: got {ctype.split(';')[0]}, not an image")
         if not ctype.startswith("image/"):  # some CDNs send application/octet-stream
             ctype = mimetypes.guess_type(page.image_url.split("?")[0])[0] or "image/jpeg"
         body, ctype = self.source.process_image(page, r.content, ctype)

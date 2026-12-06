@@ -180,7 +180,7 @@ class App:
                 pass
         self._pool.submit(run)
 
-    def _fetch_cached(self, cache_id: str, url: str, referer: str, transform=None) -> tuple[bytes, str]:
+    def _fetch_cached(self, cache_id: str, url: str, referer: str, transform=None, api: bool = False) -> tuple[bytes, str]:
         path = Path(self._cache.name) / hashlib.sha1(cache_id.encode()).hexdigest()
         meta = path.with_suffix(".type")
         if path.exists() and meta.exists():
@@ -190,8 +190,11 @@ class App:
                 return body, meta.read_text()
             except OSError:  # trimmed meanwhile: fetch again
                 pass
-        r = http.get(url, headers={"Referer": referer, "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"})
+        r = http.get(url, headers={"Referer": referer, "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"}, api=api)
         ctype = r.headers.get("content-type", "")
+        if ctype.startswith(("text/", "application/json")):
+            # a bot check or error page instead of the picture: don't cache it, let the app show a placeholder
+            raise http.HttpError(f"GET {url}: got {ctype.split(';')[0]}, not an image")
         if not ctype.startswith("image/"):
             ctype = mimetypes.guess_type(url.split("?")[0])[0] or "image/jpeg"
         body = r.content
@@ -234,10 +237,10 @@ class App:
             src, pages = self._pages[key]
         page = pages[i]
         return self._fetch_cached(f"page\n{page.image_url}", page.image_url, page.referer or src.base_url + "/",
-                                  lambda b, c: src.process_image(page, b, c))
+                                  lambda b, c: src.process_image(page, b, c), api=src.api_images(page.image_url))
 
     def cover(self, src: Source, url: str) -> tuple[bytes, str]:
-        return self._fetch_cached(f"cover\n{url}", url, src.base_url + "/")
+        return self._fetch_cached(f"cover\n{url}", url, src.base_url + "/", api=src.api_images(url))
 
     def close(self):
         self._pool.shutdown(wait=False, cancel_futures=True)
@@ -468,7 +471,7 @@ def make_handler(app: App, key: str):
                     "tracking": sorted((entry or {}).get("tracking", {})),
                     "history": {**{k: v for k, v in hist.items() if k != "read"}, "done": entry_done(hist)} if hist else None,
                     "bookmarks": [b for b in bookmarks.load() if b["manga_url"] in urls],
-                    "chapters": [{"url": c.url, "name": c.name, "date": c.date, "read": c.url in read} for c in chapters],
+                    "chapters": [{"url": c.url, "name": c.name, "date": c.date, "number": c.number, "read": c.url in read} for c in chapters],
                 })
             if path == "/api/chapter":
                 src = self._source(one("src"))

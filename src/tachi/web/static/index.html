@@ -26,9 +26,9 @@
   [data-theme="forest"] { --bg: #0d1411; --bg2: #131c18; --panel: rgba(13,20,17,.92); --line: #22322b; --ctl: #1a2620; --ph: #15201b; --dim: #8aa197; --accent: #6fd08c; }
   [data-theme="rose"]   { --bg: #170f12; --bg2: #20151a; --panel: rgba(23,15,18,.92); --line: #3a252d; --ctl: #2a1b21; --ph: #22161b; --dim: #b0939c; --accent: #f27fa5; }
   [data-theme="sepia"] { --tone: rgba(59,47,30,.12); --bg: #f1e7d0; --bg2: #e9dcbf; --panel: rgba(236,225,199,.94); --line: #d6c7a6; --ctl: #e4d6b6;
-                         --fg: #3b2f1e; --dim: #7a6a50; --accent: #a0522d; --ph: #e6d9bb; --on-accent: #fff; }
+                         --fg: #3b2f1e; --dim: #7a6a50; --accent: #8a5d00; --ph: #e6d9bb; --on-accent: #fff; }
   [data-theme="light"] { --tone: rgba(27,27,31,.10); --bg: #f7f7f8; --bg2: #ffffff; --panel: rgba(255,255,255,.94); --line: #e3e3e6; --ctl: #efeff1;
-                         --fg: #1b1b1f; --dim: #6b6b72; --accent: #c2410c; --ph: #ececee; --on-accent: #fff; }
+                         --fg: #1b1b1f; --dim: #6b6b72; --accent: #946800; --ph: #ececee; --on-accent: #fff; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: var(--bg); color: var(--fg);
     font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; font-feature-settings: "tnum" 0; }
@@ -56,6 +56,7 @@
   header.top h1 { font-size: 22px; margin: 0; flex: 1; font-weight: 750; letter-spacing: -.02em;
     overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   header.top .back { padding: 6px 8px; }
+  header.top h1 { transition: opacity .15s; } header.top.quiet h1 { opacity: 0; }
   #offbar { display: none; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 600;
     text-align: center; padding: 6px 12px; position: sticky; top: calc(var(--st) + 53px); z-index: 4; }
   body.offline #offbar { display: block; }
@@ -64,7 +65,6 @@
     padding: 0 6px calc(var(--sb) + 6px); background: var(--panel); border-top: 1px solid var(--line); }
   nav.tabs a { flex: 1; text-align: center; padding: 8px 0 4px; font-size: 11px; color: var(--dim); position: relative; border-top: 2px solid transparent; }
   nav.tabs a svg { display: block; margin: 0 auto 2px; width: 24px; height: 24px; }
-  @media (min-width: 900px) { nav.tabs { justify-content: center; } nav.tabs a { max-width: 150px; } }
   nav.tabs a.on { color: var(--fg); border-top-color: var(--accent); font-weight: 600; }
   nav.tabs .tb { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 5px;
     border-radius: 4px; background: var(--accent); color: var(--on-accent); font-size: 10.5px; font-weight: 700; line-height: 17px; }
@@ -90,7 +90,8 @@
   .row .cv { display: block; width: 46px; height: 66px; border-radius: 3px; flex: none; }
   .row .meta { flex: 1; min-width: 0; }
   .row .meta b { display: block; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .row .meta span { font-size: 13px; color: var(--dim); }
+  .row .meta span { font-size: 13px; color: var(--dim); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .row .meta span + span { -webkit-line-clamp: 1; }
   .row .meta .note { display: block; font-size: 13px; color: var(--fg); font-style: italic; }
   .icon { border: none; background: none; color: var(--dim); font-size: 20px; padding: 8px; line-height: 1; }
   .icon:hover { color: var(--fg); }
@@ -113,6 +114,21 @@
   .chip .n { opacity: .7; margin-left: 3px; font-weight: 400; }
   .lbar { display: flex; gap: 8px; align-items: center; margin: 20px 0 4px; }
   .lbar input { padding: 8px 12px; border-radius: 7px; }
+
+  /* ---------- desktop: tabs become a sidebar ---------- */
+  @media (min-width: 1000px) {
+    body { padding-left: 216px; }
+    nav.tabs { top: 0; right: auto; width: 216px; flex-direction: column; gap: 2px; padding: calc(var(--st) + 16px) 12px 16px;
+      border-top: none; border-right: 1px solid var(--line); }
+    nav.tabs::before { content: "tachi"; font-size: 22px; font-weight: 750; letter-spacing: -.02em; color: var(--fg); padding: 2px 12px 20px; }
+    nav.tabs a { flex: none; display: flex; align-items: center; gap: 12px; padding: 9px 12px; font-size: 15px; text-align: left;
+      border-top: none; border-left: 2px solid transparent; border-radius: 0 7px 7px 0; }
+    nav.tabs a svg { margin: 0; width: 21px; height: 21px; }
+    nav.tabs a.on { border-left-color: var(--accent); background: var(--ctl); }
+    nav.tabs .tb { position: static; margin-left: auto; }
+    #view { padding-bottom: 48px; }
+    .toast { bottom: 32px; }
+  }
 
   /* ---------- search results ---------- */
   .sres { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
@@ -140,6 +156,7 @@
   .cont .k { font-size: 13px; color: var(--dim); }
   .cont b { font-size: 20px; line-height: 1.2; letter-spacing: -.015em; margin: 2px 0 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .cont .info span { font-size: 13px; color: var(--dim); }
+  .cont .info span.when { margin-top: 2px; }
   .cont .go { margin-top: auto; display: flex; gap: 8px; padding-top: 10px; }
   .cont .go a { display: flex; }
   .cont .go button { padding: 10px 18px; }
@@ -412,6 +429,7 @@ const normTitle = t => (t || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLow
 const pageOf = h => h && h.pos >= 1 ? `page ${Math.floor(h.pos) + 1}${h.pages ? ` of ${h.pages}` : ""}` : "";
 
 function setTop(title, back) {
+  topEl.classList.remove("quiet");
   topEl.innerHTML = (back ? `<button class="back" onclick="goBack()" aria-label="Back">${ic("left")}</button>` : "") + `<h1>${esc(title)}</h1>`;
 }
 function goBack() { if (history.length > 1) history.back(); else location.hash = "#/library"; }
@@ -547,7 +565,7 @@ addEventListener("online", () => { flushPending(); if (!document.body.classList.
 const THEMES = [["dark", "Graphite", "#1a1b1f", "#2e3037", "#f0c84b"], ["oled", "Pure black", "#000", "#1a1a1a", "#f0c84b"],
   ["midnight", "Midnight", "#0b1020", "#1f2a44", "#7aa7ff"], ["violet", "Violet", "#120f1c", "#2c2540", "#b794f6"],
   ["forest", "Forest", "#0d1411", "#22322b", "#6fd08c"], ["rose", "Rose", "#170f12", "#3a252d", "#f27fa5"],
-  ["sepia", "Sepia", "#f1e7d0", "#d6c7a6", "#a0522d"], ["light", "Light", "#f7f7f8", "#e3e3e6", "#c2410c"]];
+  ["sepia", "Sepia", "#f1e7d0", "#d6c7a6", "#8a5d00"], ["light", "Light", "#f7f7f8", "#e3e3e6", "#946800"]];
 const ACCENTS = ["", "#f0c84b", "#f2a65a", "#7aa7ff", "#6fd08c", "#f27fa5", "#b794f6", "#5ad1c8", "#ef5f5f"];
 const prefs = Object.assign({ theme: "dark", custom: "#1b2333", accent: "", width: 760, gap: 0, speed: 140, advance: true,
   sources: null, tapScroll: false, autoHide: true, libSort: "recent", libFilter: "all", chOrder: "desc", hideRead: false,
@@ -650,10 +668,10 @@ const views = {
     const now = h.history.find(x => !(x.done && x.left === 0)) || h.history[0];
     if (now) {
       const t = continueTarget(now);
-      const where = t.upNext ? `Finished ${esc(now.chapter)}` : `${esc(now.chapter)}${pageOf(now) ? " · " + pageOf(now) : ""}`;
+      const where = t.upNext ? `Finished ${esc(now.chapter)}` : `${esc(now.chapter)}${pageOf(now) ? ", " + pageOf(now) : ""}`;
       html += `<div class="cont"><a class="cv" href="${mangaHref(now.source, now.manga_url)}" style="--cv:url('${coverUrl(now.source, now.cover)}')"></a>
         <div class="info"><span class="k">${t.upNext ? "Up next" : "Continue reading"}</span><b>${esc(now.title)}</b>
-          <span>${where} · ${ago(now.at)}${now.left ? ` · ${now.left} left` : ""}</span>
+          <span>${where}</span><span class="when">${now.left ? `${plural(now.left, "chapter")} left, read ` : "Read "}${ago(now.at)}</span>
           <div class="go"><a href="${t.href}"><button class="primary">${ic("play")}${esc(t.label)}</button></a></div></div></div>`;
     }
     const lib = h.library;
@@ -758,11 +776,11 @@ const views = {
     }
     view.innerHTML = seg + (h.history.length ? groupByDay(h.history, "at").map(([day, items]) => `<h2>${esc(day)}</h2>` + items.map(x => {
       const t = continueTarget(x);
-      const state = x.done ? (x.left === 0 ? `${esc(x.chapter)} · caught up` : `Finished ${esc(x.chapter)}`) : `${esc(x.chapter)}${pageOf(x) ? " · " + pageOf(x) : ""}`;
+      const state = x.done ? (x.left === 0 ? `${esc(x.chapter)}, caught up` : `Finished ${esc(x.chapter)}`) : `${esc(x.chapter)}${pageOf(x) ? ", " + pageOf(x) : ""}`;
       return `<div class="row">
         <a class="cv" href="${mangaHref(x.source, x.manga_url)}" style="--cv:url('${coverUrl(x.source, x.cover)}')"></a>
         <a class="meta" href="${mangaHref(x.source, x.manga_url)}"><b>${esc(x.title)}</b>
-          <span>${state} · ${new Date(x.at * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}${x.left ? ` · ${x.left} left` : ""}</span></a>
+          <span>${state}</span><span>${new Date(x.at * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}${x.left ? `, ${x.left} left` : ""}</span></a>
         <a href="${t.href}" aria-label="${esc(t.label)}"><button>${t.upNext ? "Next" : "Resume"}</button></a>
         <button class="icon" data-more="${esc(x.manga_url)}" aria-label="More">${ic("more")}</button></div>`;
     }).join("")).join("") : `<div class="empty">Nothing read yet.</div>`);
@@ -1050,18 +1068,24 @@ const views = {
     else if (furthest >= 0) left = furthest;
     const readN = chs.length - left;
     const nextAfter = curIdx > 0 ? chs[curIdx - 1] : null;
+    // "ch. 65" fits the button where "Vol. 2 Ch. 14 - Some Long Title" doesn't; the full name goes in the tooltip
+    const shortCh = c => {
+      const n = c.number ?? (c.name.match(/(?:ch(?:apter)?|ep(?:isode)?)\.?\s*(\d+(?:\.\d+)?)/i) || [])[1];
+      return n != null ? `ch. ${+n}` : c.name;
+    };
+    const go = (c, verb, o) => `<a class="grow" href="${href(c, o)}" title="${esc(c.name)}"><button class="primary">${ic("play")}<span class="lbl">${verb} ${esc(shortCh(c))}</span></button></a>`;
     let primary;
-    if (cur && h.done && nextAfter) primary = `<a class="grow" href="${href(nextAfter)}"><button class="primary">${ic("play")}<span class="lbl">Read ${esc(nextAfter.name)}</span></button></a>`;
-    else if (cur && !h.done) primary = `<a class="grow" href="${href(cur, { resume: true })}"><button class="primary">${ic("play")}<span class="lbl">Continue ${esc(cur.name)}${h.pos >= 1 ? `, p.${Math.floor(h.pos) + 1}` : ""}</span></button></a>`;
+    if (cur && h.done && nextAfter) primary = go(nextAfter, "Read");
+    else if (cur && !h.done) primary = go(cur, "Continue", { resume: true });  // the page shows in the chapter list
     else if (cur && h.done) primary = `<button class="primary" style="flex:1" disabled>${ic("check")}All caught up</button>`;
-    else if (chs.length) primary = `<a class="grow" href="${href(chs[chs.length - 1])}"><button class="primary">${ic("play")}<span class="lbl">Start ${esc(chs[chs.length - 1].name)}</span></button></a>`;
+    else if (chs.length) primary = go(chs[chs.length - 1], "Start");
     else primary = "";
     const bmCount = {};
     for (const b of d.bookmarks) bmCount[b.chapter_url] = (bmCount[b.chapter_url] || 0) + 1;
     view.innerHTML = `
       <div class="hero"><div class="cv" style="--cv:url('${coverUrl(src, m.cover)}')"></div>
-        <div class="info"><h3>${esc(m.title)}</h3><div class="dim small">${esc(m.sourceName)} · ${plural(chs.length, "chapter")}</div>
-          ${chs.length ? `<div class="small" style="margin-top:8px">${readN ? `Read ${readN} of ${chs.length}` : "Not started"}${left && readN ? ` · <b style="color:var(--accent)">${left} left</b>` : !left ? " · caught up" : ""}</div>
+        <div class="info"><h3>${esc(m.title)}</h3><div class="dim small">${plural(chs.length, "chapter")} on ${esc(m.sourceName)}</div>
+          ${chs.length ? `<div class="small" style="margin-top:8px">${readN ? `Read ${readN} of ${chs.length}` : "Not started"}${left && readN ? `, <b style="color:var(--accent)">${left} left</b>` : !left ? ", caught up" : ""}</div>
           <div class="pbar"><i style="width:${chs.length ? readN / chs.length * 100 : 0}%"></i></div>` : ""}
           ${d.tracking.length ? `<div class="dim small" style="margin-top:6px">Tracking: ${esc(d.tracking.join(", "))}</div>` : ""}
         </div></div>
@@ -1093,6 +1117,10 @@ const views = {
       }).join("") || `<div class="empty">${chs.length ? "Everything's read. Tap “Show read” to see them." : "No chapters."}</div>`;
     };
     renderList();
+    // the big title is right below the bar: show the bar's copy only once it has scrolled away
+    topEl.classList.add("quiet");
+    views._obs = new IntersectionObserver(([e]) => topEl.classList.toggle("quiet", e.isIntersecting), { rootMargin: "-60px 0px 0px 0px" });
+    views._obs.observe($(".hero h3"));
     const wireDet = () => { const b = $("#detmore"); if (b) b.onclick = () => { $("#det .desc").classList.toggle("open"); b.textContent = $("#det .desc.open") ? "Less" : "More"; }; };
     wireDet();
     if (!d.details) api(`/api/details?src=${enc(src)}&url=${enc(m.url)}`).then(x => { const el = $("#det"); if (el) { el.innerHTML = detailsHtml(x); wireDet(); } })
@@ -1657,7 +1685,7 @@ async function route() {
   if (kept && hash !== viewHash && Date.now() - kept.at < 30 * 60e3) {  // back to a page you left: as it was
     STASH.delete(hash);
     viewHash = hash;
-    view.replaceChildren(kept.frag); topEl.replaceChildren(kept.top);
+    view.replaceChildren(kept.frag); topEl.replaceChildren(kept.top); topEl.classList.remove("quiet");
     view.onclick = kept.onclick; view.onchange = kept.onchange; views._obs = kept.obs;
     scrollTo(0, kept.scroll); requestAnimationFrame(() => scrollTo(0, kept.scroll));
     return;

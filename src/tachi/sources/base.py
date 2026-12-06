@@ -156,6 +156,12 @@ class Source(ABC):
     @abstractmethod
     def pages(self, chapter: Chapter) -> list[Page]: ...
 
+    API_IMAGE_HOSTS: tuple[str, ...] = ()  # image hosts that want the plain API client, not a browser
+
+    def api_images(self, url: str) -> bool:
+        from urllib.parse import urlparse
+        return urlparse(url).netloc in self.API_IMAGE_HOSTS
+
     def process_image(self, page: Page, body: bytes, ctype: str) -> tuple[bytes, str]:
         """Hook for sources that serve scrambled images. Default: unchanged."""
         return body, ctype

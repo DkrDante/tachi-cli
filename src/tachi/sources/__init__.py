@@ -15,6 +15,7 @@ from .custom_en import CUSTOM_EN
 from .madara import Madara
 from .mangadex import MangaDex
 from .mangathemesia import MangaThemesia
+from .webtoons import Webtoons
 
 THEMES = {"madara": Madara, "mangathemesia": MangaThemesia, "iken": Iken, "mangak": MangaK}
 BUNDLED = Path(__file__).resolve().parent.parent / "data" / "sources.json"
@@ -30,7 +31,7 @@ def registry_path() -> Path:
 @lru_cache(maxsize=1)
 def all_sources() -> dict[str, Source]:
     out: dict[str, Source] = {}
-    for cls in [AsuraScans, *CUSTOM_EN]:  # hand-written English sources
+    for cls in [AsuraScans, *CUSTOM_EN, Webtoons]:  # hand-written English sources
         src = cls()
         out[src.id] = src
     for lang in MANGADEX_LANGS:

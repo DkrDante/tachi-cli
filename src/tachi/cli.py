@@ -314,6 +314,56 @@ def list_sources(lang, theme, grep, sfw):
     console.print(f"[dim]{len(rows)} source(s) · registry: {sources.registry_path()}[/]")
 
 
+@main.command()
+@click.option("-s", "--source", "source_ids", multiple=True, help="Check only these sources (repeatable).")
+@click.option("--lang", default="en", show_default=True, help="Language of the sources to check.")
+@click.option("--theme", help="Only sources of this theme (madara, mangathemesia, iken, mangak, custom...).")
+@click.option("--nsfw", is_flag=True, help="Include NSFW sources.")
+@click.option("-j", "--workers", default=12, show_default=True, help="Sources checked at the same time.")
+@click.option("--json", "json_path", type=click.Path(dir_okay=False), help="Also write the results to this JSON file.")
+def doctor(source_ids, lang, theme, nsfw, workers, json_path):
+    """Check which sources work: popular list, chapters, pages and an image."""
+    import json as jsonlib
+    import time
+
+    from .doctor import STEPS, run as check_sources
+    if source_ids:
+        srcs = []
+        for sid in source_ids:
+            try:
+                srcs.append(sources.get(sid))
+            except KeyError:
+                raise click.UsageError(f"Unknown source: {sid}. See `tachi sources`.")
+    else:
+        srcs = [s for s in sources.all_sources().values() if s.lang.lower() == lang.lower()
+                and (nsfw or not s.nsfw) and (not theme or (s.theme or "custom") == theme)]
+    if not srcs:
+        raise click.UsageError("No sources match.")
+    done = 0
+    with console.status(f"Checking {len(srcs)} sources...") as status:
+        def tick(r):
+            nonlocal done
+            done += 1
+            status.update(f"Checking {len(srcs)} sources... {done} done")
+        results = check_sources(srcs, workers=workers, on_result=tick)
+    table = Table(box=box.SIMPLE_HEAD, pad_edge=False)
+    for col in ("", "source", "theme", "failed at", "why", "time"):
+        table.add_column(col)
+    for r in results:
+        table.add_row("[green]ok[/]" if r.ok else "[red]fail[/]", r.source, f"[dim]{r.theme}[/]", r.step,
+                      f"[dim]{r.error}[/]", f"{r.seconds:g}s")
+    console.print(table)
+    ok = sum(r.ok for r in results)
+    by_step = {s: sum(1 for r in results if r.step == s) for s in STEPS}
+    fails = ", ".join(f"{n} at {s}" for s, n in by_step.items() if n)
+    console.print(f"[bold]{ok} of {len(results)} work end to end.[/]" + (f" [dim]Failed: {fails}.[/]" if fails else ""))
+    if json_path:
+        with open(json_path, "w") as f:
+            jsonlib.dump({"checked": int(time.time()), "ok": ok, "total": len(results),
+                          "results": [r.as_dict() for r in results]}, f, indent=1)
+        console.print(f"[dim]Saved {json_path}[/]")
+
+
 @main.command(name="update-sources")
 def update_sources():
     """Re-generate the source list from keiyoushi/extensions-source (needs git)."""
