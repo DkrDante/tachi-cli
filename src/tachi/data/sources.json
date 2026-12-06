@@ -1,0 +1,4381 @@
+[
+ {
+  "id": "allporncomicsco",
+  "name": "AllPornComics.co",
+  "lang": "all",
+  "baseUrl": "https://allporncomics.co",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "comic",
+   "archiveUrlSelector": "h3 > a:not([target=_self]):last-of-type",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "fastestmanga-en",
+  "name": "Fastest Manga",
+  "lang": "en",
+  "baseUrl": "https://www.fastestmanga.com/en",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "seriesTypeSelector": ".post-content_item:contains(Type) .summary-content:matches(\\p{L})",
+   "sendViewCount": false,
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "fastestmanga-tr",
+  "name": "Fastest Manga",
+  "lang": "tr",
+  "baseUrl": "https://www.fastestmanga.com/tr",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "seriesTypeSelector": ".post-content_item:contains(Type) .summary-content:matches(\\p{L})",
+   "sendViewCount": false,
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "fastestmanga-ar",
+  "name": "Fastest Manga",
+  "lang": "ar",
+  "baseUrl": "https://www.fastestmanga.com/ar",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "seriesTypeSelector": ".post-content_item:contains(Type) .summary-content:matches(\\p{L})",
+   "sendViewCount": false,
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "grabberzone",
+  "name": "Grabber Zone",
+  "lang": "all",
+  "baseUrl": "https://grabber.zone",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaSubString": "comics",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "hentai20ink",
+  "name": "Hentai20.ink (unoriginal)",
+  "lang": "all",
+  "baseUrl": "https://www.hentai20.ink",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "lectorhentai",
+  "name": "Lector Hentai",
+  "lang": "all",
+  "baseUrl": "https://lectorhentai.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "seriesGenreSelector": ".wd-full:has(b:contains(Generos)) a, .wd-full:has(b:contains(Tags)) a",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "mangacrazy",
+  "name": "MangaCrazy",
+  "lang": "all",
+  "baseUrl": "https://mangacrazy.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangaforfree",
+  "name": "MangaForFree.net",
+  "lang": "all",
+  "baseUrl": "https://mangaforfree.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "AdminAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "manhwaclubnet",
+  "name": "ManhwaClub.net",
+  "lang": "all",
+  "baseUrl": "https://manhwaclub.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjaxPaginated",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "manhwadashraw",
+  "name": "Manhwa-raw",
+  "lang": "all",
+  "baseUrl": "https://manhwa-raw.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaDetailsSelectorStatus": "div.post-content_item:contains(Status) > div.summary-content",
+   "mangaDetailsSelectorDescription": "div.post-content_item:contains(Summary) div.summary-container",
+   "pageListParseSelector": "div.page-break img.wp-manga-chapter-img",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "miauscan",
+  "name": "Miau Scan",
+  "lang": "all",
+  "baseUrl": "https://leer.lectovela.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "datePattern": "dd/MM/yyyy",
+   "seriesGenreSelector": ".mgen a:not(:contains(PortuguÃªs))",
+   "seriesStatusSelector": ".lm4-poster-status",
+   "seriesThumbnailSelector": "img.lm4-poster-image",
+   "seriesDescriptionSelector": ".lm4-summary-full",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "nhentaiyaoi",
+  "name": "nHentai Yaoi",
+  "lang": "all",
+  "baseUrl": "https://nhentaiyaoi.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaDetailsSelectorAuthor": "div.artist-content > a",
+   "seriesTypeSelector": ".post-content_item:contains(Language) .summary-content",
+   "supportsPostId": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "seraphicdeviltry-en",
+  "name": "SeraphicDeviltry",
+  "lang": "en",
+  "baseUrl": "https://seraphic-deviltry.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "seraphicdeviltry-es",
+  "name": "SeraphicDeviltry",
+  "lang": "es",
+  "baseUrl": "https://spanish.seraphic-deviltry.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "anyonemanga",
+  "name": "Anyone Manga",
+  "lang": "ar",
+  "baseUrl": "https://anyonemanga.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "archiveUrlSelector": ".am-manga-card__title a",
+   "mangaDetailsSelectorTitle": ".am-manga-hero__title",
+   "mangaDetailsSelectorAuthor": ".am-manga-meta tr:has(td:matchesOwn(Author\\(s\\))) td:nth-child(2) a",
+   "mangaDetailsSelectorArtist": ".am-manga-meta tr:has(td:matchesOwn(Artist\\(s\\))) td:nth-child(2) a",
+   "mangaDetailsSelectorStatus": ".am-manga-meta tr:has(td:matchesOwn(Status)) td:nth-child(2)",
+   "mangaDetailsSelectorDescription": ".am-manga-summary__text",
+   "mangaDetailsSelectorThumbnail": ".am-manga-hero__cover img",
+   "mangaDetailsSelectorGenre": ".am-genres-wrap a",
+   "seriesTypeSelector": ".am-manga-meta tr:has(td:matchesOwn(Type)) td:nth-child(2)",
+   "altNameSelector": ".am-manga-meta tr:has(td:matchesOwn(Alternative)) td:nth-child(2)",
+   "archiveSelector": ".am-manga-card",
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "arabtaku",
+  "name": "Arabtaku",
+  "lang": "ar",
+  "baseUrl": "https://arabtaku.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "arbxcomix",
+  "name": "ArbxComix",
+  "lang": "ar",
+  "baseUrl": "https://arbxcomix.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "areamanga",
+  "name": "أريا مانجا",
+  "lang": "ar",
+  "baseUrl": "https://ar.kenmanga.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "datePattern": "yyyy/MM/dd",
+   "seriesDetailsSelector": "div.legendary-single-page",
+   "seriesTitleSelector": ".manga-title-large",
+   "seriesThumbnailSelector": ".manga-poster img",
+   "seriesDescriptionSelector": "div.story-text",
+   "seriesGenreSelector": "div.filter-tags a",
+   "seriesStatusSelector": ".info-label:contains(Ø§ÙØ­Ø§ÙØ©) + span",
+   "seriesAuthorSelector": ".info-label:contains(Ø§ÙÙØ¤ÙÙ) + span",
+   "seriesArtistSelector": ".info-label:contains(Ø§ÙØ±Ø³Ø§Ù) + span",
+   "searchMangaSelector": ".listupd .manga-card-v",
+   "chapterListSelector": "#chapters-list-container .ch-item",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "arhentai",
+  "name": "آر هنتاي",
+  "lang": "ar",
+  "baseUrl": "https://arhentai.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "title",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "azora",
+  "name": "Azora",
+  "lang": "ar",
+  "baseUrl": "https://azorafly.com",
+  "theme": "iken",
+  "nsfw": false,
+  "overrides": {}
+ },
+ {
+  "id": "detectiveconanar",
+  "name": "شبكة كونان العربية",
+  "lang": "ar",
+  "baseUrl": "https://manga.detectiveconanar.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "goonscans",
+  "name": "Goon Scans",
+  "lang": "ar",
+  "baseUrl": "https://goonscans.org",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "datePattern": "yyyy.dd.MM",
+   "seriesDetailsSelector": ".webtoon-container",
+   "seriesTitleSelector": ".webtoon-title",
+   "seriesArtistSelector": ".creators-list a[href*=/artist/]:matchesOwn(\\p{L})",
+   "seriesAuthorSelector": ".creators-list a[href*=/writer/]:matchesOwn(\\p{L})",
+   "seriesTypeSelector": ".webtoon-type a",
+   "seriesThumbnailSelector": ".webtoon-cover",
+   "seriesDescriptionSelector": ".description-content",
+   "seriesGenreSelector": ".genre-tags a",
+   "seriesStatusSelector": ".cover-status-badge",
+   "searchMangaNextPageSelector": ".next-btn",
+   "searchMangaSelector": ".cover-wrapper",
+   "chapterListSelector": "ul.chapter-list li",
+   "supportsFilterFetching": false,
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "hijala",
+  "name": "Hijala",
+  "lang": "ar",
+  "baseUrl": "https://hijala.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "hizomanga",
+  "name": "Hizo Manga",
+  "lang": "ar",
+  "baseUrl": "https://hizomanga.net",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaSubString": "serie",
+   "mangaDetailsSelectorTitle": "div.manga-title > h2",
+   "mangaDetailsSelectorDescription": ".manga-excerpt .excerpt-content:not(:empty)",
+   "mangaDetailsSelectorStatus": ".manga-status",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "lavascans",
+  "name": "Lava Scans",
+  "lang": "ar",
+  "baseUrl": "https://lavascans.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "datePattern": "yyyy/MM/dd",
+   "seriesDetailsSelector": "div.lh-container",
+   "seriesTitleSelector": ".lh-title",
+   "seriesDescriptionSelector": "#manga-story",
+   "seriesGenreSelector": ".lh-genres a",
+   "seriesStatusSelector": ".status-badge-lux",
+   "seriesThumbnailSelector": ".lh-poster img",
+   "searchMangaSelector": ".listupd .manga-card-v",
+   "baseClass": "MangaThemesiaAlt"
+  }
+ },
+ {
+  "id": "mangahub",
+  "name": "MangaHub",
+  "lang": "ar",
+  "baseUrl": "https://mangaxhentai.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "archiveSelector": ".page-item-detail",
+   "supportsLatest": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "mangalionz",
+  "name": "MangaLionz",
+  "lang": "ar",
+  "baseUrl": "https://manga-lionz.org",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangaspark",
+  "name": "MangaSpark",
+  "lang": "ar",
+  "baseUrl": "https://sparkmanga.net",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "pageListParseSelector": "div.wp-manga-chapter-img img, div.reading-content img",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangastarz",
+  "name": "Manga Starz",
+  "lang": "ar",
+  "baseUrl": "https://starzmanga.net",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "nijitranslations",
+  "name": "Niji Translations",
+  "lang": "ar",
+  "baseUrl": "https://niji-translations.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "AdminAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "paradisebl",
+  "name": "Paradise BL",
+  "lang": "ar",
+  "baseUrl": "https://paradise-bl.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "archiveUrlSelector": ".mn-card__title a",
+   "mangaDetailsSelectorTitle": ".mn-hero__title",
+   "archiveSelector": "article.mn-card",
+   "nextPageSelector": ".mn-pagination .next",
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "yonabar",
+  "name": "Yona Bar",
+  "lang": "ar",
+  "baseUrl": "https://yonaber.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "yaoi",
+   "chapterDateSelector": ".chapter-release-date .timediff",
+   "pageListParseSelector": ".reading-content img:not(#image-0\\.0)",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "evilproduction",
+  "name": "Evil production",
+  "lang": "cs",
+  "baseUrl": "https://evil-manga.eu",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "datePattern": "d. MMMM yyyy",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "akazascans",
+  "name": "Akaza Scans",
+  "lang": "en",
+  "baseUrl": "https://akazascans.org",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "allporncomic",
+  "name": "AllPornComic",
+  "lang": "en",
+  "baseUrl": "https://allporncomic.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "porncomic",
+   "archiveUrlSelector": ".mdr-cg-title a, .post-title a",
+   "mangaDetailsSelectorThumbnail": ".mdr-ci-cover img",
+   "mangaDetailsSelectorStatus": ".mdr-ci-pill[class*=status-]",
+   "mangaDetailsSelectorGenre": ".mdr-ci-details dt:contains(Genre) + dd a",
+   "mangaDetailsSelectorArtist": ".mdr-ci-details dt:contains(Artist) + dd a",
+   "chapterNameSelector": ".mdr-ct-name",
+   "supportsPostId": false,
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "allporncomicio",
+  "name": "AllPornComic.io",
+  "lang": "en",
+  "baseUrl": "https://allporncomic.io",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "apcomics",
+  "name": "AP Comics",
+  "lang": "en",
+  "baseUrl": "https://apcomics.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "aquamanga",
+  "name": "Aqua Manga",
+  "lang": "en",
+  "baseUrl": "https://aquamanga.io",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "archiveUrlSelector": ".aqua-manga-card__title a",
+   "searchQueryParameter": "search",
+   "filterGenresSelector": "div.aqua-genre-pills",
+   "mangaDetailsSelectorTitle": ".aqua-series-info__title",
+   "mangaDetailsSelectorThumbnail": ".aqua-series-cover__img",
+   "mangaDetailsSelectorDescription": ".aqua-series-synopsis",
+   "mangaDetailsSelectorStatus": ".aqua-sp-status",
+   "mangaDetailsSelectorGenre": ".aqua-series-genre-pill",
+   "mangaDetailsSelectorAuthor": ".aqua-sp-fact a[href*=/manga-author/]",
+   "mangaDetailsSelectorArtist": ".aqua-sp-fact a[href*=/manga-artist/]",
+   "seriesTypeSelector": ".aqua-sp-tag",
+   "chapterUrlSelector": "a",
+   "chapterNameSelector": ".aqua-ch-item__name",
+   "chapterDateSelector": ".aqua-ch-item__time",
+   "archiveSelector": ".aqua-manga-card",
+   "nextPageSelector": "a.next",
+   "chapterListSelector": ".aqua-ch-item",
+   "supportsPostId": false,
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "arenascans",
+  "name": "Arena Scans",
+  "lang": "en",
+  "baseUrl": "https://arenascan.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "asterscans",
+  "name": "Aster Scans",
+  "lang": "en",
+  "baseUrl": "https://asterscans.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "athreascans",
+  "name": "Athrea Scans",
+  "lang": "en",
+  "baseUrl": "https://athreascans.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "chapterListSelector": "#chapterlist li:has(.eph-num a[href]):not(:has([data-athlc-amount]))",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "battleinfivesecondsaftermeeting",
+  "name": "Battle In 5 Seconds After Meeting",
+  "lang": "en",
+  "baseUrl": "https://www.deatte5.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaDetailsSelectorTitle": "h1",
+   "mangaDetailsSelectorAuthor": "h5:contains(Author) + h4 a",
+   "mangaDetailsSelectorArtist": "h5:contains(Artist) + h4 a",
+   "mangaDetailsSelectorDescription": ".synopsis p",
+   "mangaDetailsSelectorThumbnail": ".cover_managa img",
+   "mangaDetailsSelectorStatus": "h5:contains(Status) + h4",
+   "mangaDetailsSelectorTag": "h5:contains(Tag) + h4 a",
+   "seriesTypeSelector": "h5:contains(Type) + h4",
+   "altNameSelector": "h5:contains(Alternative) + h4",
+   "supportsLatest": false,
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "boratscans",
+  "name": "Borat Scans",
+  "lang": "en",
+  "baseUrl": "https://boratscans.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "brainrotcomics",
+  "name": "BrainRotComics",
+  "lang": "en",
+  "baseUrl": "https://brainrotcomics.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "altNameSelector": "noSelector",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "bunmanga",
+  "name": "Bun Manga",
+  "lang": "en",
+  "baseUrl": "https://bunmanga.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "cartoonporn",
+  "name": "CartoonPorn",
+  "lang": "en",
+  "baseUrl": "https://cartoonporn.to",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "porncomic",
+   "mangaDetailsSelectorTitle": "h1.comic-hero__title",
+   "mangaDetailsSelectorThumbnail": ".comic-hero__image-wrap img",
+   "mangaDetailsSelectorArtist": ".meta-tag--artist",
+   "mangaDetailsSelectorGenre": ".meta-tag--genre",
+   "archiveSelector": "div.item_content, div.item-thumb",
+   "supportsPostId": false,
+   "supportsLatest": false,
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "cocomic",
+  "name": "Cocomic",
+  "lang": "en",
+  "baseUrl": "https://cocomic.co",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaDetailsSelectorTitle": "h1.asura-series-title",
+   "mangaDetailsSelectorAuthor": ".asura-chip-author .author-name-text",
+   "mangaDetailsSelectorArtist": ".asura-chip:has(.chip-label:containsOwn(Artist)) .chip-val",
+   "mangaDetailsSelectorStatus": ".asura-badge-status",
+   "mangaDetailsSelectorDescription": ".asura-synopsis-content",
+   "mangaDetailsSelectorThumbnail": "img.asura-poster-img",
+   "mangaDetailsSelectorGenre": "a.asura-genre-tag",
+   "altNameSelector": "p.asura-series-alt-title",
+   "seriesTypeSelector": ".asura-hero-badge-type",
+   "pageListParseSelector": "div.asura-stream-images img",
+   "chapterListSelector": "li.wp-manga-chapter:not(.premium)",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "comicasura",
+  "name": "Comic Asura",
+  "lang": "en",
+  "baseUrl": "https://comicasura.net",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "datePattern": "MMMM d yyyy",
+   "seriesTitleSelector": ".comic-title-content",
+   "seriesThumbnailSelector": "img[alt=poster]",
+   "seriesDescriptionSelector": ".comic-content.mobile",
+   "seriesGenreSelector": "div.hidden div:contains(Genres) + div > a",
+   "seriesStatusSelector": "div:contains(Status) + div",
+   "pageSelector": "div > img.object-cover.mx-auto",
+   "searchMangaSelector": ".grid > a[href*=manga], .flex-wrap.flex a[href*=manga]",
+   "searchMangaNextPageSelector": "a:has(img[alt=Next])",
+   "chapterListSelector": ".chapter-items",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "comizy",
+  "name": "Comizy",
+  "lang": "en",
+  "baseUrl": "https://comizy.io",
+  "theme": "mangak",
+  "nsfw": true,
+  "overrides": {}
+ },
+ {
+  "id": "cucumbermanga",
+  "name": "Cucumber Manga",
+  "lang": "en",
+  "baseUrl": "https://cucumbermanga.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "decadencescans",
+  "name": "Decadence Scans",
+  "lang": "en",
+  "baseUrl": "https://reader.decadencescans.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "dragontea",
+  "name": "DragonTea",
+  "lang": "en",
+  "baseUrl": "https://dragontea.ink",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaSubString": "novel",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "ero18x",
+  "name": "Ero18x",
+  "lang": "en",
+  "baseUrl": "https://ero18x.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "erosscans",
+  "name": "Scythe Scans",
+  "lang": "en",
+  "baseUrl": "https://scythescans.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "evascans",
+  "name": "Eva Scans",
+  "lang": "en",
+  "baseUrl": "https://evascans.net",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "mangaUrlDirectory": "/series",
+   "seriesAltNameSelector": ".desktop-titles",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "frierenonline",
+  "name": "Frieren Online",
+  "lang": "en",
+  "baseUrl": "https://www.frieren.online",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaDetailsSelectorTitle": ".about h1",
+   "mangaDetailsSelectorAuthor": "h5:contains(Author) + h4",
+   "mangaDetailsSelectorArtist": "h5:contains(Artist) + h4",
+   "mangaDetailsSelectorStatus": "h5:contains(Status) + h4",
+   "mangaDetailsSelectorDescription": ".synopsis",
+   "mangaDetailsSelectorThumbnail": ".cover_managa img",
+   "mangaDetailsSelectorGenre": ".tags a[rel=tag]",
+   "chapterUrlSelector": "a:has(.chapter-content)",
+   "chapterListSelector": "li.m-chapter",
+   "supportsLatest": false,
+   "supportsFilterFetching": false,
+   "supportsRelatedMangas": false,
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "gakamangas",
+  "name": "GakaMangas",
+  "lang": "en",
+  "baseUrl": "https://gakamangas.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "filterNonMangaItems": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "galaxydegenscans",
+  "name": "GalaxyDegenScans",
+  "lang": "en",
+  "baseUrl": "https://gdscans.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "gedecomix",
+  "name": "GEDE Comix",
+  "lang": "en",
+  "baseUrl": "https://gedecomix.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaDetailsSelectorThumbnail": "${super.mangaDetailsSelectorThumbnail}:not([data-eio])",
+   "mangaSubString": "porncomic",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "gourmetscans",
+  "name": "Gourmet Scans",
+  "lang": "en",
+  "baseUrl": "https://gourmetsupremacy.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "project",
+   "genreDirectory": "genre",
+   "ajaxTemplate": "wp-manga/content/content-archive",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "hentai1io",
+  "name": "Hentai1.io",
+  "lang": "en",
+  "baseUrl": "https://hentai1.io",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "hentai4free",
+  "name": "Hentai4Free",
+  "lang": "en",
+  "baseUrl": "https://hentai4free.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "hentai",
+   "chapterUrlSelector": ".h4f-preview-reader-btn",
+   "chapterNameSelector": ".h4f-preview-title small",
+   "archiveSelector": ".page-item-detail",
+   "chapterListSelector": "section.h4f-oneshot-preview",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "hentaideck",
+  "name": "HentaiDeck",
+  "lang": "en",
+  "baseUrl": "https://hentaideck.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "hentaidesi",
+  "name": "Hentai Desi",
+  "lang": "en",
+  "baseUrl": "https://hentaidesi.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "hentaixcomic",
+  "name": "HentaiXComic",
+  "lang": "en",
+  "baseUrl": "https://hentaixcomic.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "hentaixdickgirl",
+  "name": "HentaiXDickgirl",
+  "lang": "en",
+  "baseUrl": "https://hentaixdickgirl.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "hentaixyuri",
+  "name": "HentaiXYuri",
+  "lang": "en",
+  "baseUrl": "https://hentaixyuri.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "hijalascans",
+  "name": "Hijala Scans",
+  "lang": "en",
+  "baseUrl": "https://en-hijala.com",
+  "theme": "iken",
+  "nsfw": false,
+  "overrides": {}
+ },
+ {
+  "id": "hivescans",
+  "name": "Hive Scans",
+  "lang": "en",
+  "baseUrl": "https://hivetoons.org",
+  "theme": "iken",
+  "nsfw": false,
+  "overrides": {}
+ },
+ {
+  "id": "hm2d",
+  "name": "HM2D",
+  "lang": "en",
+  "baseUrl": "https://doujindistrict.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "hunlightcomics",
+  "name": "Hunlight Comics",
+  "lang": "en",
+  "baseUrl": "https://hunlightcomics.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "jinmangas",
+  "name": "Jinmangas",
+  "lang": "en",
+  "baseUrl": "https://mangafree.info",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "kaliscanorg",
+  "name": "KaliScan.org (unoriginal)",
+  "lang": "en",
+  "baseUrl": "https://kaliscan.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "kensscan",
+  "name": "Kensscan",
+  "lang": "en",
+  "baseUrl": "https://kensscan.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "archiveUrlSelector": "h3.manga-title a, .post-title a",
+   "mangaDetailsSelectorTitle": "h1.title",
+   "mangaDetailsSelectorDescription": "div.manga-meta-item.description",
+   "archiveSelector": "div.manga-item, .c-tabs-item__content",
+   "nextPageSelector": "a.next.page-numbers",
+   "supportsPostId": false,
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "kingofshojo",
+  "name": "King of Shojo",
+  "lang": "en",
+  "baseUrl": "https://kingofshojo.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "kissmangain",
+  "name": "Kissmanga.in",
+  "lang": "en",
+  "baseUrl": "https://kissmanga.in",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "kissmanga",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "ksgroupscans",
+  "name": "KSGroupScans",
+  "lang": "en",
+  "baseUrl": "https://ksgroupscans.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "lagoonscans",
+  "name": "Lagoon Scans",
+  "lang": "en",
+  "baseUrl": "https://lagoonscans.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "lgbtics",
+  "name": "Lgbtics",
+  "lang": "en",
+  "baseUrl": "https://lgbtics.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "comic",
+   "supportsPostId": false,
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "lhtranslation",
+  "name": "LHTranslation",
+  "lang": "en",
+  "baseUrl": "https://lhtranslation.net",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "lilymanga",
+  "name": "Lily Manga",
+  "lang": "en",
+  "baseUrl": "https://lilymanga.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "genreDirectory": "gl-genre",
+   "mangaSubString": "gl",
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "linkmanga",
+  "name": "LinkManga",
+  "lang": "en",
+  "baseUrl": "https://linkmanga.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "lovesjanescans",
+  "name": "Lovesjane Scans",
+  "lang": "en",
+  "baseUrl": "https://lovesjane.site",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjaxPaginated",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "madaradex",
+  "name": "MadaraDex",
+  "lang": "en",
+  "baseUrl": "https://madaradex.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "all",
+   "archiveUrlSelector": "h3 a",
+   "mangaDetailsSelectorTitle": "#mdxr-series-title",
+   "mangaDetailsSelectorAuthor": "[data-detail-field='author'] a",
+   "mangaDetailsSelectorArtist": "[data-detail-field='artist'] a",
+   "mangaDetailsSelectorStatus": "[data-detail-field='status']",
+   "mangaDetailsSelectorDescription": "#mdxr-summary-text",
+   "mangaDetailsSelectorThumbnail": ".mdxr-series-cover img",
+   "mangaDetailsSelectorGenre": "[data-term-group='genres'] a.mdxr-detail-term",
+   "mangaDetailsSelectorTag": "[data-term-group='tags'] a.mdxr-detail-term",
+   "seriesTypeSelector": ".mdxr-type-badge",
+   "altNameSelector": "[data-alternative-preview] bdi",
+   "chapterNameSelector": ".mdxr-chapter-name",
+   "chapterDateSelector": "time.chapter-release-date",
+   "chapterAjaxPaginatedParam": "mdxr_chapter_page",
+   "archiveSelector": "article.mdxr-card",
+   "nextPageSelector": "a[rel=next]",
+   "supportsPostId": false,
+   "chapterMode": "MangaAjaxPaginated",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "madarascans",
+  "name": "Madara Scans",
+  "lang": "en",
+  "baseUrl": "https://madarascans.net",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "mangaUrlDirectory": "/series",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "magusmanga",
+  "name": "Magus Manga",
+  "lang": "en",
+  "baseUrl": "https://magustoon.org",
+  "theme": "iken",
+  "nsfw": false,
+  "overrides": {
+   "sortPagesByFilename": true
+  }
+ },
+ {
+  "id": "manga18free",
+  "name": "Manga18Free",
+  "lang": "en",
+  "baseUrl": "https://manga18free.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "AdminAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "manga18x",
+  "name": "Manga 18x",
+  "lang": "en",
+  "baseUrl": "https://manga18x.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangabuddy",
+  "name": "MangaK",
+  "lang": "en",
+  "baseUrl": "https://mangak.io",
+  "theme": "mangak",
+  "nsfw": true,
+  "overrides": {}
+ },
+ {
+  "id": "mangadistrict",
+  "name": "Manga District",
+  "lang": "en",
+  "baseUrl": "https://mangadistrict.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "series",
+   "genreDirectory": "publication-genre",
+   "chapterDateSelector": ".chapter-release-date .timediff",
+   "pageListParseSelector": "div.page-break img:not(noscript img):not(#image-99999)",
+   "nextPageSelector": ".wp-pagenavi a.last",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "mangaeclipse",
+  "name": "Manga Eclipse",
+  "lang": "en",
+  "baseUrl": "https://mangaeclipse.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangaforfreecom",
+  "name": "Mangaforfree.com",
+  "lang": "en",
+  "baseUrl": "https://mangaforfree.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjaxPaginated",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangafree",
+  "name": "Mangafree",
+  "lang": "en",
+  "baseUrl": "https://mangafree.info",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangagg",
+  "name": "MangaGG",
+  "lang": "en",
+  "baseUrl": "https://mangagg.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "comic",
+   "chapterMode": "MangaAjaxPaginated",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangahot",
+  "name": "MangaHot",
+  "lang": "en",
+  "baseUrl": "https://mangahot.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "genreDirectory": "genre",
+   "seriesTypeSelector": ".post-content_item:has(h5:matchesOwn(^\\s*Type\\s*$)) .summary-content",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangamaniacs",
+  "name": "MangaManiacs",
+  "lang": "en",
+  "baseUrl": "https://mangamaniacs.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangaowlio",
+  "name": "MangaOwl.io (unoriginal)",
+  "lang": "en",
+  "baseUrl": "https://mangaowl.io",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "read-1",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangaparktv",
+  "name": "MangaPark.tv (unoriginal)",
+  "lang": "en",
+  "baseUrl": "https://mangapark.tv",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangareadorg",
+  "name": "MangaRead.org",
+  "lang": "en",
+  "baseUrl": "https://www.mangaread.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangasushi",
+  "name": "Mangasushi",
+  "lang": "en",
+  "baseUrl": "https://mangasushi.org",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangatrend",
+  "name": "Manga Trend",
+  "lang": "en",
+  "baseUrl": "https://mangatrend.org",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "manhuahot",
+  "name": "ManhuaHot",
+  "lang": "en",
+  "baseUrl": "https://manhuahot.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "manhuanext",
+  "name": "Manhuanext",
+  "lang": "en",
+  "baseUrl": "https://manhuanext.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "manhuaplus",
+  "name": "Manhua Plus",
+  "lang": "en",
+  "baseUrl": "https://manhuaplus.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "pageListParseSelector": ".read-container img",
+   "filterNonMangaItems": false,
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "manhuaus",
+  "name": "ManhuaUS",
+  "lang": "en",
+  "baseUrl": "https://manhuaus.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "filterNonMangaItems": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "manhwa18today",
+  "name": "Manhwa18.today",
+  "lang": "en",
+  "baseUrl": "https://www.manhwa18.today",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "manhwa68",
+  "name": "Manhwa68",
+  "lang": "en",
+  "baseUrl": "https://manhwa68.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "filterNonMangaItems": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "manhwacomics",
+  "name": "Manhwa Comics",
+  "lang": "en",
+  "baseUrl": "https://manhwacomics.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "manhwa",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "manhwaden",
+  "name": "ManhwaDen",
+  "lang": "en",
+  "baseUrl": "https://www.manhwaden.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "filterNonMangaItems": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "manhwahubto",
+  "name": "ManhwaHub.to",
+  "lang": "en",
+  "baseUrl": "https://manhwahub.to",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "manhwa",
+   "genreDirectory": "genre",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "manhwareads",
+  "name": "Manhwa Reads",
+  "lang": "en",
+  "baseUrl": "https://manhwareads.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "manhwatoon",
+  "name": "Manhwa Toon",
+  "lang": "en",
+  "baseUrl": "https://www.manhwatoon.me",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "manhwatop",
+  "name": "Manhwatop",
+  "lang": "en",
+  "baseUrl": "https://manhwatop.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "filterNonMangaItems": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "novelcrow",
+  "name": "NovelCrow",
+  "lang": "en",
+  "baseUrl": "https://novelcrow.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "comic",
+   "genreDirectory": "comic-genre",
+   "mangaDetailsSelectorAuthor": "div.artist-content > a",
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "nyxscans",
+  "name": "Nyx Scans",
+  "lang": "en",
+  "baseUrl": "https://nyxscans.com",
+  "theme": "iken",
+  "nsfw": false,
+  "overrides": {
+   "hideNovelsListedAsComics": true
+  }
+ },
+ {
+  "id": "octopusmanga",
+  "name": "OctopusManga",
+  "lang": "en",
+  "baseUrl": "https://octopusmanga.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "orchisasia",
+  "name": "Orchisasia",
+  "lang": "en",
+  "baseUrl": "https://www.orchisasia.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "comic",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "orionscans",
+  "name": "Orion Scans",
+  "lang": "en",
+  "baseUrl": "https://orion-scans.com",
+  "theme": "iken",
+  "nsfw": false,
+  "overrides": {}
+ },
+ {
+  "id": "paritehaber",
+  "name": "Paritehaber",
+  "lang": "en",
+  "baseUrl": "https://www.paritehaber.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "petrotechsociety",
+  "name": "Petrotechsociety",
+  "lang": "en",
+  "baseUrl": "https://www.petrotechsociety.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "pornhwaz",
+  "name": "Pornhwaz",
+  "lang": "en",
+  "baseUrl": "https://www.pornhwaz.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "rackus",
+  "name": "Rackus",
+  "lang": "en",
+  "baseUrl": "https://rackusreads.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "ragescans",
+  "name": "Rage Scans",
+  "lang": "en",
+  "baseUrl": "https://ragescans.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "chapterListSelector": "li:has(.chbox .eph-num):not(:has([data-bs-target='#lockedChapterModal']))",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "ravenscans",
+  "name": "Raven Scans",
+  "lang": "en",
+  "baseUrl": "https://ravenscans.org",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "mangaUrlDirectory": "/manga",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "rizzcomic",
+  "name": "Rizz Comic",
+  "lang": "en",
+  "baseUrl": "https://rizzfables.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "formParameter": "TypeValue",
+   "mangaUrlDirectory": "/series",
+   "datePattern": "dd MMM yyyy",
+   "pageSelector": "div#readerarea > img",
+   "listSelector": "div.bsx a",
+   "supportsFilterFetching": false,
+   "baseClass": "MangaThemesiaAlt"
+  }
+ },
+ {
+  "id": "rokaricomics",
+  "name": "RokariComics",
+  "lang": "en",
+  "baseUrl": "https://rokaricomics.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "chapterListSelector": "#chapterlist li:has(div.chbox):has(div.eph-num):has(a[href]):not(:has(.text-gold))",
+   "baseClass": "MangaThemesiaAlt"
+  }
+ },
+ {
+  "id": "rosesquadscans",
+  "name": "Rose Squad Scans",
+  "lang": "en",
+  "baseUrl": "https://rosesquadscans.aishiteru.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "supportsFilterFetching": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "rubycomics",
+  "name": "Ruby Comics",
+  "lang": "en",
+  "baseUrl": "https://rubycomics.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaDetailsSelectorDescription": "div.description-summary div.limit-html",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "s2manga",
+  "name": "S2Manga",
+  "lang": "en",
+  "baseUrl": "https://s2read.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "sanascans",
+  "name": "Sana Scans",
+  "lang": "en",
+  "baseUrl": "https://sanascans.com",
+  "theme": "iken",
+  "nsfw": false,
+  "overrides": {
+   "sortPagesByFilename": true
+  }
+ },
+ {
+  "id": "setsuscans",
+  "name": "Setsu Scans",
+  "lang": "en",
+  "baseUrl": "https://setsuscans.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaDetailsSelectorStatus": "div.summary-heading:contains(status) + div.summary-content",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "sleepytranslations",
+  "name": "Sleepy Translations",
+  "lang": "en",
+  "baseUrl": "https://sleepytranslations.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "thunderscans",
+  "name": "Thunder Scans",
+  "lang": "en",
+  "baseUrl": "https://en-thunderscans.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "mangaUrlDirectory": "/comics",
+   "baseClass": "MangaThemesiaAlt"
+  }
+ },
+ {
+  "id": "toongod",
+  "name": "ToonGod",
+  "lang": "en",
+  "baseUrl": "https://www.toongod.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "webtoons",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "toonily",
+  "name": "Toonily",
+  "lang": "en",
+  "baseUrl": "https://toonily.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "serie",
+   "genreDirectory": "genre",
+   "mangaDetailsSelectorDescription": "div.content-area div.summary__content",
+   "getHomeUrl": "$baseUrl/$mangaSubString/?m_orderby=views",
+   "sendViewCount": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "toonilyme",
+  "name": "ToonTop",
+  "lang": "en",
+  "baseUrl": "https://toontop.io",
+  "theme": "mangak",
+  "nsfw": true,
+  "overrides": {}
+ },
+ {
+  "id": "toonizy",
+  "name": "Toonizy",
+  "lang": "en",
+  "baseUrl": "https://toonizy.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "webtoon",
+   "mangaDetailsSelectorTitle": ".post-content h3",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "topmanhua",
+  "name": "Top Manhua",
+  "lang": "en",
+  "baseUrl": "https://mangatop.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "series",
+   "filterNonMangaItems": false,
+   "chapterMode": "MangaAjaxPaginated",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "topmanhuafan",
+  "name": "TopManhua.fan",
+  "lang": "en",
+  "baseUrl": "https://www.topmanhua.fan",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "manhua",
+   "chapterListSelector": "div.wp-manga-chapter",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "tritiniascans",
+  "name": "TritiniaScans",
+  "lang": "en",
+  "baseUrl": "https://tritinia.org",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "violetscans",
+  "name": "Violet Scans",
+  "lang": "en",
+  "baseUrl": "https://violetmanga.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "mangaUrlDirectory": "/comics",
+   "seriesAltNameSelector": ".alternative .desktop-titles",
+   "searchMangaSelector": ".utao .uta .imgu, .listupd .bs .bsx:not(:has(.novelabel)), .listo .bs .bsx:not(:has(.novelabel))",
+   "chapterListSelector": "#chapterlist li:not(:has(svg))",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "vortexscans",
+  "name": "Vortex Scans",
+  "lang": "en",
+  "baseUrl": "https://vortexscans.org",
+  "theme": "iken",
+  "nsfw": false,
+  "overrides": {
+   "hideNovelsListedAsComics": true
+  }
+ },
+ {
+  "id": "wearehunger",
+  "name": "KokoMangas",
+  "lang": "en",
+  "baseUrl": "https://kokomangas.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "webtoonscan",
+  "name": "WebtoonScan",
+  "lang": "en",
+  "baseUrl": "https://webtoonscan.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "manhwa",
+   "genreDirectory": "genre",
+   "seriesTypeSelector": ".post-content_item:has(h5:matchesOwn(^\\s*Type\\s*$)) .summary-content",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "webtoonxyz",
+  "name": "WebtoonXYZ",
+  "lang": "en",
+  "baseUrl": "https://www.webtoon.xyz",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "read",
+   "genreDirectory": "webtoon-genre",
+   "sendViewCount": false,
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "wildtoon",
+  "name": "Wildtoon",
+  "lang": "en",
+  "baseUrl": "https://wildtoon.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "mangaUrlDirectory": "/webtoon",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "wuxiaworld",
+  "name": "WuxiaWorld",
+  "lang": "en",
+  "baseUrl": "https://wuxiaworld.site",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaSubString": "novel",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "yakshacomics",
+  "name": "YakshaComics",
+  "lang": "en",
+  "baseUrl": "https://yakshacomics.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "yaoihub",
+  "name": "Yaoihub",
+  "lang": "en",
+  "baseUrl": "https://yaoihub.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "yaoiscan",
+  "name": "YaoiScan",
+  "lang": "en",
+  "baseUrl": "https://yaoiscan.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "zazamanga",
+  "name": "Zazamanga",
+  "lang": "en",
+  "baseUrl": "https://www.zazamanga.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaDetailsSelectorStatus": "div.summary-heading:contains(Status) + div",
+   "mangaDetailsSelectorGenre": "div.post-content div.tags a",
+   "nextPageSelector": "ul.pagination > li:last-child:not(.disabled) > a[href]",
+   "chapterListSelector": "div.wp-manga-chapter",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "apollcomics",
+  "name": "ApollComics",
+  "lang": "es",
+  "baseUrl": "https://apollcomics.es",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "asialotus",
+  "name": "Asia Lotus",
+  "lang": "es",
+  "baseUrl": "https://asialotuss.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "barmanga",
+  "name": "BarManga",
+  "lang": "es",
+  "baseUrl": "https://archiviumbar.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaDetailsSelectorTitle": ".breadcrumb > li:last-child > a",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "begatranslation",
+  "name": "Bega Translation",
+  "lang": "es",
+  "baseUrl": "https://begatranslation.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "series",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "bloomscans",
+  "name": "Bloom Scans",
+  "lang": "es",
+  "baseUrl": "https://bloomscans.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "mangaUrlDirectory": "/series",
+   "seriesTitleSelector": ".lrs-title",
+   "seriesThumbnailSelector": "img.lrs-cover",
+   "seriesDescriptionSelector": ".lrs-syn-wrap",
+   "seriesStatusSelector": ".lrs-infotable tr:contains(Status) td:last-child",
+   "seriesGenreSelector": ".lrs-genre",
+   "chapterListSelector": "#lrs-native-chapterlist li",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "bokugentranslation",
+  "name": "BokugenTranslation",
+  "lang": "es",
+  "baseUrl": "https://bokugents.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "datePattern": "d MMMM, yyyy",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "bymichiscan",
+  "name": "Bymichi Scan",
+  "lang": "es",
+  "baseUrl": "https://bymichiby.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "hasProjectPage": true,
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "cerberusseries",
+  "name": "Cerberus Series",
+  "lang": "es",
+  "baseUrl": "https://legionscans.com/wp",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "doujinshell",
+  "name": "DoujinsHell",
+  "lang": "es",
+  "baseUrl": "https://doujinshell.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "doujin",
+   "pageListParseSelector": ".reading-content img:not(.aligncenter)",
+   "chapterListSelector": "div.listing-chapters_wrap li.wp-manga-chapter",
+   "filterNonMangaItems": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "dragontranslationorg",
+  "name": "DragonTranslation.org",
+  "lang": "es",
+  "baseUrl": "https://dragontranslation.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "filterGenresSelector": "body",
+   "archiveUrlSelector": "a",
+   "mangaDetailsSelectorTitle": ".type-wp-manga h1",
+   "mangaDetailsSelectorStatus": "span:matchesOwn(^Estado$) + span",
+   "mangaDetailsSelectorDescription": "div:has(> p):has(+ button)",
+   "mangaDetailsSelectorThumbnail": "img.wp-post-image",
+   "mangaDetailsSelectorGenre": "div > a[href*=/manga-genre/]",
+   "seriesTypeSelector": "h1 span",
+   "altNameSelector": "span:matchesOwn(^Alternativo$) + span",
+   "pageListParseSelector": "img.wp-manga-chapter-img",
+   "archiveSelector": "a:has(img.wp-post-image)",
+   "supportsPostId": false,
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "hadesnofansub",
+  "name": "Hades no Fansub",
+  "lang": "es",
+  "baseUrl": "https://lectorhades.latamtoon.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "tmo",
+   "mangaDetailsSelectorStatus": "div.summary_content > div.post-content div.post-content_item:has(div.summary-heading:contains(Status)) div.summary-content",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "houseofotakus",
+  "name": "House Of Otakus",
+  "lang": "es",
+  "baseUrl": "https://houseofotakusv2.xyz",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "infrafandub",
+  "name": "InfraFandub",
+  "lang": "es",
+  "baseUrl": "https://infrafandub.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "archiveUrlSelector": "div.title a",
+   "mangaDetailsSelectorTitle": "h1.series-title",
+   "mangaDetailsSelectorAuthor": "div.series-details div.detail-item:contains(Autor) span.detail-value",
+   "mangaDetailsSelectorArtist": "div.series-details div.detail-item:contains(Artista) span.detail-value",
+   "mangaDetailsSelectorGenre": "div.genres a.genre-tag",
+   "mangaDetailsSelectorDescription": "div.summary-text",
+   "mangaDetailsSelectorThumbnail": "aside.sidebar img.series-cover",
+   "mangaDetailsSelectorStatus": "div.series-details div.detail-item:contains(Estado) span.detail-value",
+   "archiveSelector": "div.manga-item",
+   "supportsPostId": false,
+   "supportsLatest": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "inmortalscan",
+  "name": "Inmortal Scan",
+  "lang": "es",
+  "baseUrl": "https://scan-inmortal.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaSubString": "mg",
+   "mangaDetailsSelectorTitle": "h1",
+   "mangaDetailsSelectorStatus": "span.scanim-series-status",
+   "mangaDetailsSelectorDescription": "div.scanim-series-description p:not(.scanim-seo-info p)",
+   "mangaDetailsSelectorThumbnail": "div.scanim-series-cover img",
+   "mangaDetailsSelectorGenre": "a[href*='manga-genre']",
+   "altNameSelector": "p.scanim-series-alternative",
+   "chapterListSelector": "li.wp-manga-chapter:not(.premium-block)",
+   "supportsFilterFetching": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "inventariooculto",
+  "name": "Inventario Oculto",
+  "lang": "es",
+  "baseUrl": "https://inventariooculto.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "kazokuden",
+  "name": "Kazoku Den",
+  "lang": "es",
+  "baseUrl": "https://www.kazokuden.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "mangasnosekai",
+  "name": "Mangas No Sekai",
+  "lang": "es",
+  "baseUrl": "https://mangasnosekai.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "archiveUrlSelector": "a[href]",
+   "archiveTitleSelector": "figcaption",
+   "mangaDetailsSelectorTitle": "div.thumble-container p.titleMangaSingle",
+   "mangaDetailsSelectorThumbnail": "div.thumble-container img.img-responsive",
+   "mangaDetailsSelectorDescription": "section#section-sinopsis > p",
+   "mangaDetailsSelectorStatus": "section#section-sinopsis div.d-flex:has(div:contains(Estado)) p",
+   "mangaDetailsSelectorAuthor": "section#section-sinopsis div.d-flex:has(div:contains(Autor)) p a",
+   "mangaDetailsSelectorGenre": "section#section-sinopsis div.d-flex:has(div:contains(Generos)) p a",
+   "altNameSelector": "section#section-sinopsis div.d-flex:has(div:contains(Otros nombres)) p",
+   "archiveSelector": "div.page-listing-item > div.row > div",
+   "supportsPostId": false,
+   "supportsFilterFetching": false,
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "mangatv",
+  "name": "Manga  TV",
+  "lang": "es",
+  "baseUrl": "https://mangatv.net",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "mangaUrlDirectory": "/lista",
+   "datePattern": "yyyy-MM-dd",
+   "seriesDescriptionSelector": "b:contains(Sinopsis) + span",
+   "chapterListSelector": "#chapterlist ul.clstyle li:has(.dt a)",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "marmota",
+  "name": "Marmota",
+  "lang": "es",
+  "baseUrl": "https://marmota.me",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaSubString": "comic",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "monopolyscan",
+  "name": "Monopoly Scan",
+  "lang": "es",
+  "baseUrl": "https://monopolymanhua.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mundomanhwa",
+  "name": "Mundo Manhwa",
+  "lang": "es",
+  "baseUrl": "https://mundomanhwa.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "nekoscans",
+  "name": "NekoScans",
+  "lang": "es",
+  "baseUrl": "https://nekoproject.org",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "ragnarokscanlation",
+  "name": "Ragnarok Scanlation",
+  "lang": "es",
+  "baseUrl": "https://ragnarokscanlation.org",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaSubString": "series",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "rakuentranslations",
+  "name": "Rakuen Translations",
+  "lang": "es",
+  "baseUrl": "https://rakuentranslations.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "richtoscan",
+  "name": "RichtoScan",
+  "lang": "es",
+  "baseUrl": "https://r1.richtoon.top",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterListSelector": "li.wp-manga-chapter:not(.premium-block)",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "taurusfansub",
+  "name": "Taurus Fansub",
+  "lang": "es",
+  "baseUrl": "https://lectortaurus.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaDetailsSelectorTitle": "h1.post-title",
+   "mangaDetailsSelectorStatus": "div.manga-status span:last-child",
+   "mangaDetailsSelectorDescription": "div.summary__content p",
+   "filterGenresSelector": ".manga-genres",
+   "supportsPostId": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "toones",
+  "name": "Toon-es",
+  "lang": "es",
+  "baseUrl": "https://toon-es.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "topcomicporno",
+  "name": "TopComicPorno",
+  "lang": "es",
+  "baseUrl": "https://topcomicporno.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "topcomicpornonet",
+  "name": "TopComicPorno.net",
+  "lang": "es",
+  "baseUrl": "https://topcomicporno.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "uchuujinprojects",
+  "name": "Uchuujin Projects",
+  "lang": "es",
+  "baseUrl": "https://uchuujinmangas.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "datePattern": "d 'de' MMMM 'de' yyyy",
+   "hasProjectPage": true,
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "undertranslations",
+  "name": "UnderTranslations",
+  "lang": "es",
+  "baseUrl": "https://undertranslations.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "vermanhwas",
+  "name": "Ver Manhwas",
+  "lang": "es",
+  "baseUrl": "https://vermanhwa.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "yurionline",
+  "name": "Yuri-Online",
+  "lang": "es",
+  "baseUrl": "https://yuri-online.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "hentaiscantrad",
+  "name": "Hentai-Scantrad",
+  "lang": "fr",
+  "baseUrl": "https://hentai-scantrad.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaDetailsSelectorStatus": "div.summary-heading:contains(Ãtat) + .summary-content",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "hentaizone",
+  "name": "HentaiZone",
+  "lang": "fr",
+  "baseUrl": "https://hentaizone.xyz",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "tous-les-mangas",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "lelmanga",
+  "name": "Lelmanga",
+  "lang": "fr",
+  "baseUrl": "https://www.lelmanga.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "altNamePrefix": "Nom alternatif: ",
+   "seriesAuthorSelector": ".imptdt:contains(Auteur) i",
+   "seriesArtistSelector": ".imptdt:contains(Artiste) i",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "mabrute",
+  "name": "Ma Brute",
+  "lang": "fr",
+  "baseUrl": "https://mabrute.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "archiveUrlSelector": ".mo2-release-title",
+   "mangaDetailsSelectorAuthor": ".mo2-hd-chip:has(.mo2-hd-chip-label:contains(Auteur)) strong",
+   "mangaDetailsSelectorArtist": ".mo2-hd-chip:has(.mo2-hd-chip-label:contains(Artiste)) strong",
+   "mangaDetailsSelectorStatus": ".mo2-hd-status",
+   "mangaDetailsSelectorThumbnail": ".mo2-hd-cover img",
+   "mangaDetailsSelectorGenre": ".mo2-hd-genres a",
+   "seriesTypeSelector": ".mo2-hd-type",
+   "altNameSelector": ".mo2-hd-chip.mo2-hd-alt em",
+   "archiveSelector": ".mo2-archive-card",
+   "searchCardSelector": ".mo2-archive-card",
+   "supportsPostId": false,
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangahubfr",
+  "name": "MangaHub.fr",
+  "lang": "fr",
+  "baseUrl": "https://mangahub.fr",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterListSelector": "li.wp-manga-chapter:not(.vip-permission)",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangascantrad",
+  "name": "Manga-Scantrad",
+  "lang": "fr",
+  "baseUrl": "https://manga-scantrad.io",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "pantheonscan",
+  "name": "Pantheon Scan",
+  "lang": "fr",
+  "baseUrl": "https://pantheon-scan.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "sushiscan",
+  "name": "Sushi-Scan",
+  "lang": "fr",
+  "baseUrl": "https://sushiscan.net",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "mangaUrlDirectory": "/catalogue",
+   "datePattern": "d MMMM yyyy",
+   "altNamePrefix": "Nom alternatif : ",
+   "seriesAuthorSelector": ".infotable tr:contains(Auteur) td:last-child",
+   "seriesStatusSelector": ".infotable tr:contains(Statut) td:last-child",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "toonfr",
+  "name": "Toon FR",
+  "lang": "fr",
+  "baseUrl": "https://toonfr.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "webtoon",
+   "mangaDetailsSelectorTitle": ".post-content h3",
+   "mangaDetailsSelectorStatus": "div.summary-heading:contains(Statut) + div.summary-content",
+   "altNameSelector": ".post-content_item:contains(Autre nom) .summary-content",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "astralscans",
+  "name": "Astral Scans",
+  "lang": "id",
+  "baseUrl": "https://astralscans.site",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "hasProjectPage": true,
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "dojingnet",
+  "name": "Dojing.net",
+  "lang": "id",
+  "baseUrl": "https://dojing.net",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "hasProjectPage": true,
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "izanamiscans",
+  "name": "Izanami Scans",
+  "lang": "id",
+  "baseUrl": "https://izanamiscans.my.id",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "seriesAuthorSelector": ".fmed b:contains(Penulis) + span",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "kanzenin",
+  "name": "Kanzenin",
+  "lang": "id",
+  "baseUrl": "https://kanzenin.info",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "klikmanga",
+  "name": "KlikManga",
+  "lang": "id",
+  "baseUrl": "https://klikmanga.org",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaSubString": "daftar-komik",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "kombatch",
+  "name": "Kombatch",
+  "lang": "id",
+  "baseUrl": "https://kombatch.cc",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "seriesAuthorSelector": ".imptdt-author-sub-2 .js-button-custom",
+   "seriesArtistSelector": ".imptdt-artist-sub-2 .js-button-custom",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "komikdewasa",
+  "name": "Komik Dewasak",
+  "lang": "id",
+  "baseUrl": "https://komikdewasa.mom",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "mangaUrlDirectory": "/komik",
+   "datePattern": "d MMMM yyyy",
+   "hasProjectPage": true,
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "komikdewasaart",
+  "name": "Komik Dewasa Art",
+  "lang": "id",
+  "baseUrl": "https://komikdewasa.art",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "mangaUrlDirectory": "/komik",
+   "datePattern": "dd/MM/yyyy",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "komikindo",
+  "name": "Komikindo",
+  "lang": "id",
+  "baseUrl": "https://komikindo.click",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "hasProjectPage": true,
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "komikmu",
+  "name": "Komikmu",
+  "lang": "id",
+  "baseUrl": "https://komikmu.top",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "mangaUrlDirectory": "/komik",
+   "datePattern": "dd/MM/yyyy",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "komikstation",
+  "name": "Komik Station",
+  "lang": "id",
+  "baseUrl": "https://komikstation.org",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "projectPageString": "/project-list",
+   "pageSelector": "div#readerarea img:not(noscript img)",
+   "hasProjectPage": true,
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "komiktap",
+  "name": "Komiktap",
+  "lang": "id",
+  "baseUrl": "https://komiktap.info",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "kumapoi",
+  "name": "KumaPoi",
+  "lang": "id",
+  "baseUrl": "https://kumapoi.info",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "hasProjectPage": true,
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "kuromanga",
+  "name": "Kuro Manga",
+  "lang": "id",
+  "baseUrl": "https://kuromanga.id",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "mangacan",
+  "name": "Manga Can",
+  "lang": "id",
+  "baseUrl": "https://mangacanblog.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "mangaUrlDirectory": "",
+   "seriesGenreSelector": ".seriestugenre a[href*=genre]",
+   "pageSelector": "div.images img",
+   "supportsLatest": false,
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "mangasusu",
+  "name": "Mangasusu",
+  "lang": "id",
+  "baseUrl": "https://mangasusuku.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "mangaUrlDirectory": "/komik",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "manhwalandbaby",
+  "name": "ManhwaLand.baby (unoriginal)",
+  "lang": "id",
+  "baseUrl": "https://www.manhwaland.baby",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "manhwalistid",
+  "name": "Manhwa List",
+  "lang": "id",
+  "baseUrl": "https://m1.manhwalist.my.id",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "mihentai",
+  "name": "Mihentai",
+  "lang": "id",
+  "baseUrl": "https://mihentai.net",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "ngomik",
+  "name": "Ngomik (unoriginal)",
+  "lang": "id",
+  "baseUrl": "https://02.ngomik.cc",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "projectPageString": "/pj",
+   "hasProjectPage": true,
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "noromax",
+  "name": "Noromax",
+  "lang": "id",
+  "baseUrl": "https://noromax02.my.id",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "pageSelector": "div#readerarea img:not(noscript img)",
+   "hasProjectPage": true,
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "otascans",
+  "name": "Ota Scans",
+  "lang": "id",
+  "baseUrl": "https://yurilab.top",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "series",
+   "genreDirectory": "series-genre",
+   "mangaDetailsSelectorTitle": "h1.post-title",
+   "archiveSelector": "div.manga__item",
+   "chapterMode": "MangaAjaxPaginated",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "rosyscans",
+  "name": "Rosyscans",
+  "lang": "id",
+  "baseUrl": "https://rosyscans.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "hasProjectPage": true,
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "sasangeyou",
+  "name": "Sasangeyou",
+  "lang": "id",
+  "baseUrl": "https://sasangeyou.net",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "datePattern": "MM/dd/yyyy",
+   "hasProjectPage": false,
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "sektedoujin",
+  "name": "Sekte Doujin",
+  "lang": "id",
+  "baseUrl": "https://sektedoujin.cc",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "animeshinigami",
+  "name": "AnimeShinigami",
+  "lang": "it",
+  "baseUrl": "https://www.animeshinigami.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "shinobiscans",
+  "name": "Shinobi Scans",
+  "lang": "it",
+  "baseUrl": "https://shinobiscans.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "walpurgisscan",
+  "name": "Walpurgi Scan",
+  "lang": "it",
+  "baseUrl": "https://www.walpurgiscan.it",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "kmansin09",
+  "name": "Kmansin09",
+  "lang": "ja",
+  "baseUrl": "https://kmansin09.top",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "manga24",
+  "name": "망가24",
+  "lang": "ko",
+  "baseUrl": "https://ko.manga24.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "acervohentai",
+  "name": "Acervo Hentai",
+  "lang": "pt-BR",
+  "baseUrl": "https://acervohentai.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "manhwa",
+   "genreDirectory": "tag-manhwa",
+   "mangaDetailsSelectorStatus": "div.post-status .summary-heading:contains(Status) + .summary-content",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "amuy",
+  "name": "Amuy",
+  "lang": "pt-BR",
+  "baseUrl": "https://apenasmaisumyaoi.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "arthurscan",
+  "name": "Arthur Scan",
+  "lang": "pt-BR",
+  "baseUrl": "https://arthurscan.xyz",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "filterGenresSelector": ".genre-item",
+   "supportsPostId": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "blackparadise",
+  "name": "Black Paradise",
+  "lang": "pt-BR",
+  "baseUrl": "https://blackparadiseyaoi.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "altNameSelector": ".post-content_item:contains(Nome) .summary-content",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "borutoexplorer",
+  "name": "Boruto Explorer",
+  "lang": "pt-BR",
+  "baseUrl": "https://leitor.borutoexplorer.com.br",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "cafecomyaoi",
+  "name": "Café com Yaoi",
+  "lang": "pt-BR",
+  "baseUrl": "https://cafecomyaoi.com.br",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "covenscan",
+  "name": "Coven Scan",
+  "lang": "pt-BR",
+  "baseUrl": "https://covendasbruxonas.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaDetailsSelectorAuthor": "div.post-content_item:contains(Author) > div.summary-content",
+   "supportsPostId": false,
+   "supportsFilterFetching": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "euphoriascan",
+  "name": "Euphoria Scan",
+  "lang": "pt-BR",
+  "baseUrl": "https://euphoriascan.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaDetailsSelectorStatus": "div.summary-heading:contains(Status) + div.summary-content",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "fleurblanche",
+  "name": "Fleur Blanche",
+  "lang": "pt-BR",
+  "baseUrl": "https://squadxfbs.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "archiveUrlSelector": ".post-title a:not(:has(.manga-title-badges))",
+   "mangaDetailsSelectorStatus": "div.post-content_item:contains(Status) > div.summary-content",
+   "mangaDetailsSelectorDescription": "div.manga-summary",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "flowermanga",
+  "name": "FlowerManga.net",
+  "lang": "pt-BR",
+  "baseUrl": "https://flowermangas.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterDateSelector": ".chapter-release-date .timediff",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "hentaiteca",
+  "name": "Hentai Teca",
+  "lang": "pt-BR",
+  "baseUrl": "https://hentaiteca.online",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "hentaitecanet",
+  "name": "Hentai Teca.net",
+  "lang": "pt-BR",
+  "baseUrl": "https://hentaiteca.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "obra",
+   "mangaDetailsSelectorStatus": "div.post-status .summary-heading:contains(Status) + .summary-content",
+   "seriesTypeSelector": ".summary-heading:contains(Tipo) + .summary-content",
+   "getHomeUrl": "$baseUrl/$mangaSubString/?m_orderby=views",
+   "supportsPostId": false,
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "hotcabaretscan",
+  "name": "Hot Cabaret Scan",
+  "lang": "pt-BR",
+  "baseUrl": "https://hotcabaretscan.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "huntersscans",
+  "name": "Hunters Scan",
+  "lang": "pt-BR",
+  "baseUrl": "https://readhunters.xyz",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "read",
+   "mangaDetailsSelectorStatus": "div.summary-heading:contains(Status) + div",
+   "chapterMode": "MangaAjaxPaginated",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "inkapk",
+  "name": "Inkapk",
+  "lang": "pt-BR",
+  "baseUrl": "https://inkapk.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "obras",
+   "filterGenresSelector": ".ink-genre-bar",
+   "genreDirectory": "obras-genre",
+   "mangaDetailsSelectorTitle": ".ink-det-title",
+   "mangaDetailsSelectorThumbnail": ".ink-det-cover img",
+   "mangaDetailsSelectorDescription": ".ink-det-desc",
+   "mangaDetailsSelectorGenre": ".ink-det-genres .ink-genre-pill",
+   "mangaDetailsSelectorStatus": ".lbl:contains(Status) + span",
+   "mangaDetailsSelectorAuthor": ".lbl:contains(Autor) + span",
+   "mangaDetailsSelectorArtist": ".lbl:contains(Arte) + span",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "kamisamaexplorer",
+  "name": "Kami Sama Explorer",
+  "lang": "pt-BR",
+  "baseUrl": "https://leitor.kamisama.com.br",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "littletyrant",
+  "name": "Little Tyrant",
+  "lang": "pt-BR",
+  "baseUrl": "https://tiraninha.world",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "archiveUrlSelector": ".card-info a",
+   "mangaDetailsSelectorDescription": ".summary-text-scroll",
+   "mangaDetailsSelectorAuthor": ".attr-label:contains(AUTOR) + .attr-value",
+   "mangaDetailsSelectorArtist": ".attr-label:contains(ARTISTA) + .attr-value",
+   "mangaDetailsSelectorStatus": ".attr-label:contains(STATUS) + .attr-value",
+   "chapterNameSelector": "[class*=-chapter-name]",
+   "chapterDateSelector": "[class*=-chapter-date]",
+   "archiveSelector": "[id*=-entry-]",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangalivreto",
+  "name": "Manga Livre.to",
+  "lang": "pt-BR",
+  "baseUrl": "https://mangalivre.to",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterDateSelector": ".chapter-date",
+   "chapterListSelector": ".listing-chapters-wrap .chapter-box",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "minitwoscan",
+  "name": "MiniTwo Scan",
+  "lang": "pt-BR",
+  "baseUrl": "https://minitwoscan.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "AdminAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "montetai",
+  "name": "Monte Tai",
+  "lang": "pt-BR",
+  "baseUrl": "https://montetaiscanlator.xyz",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaDetailsSelectorThumbnail": ".mtx-cover img",
+   "mangaDetailsSelectorAuthor": ".mtx-side-item:contains(Autor) .mtx-side-value",
+   "mangaDetailsSelectorArtist": ".mtx-side-item:contains(Artista) .mtx-side-value",
+   "mangaDetailsSelectorGenre": ".mtx-chip-list a",
+   "mangaDetailsSelectorDescription": ".mtx-synopsis",
+   "mangaDetailsSelectorStatus": ".mtx-pill-status",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mrtenzus",
+  "name": "MR Tenzus",
+  "lang": "pt-BR",
+  "baseUrl": "https://mrtenzus.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "nebulosascan",
+  "name": "Nebulosa Scan",
+  "lang": "pt-BR",
+  "baseUrl": "https://nebulosascan.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "ninjascan",
+  "name": "Ninja Scan",
+  "lang": "pt-BR",
+  "baseUrl": "https://ninjacomics.xyz",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "nocturnesummer",
+  "name": "Nocturne Summer",
+  "lang": "pt-BR",
+  "baseUrl": "https://nocfsb.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaDetailsSelectorStatus": "div.post-content_item:contains(Estado) > div.summary-content",
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "noindexscan",
+  "name": "Hanami Heaven",
+  "lang": "pt-BR",
+  "baseUrl": "https://hanamiheaven.org",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "todas-as-obras",
+   "orderQueryParameter": "ordem",
+   "searchQueryParameter": "busca",
+   "archiveUrlSelector": ".mch-catalogue-card__title a",
+   "mangaDetailsSelectorTitle": "#mch-work-title",
+   "mangaDetailsSelectorStatus": ".mch-work__status",
+   "mangaDetailsSelectorDescription": "#mch-work-synopsis",
+   "mangaDetailsSelectorThumbnail": ".mch-work__cover img",
+   "nextPageSelector": ".mch-catalogue__pages a.next",
+   "archiveSelector": "li.mch-catalogue-card:not(:has(.mch-catalogue-card__meta span:contains(Novel)))",
+   "getHomeUrl": "$baseUrl/$mangaSubString/",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "pinkseaunicorn",
+  "name": "Pink Sea Unicorn",
+  "lang": "pt-BR",
+  "baseUrl": "https://psunicorn.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "portalyaoi",
+  "name": "Portal Yaoi",
+  "lang": "pt-BR",
+  "baseUrl": "https://portalyaoi.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "tankouhentai",
+  "name": "Tankou Hentai",
+  "lang": "pt-BR",
+  "baseUrl": "https://tankouhentai.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "tiamanhwa",
+  "name": "Tia Manhwa",
+  "lang": "pt-BR",
+  "baseUrl": "https://tiamanhwa.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "manhwa",
+   "genreDirectory": "tag-manhwa",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "tsundokutraducoes",
+  "name": "Tsundoku Traduções",
+  "lang": "pt-BR",
+  "baseUrl": "https://tsundoku.com.br",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "datePattern": "dd/MM/yyyy",
+   "altNamePrefix": "Nome alternativo: ",
+   "searchMangaSelector": ".utao .uta .imgu, .listupd .bs .bsx:not(:has(span.novelabel)), .listo .bs .bsx:not(:has(span.novelabel))",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "yaoifanclub",
+  "name": "Yaoi Fan Club",
+  "lang": "pt-BR",
+  "baseUrl": "https://yaoifanclub.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "obra",
+   "genreDirectory": "obra-genre",
+   "archiveSelector": "div.page-item-detail.manga",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "yuriverso",
+  "name": "Yuri on Air",
+  "lang": "pt-BR",
+  "baseUrl": "https://yurionair.top",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "genreDirectory": "manga-genero",
+   "archiveUrlSelector": ".post-title a:not(:has(.manga-title-badges))",
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "cat300",
+  "name": "Cat300",
+  "lang": "th",
+  "baseUrl": "https://cat-300.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "doodmanga",
+  "name": "Doodmanga",
+  "lang": "th",
+  "baseUrl": "https://www.doodmanga.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "pageListParseSelector": "div.text-center > p > img, div.text-center > img, div.text-center > script",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "doujin69",
+  "name": "Doujin69",
+  "lang": "th",
+  "baseUrl": "https://doujin69.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "mangaUrlDirectory": "/doujin",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "doujinlc",
+  "name": "Doujin-Lc",
+  "lang": "th",
+  "baseUrl": "https://doujin-lc.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "pageListParseSelector": ".reading-content img",
+   "mangaSubString": "doujin",
+   "filterNonMangaItems": false,
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "doujinmoon",
+  "name": "Doujin Moon",
+  "lang": "th",
+  "baseUrl": "https://doujinmoon.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "doujinxh",
+  "name": "Doujinx-H",
+  "lang": "th",
+  "baseUrl": "https://doujinx-h.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "doujin",
+   "genreDirectory": "doujin-genre",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "doujinza",
+  "name": "DoujinZa",
+  "lang": "th",
+  "baseUrl": "https://doujinza.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "doujin",
+   "genreDirectory": "doujin-genre",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "ecchidoujin",
+  "name": "Ecchi-Doujin",
+  "lang": "th",
+  "baseUrl": "https://ecchi-doujin.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "mangaUrlDirectory": "/doujin",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "finmanga",
+  "name": "Fin Manga",
+  "lang": "th",
+  "baseUrl": "https://www.fin-manga.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "flashmanga",
+  "name": "Flash-Manga",
+  "lang": "th",
+  "baseUrl": "https://www.flash-manga.net",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "goddoujin",
+  "name": "God-Doujin",
+  "lang": "th",
+  "baseUrl": "https://god-doujin.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "seriesTypeSelector": ".imptdt:contains(à¸à¸£à¸°à¹à¸ à¸) a",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "godhman",
+  "name": "GodhMan",
+  "lang": "th",
+  "baseUrl": "https://www.godhman.net",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "gomanga",
+  "name": "Go Manga",
+  "lang": "th",
+  "baseUrl": "https://www.go-manga.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "inumanga",
+  "name": "Inu Manga",
+  "lang": "th",
+  "baseUrl": "https://www.inu-manga.net",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "mangaisekaithai",
+  "name": "MangaIsekaiThai",
+  "lang": "th",
+  "baseUrl": "https://www.mangaisekaithai.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "pageListParseSelector": ".reading-content img, .reading-content div.displayImage + script:containsData(p,a,c,k,e,d)",
+   "supportsLatest": false,
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "mangakimi",
+  "name": "MangaKimi",
+  "lang": "th",
+  "baseUrl": "https://www.mangakimi.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "pageSelector": "div#readerarea img, #readerarea div.displayImage + script:containsData(p,a,c,k,e,d)",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "mangalc",
+  "name": "Manga-Lc",
+  "lang": "th",
+  "baseUrl": "https://manga-lc.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "pageListParseSelector": ".reading-content img",
+   "filterNonMangaItems": false,
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "manganeko",
+  "name": "Manga-Neko",
+  "lang": "th",
+  "baseUrl": "https://manga-neko.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "mangastep",
+  "name": "Mangastep",
+  "lang": "th",
+  "baseUrl": "https://mangastep.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "manhuabug",
+  "name": "ManhuaBug",
+  "lang": "th",
+  "baseUrl": "https://www.manhuabug.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "pageListParseSelector": ".reading-content img, .reading-content div.displayImage + script:containsData(p,a,c,k,e,d)",
+   "supportsLatest": false,
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "manhuathai",
+  "name": "ManhuaThai",
+  "lang": "th",
+  "baseUrl": "https://www.manhuathai.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "pageListParseSelector": ".reading-content img, .reading-content div.displayImage + script:containsData(p,a,c,k,e,d)",
+   "supportsLatest": false,
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "manhwabreakup",
+  "name": "ManhwaBreakup",
+  "lang": "th",
+  "baseUrl": "https://www.manhwabreakup.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "pageListParseSelector": ".reading-content img, .reading-content div.displayImage + script:containsData(p,a,c,k,e,d)",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "ntrmanga",
+  "name": "NTR-Manga",
+  "lang": "th",
+  "baseUrl": "https://www.ntr-manga.net",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "one08read",
+  "name": "108Read",
+  "lang": "th",
+  "baseUrl": "https://www.108read.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "one668manga",
+  "name": "1668Manga",
+  "lang": "th",
+  "baseUrl": "https://1668manga.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "reapertrans",
+  "name": "ReaperTrans",
+  "lang": "th",
+  "baseUrl": "https://reapertrans.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "singmanga",
+  "name": "SingManga",
+  "lang": "th",
+  "baseUrl": "https://www.sing-manga.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "slowmanga",
+  "name": "Slow Manga",
+  "lang": "th",
+  "baseUrl": "https://www.slow-manga.net",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "sodsaime",
+  "name": "สดใสเมะ",
+  "lang": "th",
+  "baseUrl": "https://www.xn--l3c0azab5a2gta.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "speedmanga",
+  "name": "Speed Manga",
+  "lang": "th",
+  "baseUrl": "https://speed-manga.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "tanukimanga",
+  "name": "Tanuki-Manga",
+  "lang": "th",
+  "baseUrl": "https://www.tanuki-manga.net",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "thaimanga",
+  "name": "ThaiManga",
+  "lang": "th",
+  "baseUrl": "https://www.thaimanga.net",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "toomtammanga",
+  "name": "ToomTam-Manga",
+  "lang": "th",
+  "baseUrl": "https://toomtam-manga.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "seriesAuthorSelector": ".imptdt:contains(à¸à¸¹à¹à¹à¸à¸µà¸¢à¸) i",
+   "seriesArtistSelector": ".imptdt:contains(à¸¨à¸´à¸¥à¸à¸´à¸) i",
+   "seriesTypeSelector": ".imptdt:contains(à¸à¸´à¸¡à¸à¹) a",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "toonhunter",
+  "name": "ToonHunter",
+  "lang": "th",
+  "baseUrl": "https://toonhunter.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "datePattern": "d MMMM yyyy",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "amangaplanet",
+  "name": "Amanga Planet",
+  "lang": "tr",
+  "baseUrl": "https://www.amangaplanet.com.tr",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "datePattern": "dd/MM/yyyy",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "anikiga",
+  "name": "Anikiga",
+  "lang": "tr",
+  "baseUrl": "https://anikiga.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "arcurafansub",
+  "name": "Arcura Fansub",
+  "lang": "tr",
+  "baseUrl": "https://arcurafansub.com",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "mangaUrlDirectory": "/seri",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "averisfansub",
+  "name": "Averis Fansub",
+  "lang": "tr",
+  "baseUrl": "https://averisfansub.site",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "altNameSelector": ".post-content_item:contains(DiÄer isimler) .summary-content",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "diamondfansub",
+  "name": "DiamondFansub",
+  "lang": "tr",
+  "baseUrl": "https://diamondfansub.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterDateSelector": ".chapter-release-date .timediff",
+   "mangaSubString": "seri",
+   "mangaDetailsSelectorAuthor": ".manga-authors",
+   "mangaDetailsSelectorDescription": ".manga-info",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "gafeland",
+  "name": "gafeland",
+  "lang": "tr",
+  "baseUrl": "https://gafeland.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "gaiatoon",
+  "name": "Gaiatoon",
+  "lang": "tr",
+  "baseUrl": "https://gaiatoon.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "ghosthentai",
+  "name": "GhosToon",
+  "lang": "tr",
+  "baseUrl": "https://ghostoon.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "pageListParseSelector": "div.page-break img.wp-manga-chapter-img",
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "hayalistic",
+  "name": "Hayalistic",
+  "lang": "tr",
+  "baseUrl": "https://hayalistic.online",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "koreliscans",
+  "name": "Koreli Scans",
+  "lang": "tr",
+  "baseUrl": "https://www.nabicix.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "kuroimanga",
+  "name": "Kuroi Manga",
+  "lang": "tr",
+  "baseUrl": "https://www.kuroimanga.site",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterUrlSelector": "a:not(:has(img))",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "lunascans",
+  "name": "Luna Scans",
+  "lang": "tr",
+  "baseUrl": "https://tuhafscans.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterListSelector": "#tuhaf-chapter-grid a.tuhaf-ch-item, li.wp-manga-chapter",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "mangakusu",
+  "name": "Manga Kusu",
+  "lang": "tr",
+  "baseUrl": "https://mangakusu.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "mangatilkisi",
+  "name": "MangaTilkisi",
+  "lang": "tr",
+  "baseUrl": "https://www.tilkiscans.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaDetailsSelectorTitle": "#mgcr-series-title",
+   "mangaDetailsSelectorThumbnail": ".mgcr-modern-card__cover img",
+   "mangaDetailsSelectorStatus": "div.mgcr-modern-card__fact:contains(Durum) strong",
+   "mangaDetailsSelectorGenre": ".mgcr-modern-card__genres a",
+   "altNameSelector": ".mgcr-modern-manga__alternative",
+   "chapterUrlSelector": "a:not(.chapter-thumbnail)",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "mangawow",
+  "name": "MangaWOW",
+  "lang": "tr",
+  "baseUrl": "https://mangawow.org",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "merlinmanga",
+  "name": "Merlin Manga",
+  "lang": "tr",
+  "baseUrl": "https://merlinmanga.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "genreDirectory": "genre",
+   "archiveUrlSelector": ".mm-card__title a",
+   "mangaDetailsSelectorAuthor": "div.author-content > a:not([href$='/merlinmanga/'])",
+   "mangaDetailsSelectorArtist": "div.artist-content > a:not([href$='/merlinmanga/'])",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "milasub",
+  "name": "MilaSub",
+  "lang": "tr",
+  "baseUrl": "https://millascan.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterUrlSelector": "a:not(.chapter-thumbnail a)",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "moondaisyscans",
+  "name": "Moon Daisy Scans",
+  "lang": "tr",
+  "baseUrl": "https://moondaisyscans.pro",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "nirvanamanga",
+  "name": "Nirvana Manga",
+  "lang": "tr",
+  "baseUrl": "https://nirvanamanga.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "niverafansub",
+  "name": "Nivera Fansub",
+  "lang": "tr",
+  "baseUrl": "https://niverafansub.dev",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterUrlSelector": "li > a",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "nonafansub",
+  "name": "Nona Fansub",
+  "lang": "tr",
+  "baseUrl": "https://nonafansub.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "seriesTypeSelector": ".post-content_item:has(h5:containsOwn(TÃ¼r)) .summary-content",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "opiatoon",
+  "name": "Opiatoon",
+  "lang": "tr",
+  "baseUrl": "https://opiatoon.shop",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterUrlSelector": "li > a",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "outcatsscans",
+  "name": "Outcats Scans",
+  "lang": "tr",
+  "baseUrl": "https://outcatscans.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "patimanga",
+  "name": "Pati Manga",
+  "lang": "tr",
+  "baseUrl": "https://www.patimanga.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "raindropfansub",
+  "name": "Raindrop Fansub",
+  "lang": "tr",
+  "baseUrl": "https://www.raindropteamfan.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "seriesTypeSelector": ".tsinfo .imptdt:contains(TÃ¼r) a",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "ruyamanga",
+  "name": "Rüya Manga",
+  "lang": "tr",
+  "baseUrl": "https://www.ruyamanga2.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "filterNonMangaItems": false,
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "sacguzellik",
+  "name": "Saç Güzellik",
+  "lang": "tr",
+  "baseUrl": "https://www.sacguzellik.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaSubString": "seri-oku",
+   "genreDirectory": "seri-turleri",
+   "filterGenresSelector": ".mgcr-modern-archive__genre-cloud",
+   "mangaDetailsSelectorTitle": "#mgcr-series-title",
+   "mangaDetailsSelectorThumbnail": ".mgcr-modern-card__cover img",
+   "mangaDetailsSelectorStatus": ".mgcr-modern-card__fact:has(span:containsOwn(Durum)) strong",
+   "mangaDetailsSelectorGenre": ".mgcr-modern-card__genres a",
+   "seriesTypeSelector": ".mgcr-modern-card__fact:has(span:containsOwn(TÃ¼r)) strong",
+   "chapterUrlSelector": "a:not(:has(img))",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "sereinscan",
+  "name": "Serein Scan",
+  "lang": "tr",
+  "baseUrl": "https://sereinscan.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "shijiescans",
+  "name": "Shijie Scans",
+  "lang": "tr",
+  "baseUrl": "https://shijiescans.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "mangaUrlDirectory": "/seri",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "strayfansub",
+  "name": "Stray Fansub",
+  "lang": "tr",
+  "baseUrl": "https://strayfansub.buzz",
+  "theme": "mangathemesia",
+  "nsfw": true,
+  "overrides": {
+   "datePattern": "d MMMM yyyy",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "summertoon",
+  "name": "SummerToon",
+  "lang": "tr",
+  "baseUrl": "https://summertoons.org",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "seriesStatusSelector": ".tsinfo .imptdt:contains(Durum) > i",
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "tarotscans",
+  "name": "Tarot Scans",
+  "lang": "tr",
+  "baseUrl": "https://www.tarotscans.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "tonizutoon",
+  "name": "TonizuToon",
+  "lang": "tr",
+  "baseUrl": "https://tonizu.top",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaDetailsSelectorTitle": "#manga-title",
+   "mangaDetailsSelectorAuthor": ".summary-heading:contains(Yazar) ~ .summary-content",
+   "mangaDetailsSelectorStatus": ".summary-heading:contains(Durum) ~ .summary-content",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "tortugaceviri",
+  "name": "Tortuga Ceviri",
+  "lang": "tr",
+  "baseUrl": "https://tortugaceviri.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "turkcemangaoku",
+  "name": "Türkçe Manga Oku",
+  "lang": "tr",
+  "baseUrl": "https://trmangaoku.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaDetailsSelectorStatus": "div.summary-heading:contains(Durumu) + div.summary-content",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "webtoonhatti",
+  "name": "Webtoon Hatti",
+  "lang": "tr",
+  "baseUrl": "https://webtoonhatti.club",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "mangaSubString": "webtoon",
+   "pageListParseSelector": "div.page-break:not([style*=display:]):not([style*=visibility:])",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "webtoonia",
+  "name": "Webtoonia",
+  "lang": "tr",
+  "baseUrl": "https://webtoonia.fun",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "yaoiflix",
+  "name": "Yaoi Flix",
+  "lang": "tr",
+  "baseUrl": "https://yaoiflix.fit",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "yaoimangaoku",
+  "name": "Yaoi Manga Oku",
+  "lang": "tr",
+  "baseUrl": "https://yaoimangaoku.net",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "zenithscans",
+  "name": "Zenith Scans",
+  "lang": "tr",
+  "baseUrl": "https://zenithscans.com",
+  "theme": "mangathemesia",
+  "nsfw": false,
+  "overrides": {
+   "baseClass": "MangaThemesia"
+  }
+ },
+ {
+  "id": "mangarama",
+  "name": "Mangarama",
+  "lang": "uk",
+  "baseUrl": "https://mangarama.com.ua",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "altNameSelector": ".post-content_item:contains(ÐÐ»ÑÑÐµÑÐ½Ð°ÑÐ¸Ð²Ð½Ð°) .summary-content",
+   "mangaDetailsSelectorStatus": "div.summary-content, div.summary-heading:contains(Ð¡ÑÐ°ÑÑÑ) + div",
+   "chapterMode": "MangaAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "jellycomics",
+  "name": "Jelly Comics",
+  "lang": "vi",
+  "baseUrl": "https://jellycomics.online",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "mangaSubString": "truyen",
+   "genreDirectory": "the-loai",
+   "archiveUrlSelector": "a.comic-block-link",
+   "archiveTitleSelector": "h3.comic-block-title",
+   "mangaDetailsSelectorTitle": "h2.comic-title",
+   "mangaDetailsSelectorThumbnail": ".comic-desc-img",
+   "mangaDetailsSelectorStatus": "li:has(strong:containsOwn(Tráº¡ng thÃ¡i))",
+   "mangaDetailsSelectorGenre": "li:has(strong:containsOwn(Thá» loáº¡i)) a",
+   "mangaDetailsSelectorTag": "li:has(strong:containsOwn(Tháº»)) a",
+   "altNameSelector": "li:has(strong:containsOwn(TÃªn khÃ¡c))",
+   "chapterNameSelector": "p.chapter-title",
+   "chapterDateSelector": "span.chapter-release-date, p.chapter-meta i:last-child",
+   "archiveSelector": ".comic-list-item",
+   "chapterListSelector": "li.wp-manga-chapter, div.chapter-item",
+   "supportsPostId": false,
+   "chapterMode": "MangaPage",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "roadsteam",
+  "name": "Roads Team",
+  "lang": "vi",
+  "baseUrl": "https://nhaduong.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "MangaAjax",
+   "baseClass": "MadaraNoAjax"
+  }
+ },
+ {
+  "id": "ruahapchanhday",
+  "name": "Rùa Hấp Chanh Dây",
+  "lang": "vi",
+  "baseUrl": "https://ruahapchanhday2.com",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "truyentranhdammy",
+  "name": "Truyện tranh đam mỹ",
+  "lang": "vi",
+  "baseUrl": "https://truyentranhdammyy.site",
+  "theme": "madara",
+  "nsfw": true,
+  "overrides": {
+   "chapterMode": "AdminAjax",
+   "baseClass": "Madara"
+  }
+ },
+ {
+  "id": "truyentuoitho",
+  "name": "TruyenTuoiTho",
+  "lang": "vi",
+  "baseUrl": "https://truyentuoitho.com",
+  "theme": "madara",
+  "nsfw": false,
+  "overrides": {
+   "pageListParseSelector": "div.page-break, li.blocks-gallery-item, .reading-content .text-left:not(:has(.blocks-gallery-item)) img",
+   "filterNonMangaItems": false,
+   "chapterMode": "MangaAjaxPaginated",
+   "baseClass": "Madara"
+  }
+ }
+]

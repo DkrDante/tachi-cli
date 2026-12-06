@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="tachi">
+<meta name="theme-color" content="#1a1b1f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>tachi</title>
+<style>
+  :root {
+    --bg: #1a1b1f; --bg2: #212328; --panel: rgba(26,27,31,.97); --line: #2e3037; --ctl: #26282e;
+    --fg: #eceae4; --dim: #92949c; --accent: #f0c84b; --ph: #24262c; --ok: #8fd19e; --on-accent: #1f1a05;
+    --tone: rgba(236,234,228,.09);
+    --w: 760px; --gap: 0px;
+    --st: env(safe-area-inset-top); --sb: env(safe-area-inset-bottom);
+  }
+  [data-theme="oled"]  { --bg: #000; --bg2: #0a0a0a; --panel: rgba(0,0,0,.92); --line: #1a1a1a; --ctl: #0f0f0f; --ph: #080808; }
+  [data-theme="midnight"] { --bg: #0b1020; --bg2: #121a2e; --panel: rgba(11,16,32,.92); --line: #1f2a44; --ctl: #18213a; --ph: #141c30; --dim: #8a94ad; --accent: #7aa7ff; }
+  [data-theme="violet"] { --bg: #120f1c; --bg2: #1a1628; --panel: rgba(18,15,28,.92); --line: #2c2540; --ctl: #221c33; --ph: #1c1729; --dim: #9a90b3; --accent: #b794f6; }
+  [data-theme="forest"] { --bg: #0d1411; --bg2: #131c18; --panel: rgba(13,20,17,.92); --line: #22322b; --ctl: #1a2620; --ph: #15201b; --dim: #8aa197; --accent: #6fd08c; }
+  [data-theme="rose"]   { --bg: #170f12; --bg2: #20151a; --panel: rgba(23,15,18,.92); --line: #3a252d; --ctl: #2a1b21; --ph: #22161b; --dim: #b0939c; --accent: #f27fa5; }
+  [data-theme="sepia"] { --tone: rgba(59,47,30,.12); --bg: #f1e7d0; --bg2: #e9dcbf; --panel: rgba(236,225,199,.94); --line: #d6c7a6; --ctl: #e4d6b6;
+                         --fg: #3b2f1e; --dim: #7a6a50; --accent: #a0522d; --ph: #e6d9bb; --on-accent: #fff; }
+  [data-theme="light"] { --tone: rgba(27,27,31,.10); --bg: #f7f7f8; --bg2: #ffffff; --panel: rgba(255,255,255,.94); --line: #e3e3e6; --ctl: #efeff1;
+                         --fg: #1b1b1f; --dim: #6b6b72; --accent: #c2410c; --ph: #ececee; --on-accent: #fff; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; font-feature-settings: "tnum" 0; }
+  .i { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; }
+  button .i, .chip .i, .bms .i { margin-right: 6px; }
+  button .i:last-child:not(:first-child) { margin: 0 0 0 4px; }
+  button.icon .i, header.top .back .i, #rtop button .i { margin: 0; width: 20px; height: 20px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: .01s !important; } }
+  button, input, select { font: inherit; color: inherit; }
+  button { background: var(--ctl); border: 1px solid var(--line); border-radius: 7px; padding: 9px 14px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  button:disabled { opacity: .4; }
+  select { background: var(--ctl); border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; }
+  a { color: inherit; text-decoration: none; }
+  .dim { color: var(--dim); }
+  .err { color: #e5634f; }
+  .small { font-size: 13px; }
+  code { font-size: 13px; background: var(--ctl); padding: 1px 5px; border-radius: 5px; }
+
+  /* ---------- app shell ---------- */
+  header.top { position: sticky; top: 0; z-index: 5; padding: calc(var(--st) + 10px) 16px 10px;
+    background: var(--panel); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
+  header.top h1 { font-size: 22px; margin: 0; flex: 1; font-weight: 750; letter-spacing: -.02em;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  header.top .back { padding: 6px 8px; }
+  #offbar { display: none; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 600;
+    text-align: center; padding: 6px 12px; position: sticky; top: calc(var(--st) + 53px); z-index: 4; }
+  body.offline #offbar { display: block; }
+  #view { padding: 12px 16px calc(var(--sb) + 84px); max-width: 980px; margin: 0 auto; }
+  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex;
+    padding: 0 6px calc(var(--sb) + 6px); background: var(--panel); border-top: 1px solid var(--line); }
+  nav.tabs a { flex: 1; text-align: center; padding: 8px 0 4px; font-size: 11px; color: var(--dim); position: relative; border-top: 2px solid transparent; }
+  nav.tabs a svg { display: block; margin: 0 auto 2px; width: 24px; height: 24px; }
+  @media (min-width: 900px) { nav.tabs { justify-content: center; } nav.tabs a { max-width: 150px; } }
+  nav.tabs a.on { color: var(--fg); border-top-color: var(--accent); font-weight: 600; }
+  nav.tabs .tb { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 5px;
+    border-radius: 4px; background: var(--accent); color: var(--on-accent); font-size: 10.5px; font-weight: 700; line-height: 17px; }
+  nav.tabs .tb:empty { display: none; }
+
+  h2 { font-size: 16px; color: var(--fg); margin: 24px 0 10px; font-weight: 700; letter-spacing: -.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 14px 12px; }
+  .card { position: relative; display: block; }
+  .cv { background-color: var(--ph); background-image: var(--cv, none), radial-gradient(var(--tone) 1.1px, transparent 1.5px);
+    background-size: cover, 7px 7px; background-position: center, 0 0; background-repeat: no-repeat, repeat; }
+  .card .cv { position: relative; aspect-ratio: 2/3; width: 100%; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  .card .t { margin-top: 6px; font-size: 13px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden; }
+  .card .s { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  .card .s.hi { color: var(--accent); font-weight: 600; }
+  .badge { position: absolute; top: 6px; right: 6px; background: var(--accent); color: var(--on-accent); font-size: 11.5px;
+    font-weight: 700; padding: 1px 6px; border-radius: 3px; }
+  .badge.muted { background: rgba(0,0,0,.72); color: #fff; }
+  .badge.l { left: 6px; right: auto; background: rgba(0,0,0,.72); color: #fff; font-weight: 600; }
+  .card .prog { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(0,0,0,.55); }
+  .card .prog i { display: block; height: 100%; background: var(--accent); }
+  .row { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .row .cv { display: block; width: 46px; height: 66px; border-radius: 3px; flex: none; }
+  .row .meta { flex: 1; min-width: 0; }
+  .row .meta b { display: block; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .row .meta span { font-size: 13px; color: var(--dim); }
+  .row .meta .note { display: block; font-size: 13px; color: var(--fg); font-style: italic; }
+  .icon { border: none; background: none; color: var(--dim); font-size: 20px; padding: 8px; line-height: 1; }
+  .icon:hover { color: var(--fg); }
+  .hscroll { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+  .hscroll .card { flex: 0 0 108px; scroll-snap-align: start; }
+  .empty { text-align: center; color: var(--dim); padding: 40px 10px; }
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .seg { display: flex; gap: 20px; border-bottom: 1px solid var(--line); margin: 2px 0 8px; }
+  .seg a { padding: 9px 0 8px; font-size: 15px; color: var(--dim); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .seg a.on { color: var(--fg); font-weight: 600; border-bottom-color: var(--accent); }
+
+  .search { display: flex; gap: 8px; }
+  .search input, .lbar input { flex: 1; min-width: 0; background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 11px 14px; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; display: inline-flex; align-items: center; font-size: 13px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line);
+    background: none; white-space: nowrap; cursor: pointer; color: var(--dim); }
+  .chip .i:last-child:not(:first-child) { margin: 0 0 0 5px; width: 13px; height: 13px; }
+  .chip.on { background: var(--fg); border-color: var(--fg); color: var(--bg); font-weight: 600; }
+  .chip .n { opacity: .7; margin-left: 3px; font-weight: 400; }
+  .lbar { display: flex; gap: 8px; align-items: center; margin: 20px 0 4px; }
+  .lbar input { padding: 8px 12px; border-radius: 7px; }
+
+  /* ---------- search results ---------- */
+  .sres { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .sres .cv { width: 70px; aspect-ratio: 2/3; border-radius: 3px; flex: none; box-shadow: inset 0 0 0 1px var(--line); }
+  .sres .meta { flex: 1; min-width: 0; }
+  .sres .meta b { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; line-height: 1.3; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 3px; background: var(--accent); color: var(--on-accent); margin-top: 5px; }
+  .tag.soft { background: var(--ctl); color: var(--fg); border: 1px solid var(--line); font-weight: 600; }
+  .srcs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .srcs a { font-size: 12px; padding: 4px 9px; border-radius: 5px; border: 1px solid var(--line); background: var(--ctl); }
+  .srcs a.best { border-color: var(--accent); color: var(--accent); }
+  .status { font-size: 12px; color: var(--dim); margin: 10px 0 0; }
+  .finput { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 10px 0 4px; }
+  .sitebtn { font-weight: 700; font-size: 16px; padding: 9px 12px; }
+  .h2link { display: flex; align-items: baseline; justify-content: space-between; }
+  .h2link a { font-size: 13px; color: var(--accent); font-weight: 600; }
+  .card .mine { position: absolute; left: 6px; top: 6px; background: var(--accent); color: var(--on-accent); font-size: 10.5px;
+    font-weight: 700; padding: 1px 6px; border-radius: 3px; }
+  .card .mine.soft { background: rgba(0,0,0,.72); color: #fff; }
+
+  /* ---------- continue card ---------- */
+  .cont { display: flex; gap: 16px; padding: 14px 0 18px; margin-top: 2px; border-bottom: 1px solid var(--line); align-items: stretch; }
+  .cont .cv { width: 96px; aspect-ratio: 2/3; border-radius: 4px; flex: none; box-shadow: 0 0 0 1px var(--line), 6px 6px 0 -1px var(--ph); }
+  .cont .info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .cont .k { font-size: 13px; color: var(--dim); }
+  .cont b { font-size: 20px; line-height: 1.2; letter-spacing: -.015em; margin: 2px 0 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cont .info span { font-size: 13px; color: var(--dim); }
+  .cont .go { margin-top: auto; display: flex; gap: 8px; padding-top: 10px; }
+  .cont .go a { display: flex; }
+  .cont .go button { padding: 10px 18px; }
+
+  /* ---------- updates ---------- */
+  .row .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+  .row.read .meta b, .row.read .meta span { color: var(--dim); font-weight: 400; }
+  .row.read .dot { visibility: hidden; }
+
+  /* ---------- appearance ---------- */
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .sw { display: block; border: 2px solid var(--line); border-radius: 8px; padding: 0; overflow: hidden; background: none; text-align: left; }
+  .sw .pv { height: 52px; display: flex; align-items: flex-end; gap: 4px; padding: 7px; }
+  .sw .pv i { height: 6px; border-radius: 3px; flex: 1; }
+  .sw span { display: block; font-size: 12px; padding: 5px 8px; background: var(--ctl); }
+  .sw.on { border-color: var(--accent); }
+  .accents { display: flex; gap: 10px; flex-wrap: wrap; }
+  .ac { width: 34px; height: 34px; border-radius: 50%; padding: 0; border: 2px solid var(--line); }
+  .ac.on { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .ac.auto { background: linear-gradient(135deg, var(--bg) 50%, var(--accent) 50%); }
+  .setrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .setrow span.d { display: block; font-size: 12px; color: var(--dim); }
+  .steps { padding-left: 20px; } .steps li { margin: 12px 0; }
+
+  /* ---------- manga page ---------- */
+  .hero { display: flex; gap: 14px; margin-top: 6px; }
+  .hero .cv { width: 120px; aspect-ratio: 2/3; border-radius: 4px; flex: none; box-shadow: inset 0 0 0 1px var(--line); }
+  .hero .info { flex: 1; min-width: 0; }
+  .hero h3 { margin: 2px 0 6px; font-size: 22px; line-height: 1.2; letter-spacing: -.02em; }
+  .pbar { height: 3px; background: var(--line); border-radius: 0; overflow: hidden; margin-top: 8px; }
+  .pbar i { display: block; height: 100%; background: var(--accent); }
+  .actions { display: flex; gap: 8px; margin-top: 14px; }
+  .actions a.grow { flex: 1; display: flex; min-width: 0; } .actions a.grow button { flex: 1; min-width: 0; }
+  .actions > button { padding: 9px 13px; } .actions > button .i { margin: 0; width: 20px; height: 20px; }
+  .lbl { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
+  .bms { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+  .bms a { flex: none; display: inline-flex; align-items: center; font-size: 13px; padding: 7px 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--ctl); }
+  .ch { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--line); }
+  .ch a.main { flex: 1; min-width: 0; padding: 11px 2px; }
+  .ch .nm { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ch .sub { font-size: 12px; color: var(--dim); margin-top: 2px; }
+  .ch.read .nm { color: var(--dim); }
+  .ch.cur { box-shadow: inset 3px 0 0 var(--accent); }
+  .ch.cur a.main { padding-left: 12px; }
+  .ch.cur .nm { font-weight: 650; }
+  .ch .sub .ok { color: var(--ok); }
+  .det .gen { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .det .gen span { font-size: 12px; padding: 3px 8px; border-radius: 4px; background: var(--ctl); border: 1px solid var(--line); color: var(--dim); }
+  .det .desc { margin-top: 10px; font-size: 14px; line-height: 1.5; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical; overflow: hidden; }
+  .det .desc.open { display: block; }
+  .linkbtn { background: none; border: none; padding: 4px 0; color: var(--accent); font-weight: 600; font-size: 14px; }
+  .login { max-width: 360px; margin: 40px auto; text-align: center; }
+  .login input { width: 100%; background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 14px 0 10px; font-size: 16px; }
+  .login button { width: 100%; padding: 12px; }
+
+  /* ---------- reader ---------- */
+  #reader { position: fixed; inset: 0; z-index: 20; background: var(--bg); overflow: auto; -webkit-overflow-scrolling: touch; display: none;
+    overflow-anchor: none; touch-action: pan-x pan-y; }
+  body.reading #reader { display: block; }
+  body.reading { overflow: hidden; }
+  #rpages { width: calc(min(var(--w), 100%) * var(--zoom, 1)); margin: 0 auto; padding-top: var(--st); }
+  .rend.flow { padding: 26px 16px 30px; margin: 4px 0 calc(var(--gap) + 4px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  /* page by page */
+  #reader.paged #rpages { width: max-content; min-width: 100%; min-height: 100%; padding: 0; display: flex; }
+  #reader.paged .rsec { display: flex; flex: 1; min-height: 100dvh; min-width: 100%; }
+  #reader.paged .pg { display: none; margin: auto; width: auto; height: auto; max-width: 100vw; max-height: 100dvh; aspect-ratio: auto; background: none; }
+  #reader.paged .pg.cur { display: block; }
+  #reader.paged .pg.cur:not(.ok) { width: min(100vw, calc(100dvh / var(--pr, 1.45))); aspect-ratio: 1 / var(--pr, 1.45); background: var(--ph); }
+  #reader.paged.zoomed .pg.cur { max-width: none; max-height: none; }
+  #reader.paged .rend { display: none; margin: auto; padding: 40px 16px; }
+  #reader.paged .rend.cur { display: block; }
+  body.paged-mode #rquick [data-q=auto], body.paged-mode .qc.speed, body.paged-mode [data-q=advance] { display: none; }
+  .pg { display: block; width: 100%; aspect-ratio: 1 / var(--pr, 1.45); background: var(--ph); margin-bottom: var(--gap); }
+  .pg.ok { aspect-ratio: auto; background: none; }
+  .rbar { position: fixed; left: 0; right: 0; z-index: 21; background: var(--panel); transition: transform .22s ease; display: flex; align-items: center; gap: 8px; }
+  #rtop { top: 0; padding: calc(var(--st) + 8px) 12px 8px; border-bottom: 1px solid var(--line); }
+  #rbot { bottom: 0; padding: 8px 12px calc(var(--sb) + 8px); border-top: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 8px; }
+  body.chrome-off #rtop { transform: translateY(-100%); }
+  body.chrome-off #rbot { transform: translateY(100%); }
+  #rtop .tt { flex: 1; min-width: 0; }
+  #rtop .tt b { display: block; font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #rtop .tt span { font-size: 12px; color: var(--dim); }
+  #rbm svg { width: 18px; height: 18px; display: block; }
+  #rbm.on { color: var(--accent); border-color: var(--accent); }
+  #rbm.on svg { fill: currentColor; }
+  .rrow { display: flex; align-items: center; gap: 8px; }
+  #rscrub { flex: 1; min-width: 0; accent-color: var(--accent); }
+  #rpage { font-size: 12px; color: var(--dim); min-width: 46px; text-align: center; font-variant-numeric: tabular-nums; }
+  .rquick { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .rquick::-webkit-scrollbar { display: none; }
+  .qc { flex: none; display: flex; align-items: center; gap: 2px; border: 1px solid var(--line); border-radius: 99px;
+    padding: 0 3px 0 10px; font-size: 13px; color: var(--dim); white-space: nowrap; height: 34px; background: none; border-radius: 7px; }
+  .qc b { color: var(--fg); font-weight: 600; min-width: 34px; text-align: center; font-variant-numeric: tabular-nums; }
+  .qc button { min-width: 30px; height: 30px; padding: 0 6px; border: none; background: none; color: var(--fg); font-size: 17px; }
+  .qc.tap { padding: 0 12px; cursor: pointer; color: var(--fg); }
+  .qc.tap.on { color: var(--accent); border-color: var(--accent); }
+  .qc .dot { width: 22px; height: 22px; min-width: 22px; padding: 0; border-radius: 50%; border: 2px solid var(--line); margin: 0 2px; }
+  .qc .dot.on-accent { border-color: var(--accent); }
+  #rautoctl { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--sb) + 18px); z-index: 22; display: none;
+    align-items: center; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px; }
+  #rautoctl button { height: 40px; min-width: 40px; border: none; background: none; color: var(--fg); font-size: 18px; padding: 0 10px; }
+  #rautoctl b { min-width: 46px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+  #rautoctl .stop { background: var(--accent); color: var(--on-accent); border-radius: 7px; font-size: 15px; font-weight: 600; padding: 0 16px; }
+  body.autoscrolling.chrome-off #rautoctl { display: flex; }
+  .rend { text-align: center; padding: 50px 16px calc(var(--sb) + 150px); color: var(--dim); }
+  .rend h3 { color: var(--fg); margin: 0 0 6px; }
+  .rend .btns { display: flex; gap: 8px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  .on-accent { color: var(--accent) !important; border-color: var(--accent) !important; }
+
+  /* ---------- sheets ---------- */
+  .ovl { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 29; display: none; }
+  .ovl.open { display: block; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--bg2); border-top: 1px solid var(--line);
+    border-radius: 12px 12px 0 0; padding: 16px 18px calc(var(--sb) + 18px); transform: translateY(105%); transition: transform .25s ease;
+    max-height: 85vh; overflow-y: auto; max-width: 640px; margin: 0 auto; }
+  .sheet.open { transform: none; }
+  .sheet .act { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 13px 14px; }
+  .sheet .act.danger { color: #e5634f; }
+  .sheet .ttl { font-weight: 600; margin-bottom: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .themes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 6px 0 14px; }
+  .themes button { height: 40px; padding: 0; }
+  .themes input, .custombg { width: 100%; height: 40px; border: 1px solid var(--line); border-radius: 7px; padding: 0; background: none; }
+  .opt { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 12px 0; }
+  .opt input[type=range] { width: 55%; accent-color: var(--accent); }
+  input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); }
+  .toast { position: fixed; left: 50%; bottom: calc(var(--sb) + 110px); transform: translateX(-50%); z-index: 40;
+    background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 7px; font-size: 14px; opacity: 0;
+    transition: opacity .2s; pointer-events: none; max-width: 90vw; text-align: center; }
+  .toast.show { opacity: .95; }
+  .spinner { width: 22px; height: 22px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%;
+    animation: spin .8s linear infinite; margin: 40px auto; }
+  .spinner.sm { width: 14px; height: 14px; border-width: 2px; margin: 0; display: inline-block; vertical-align: -2px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header class="top" id="top"><h1>tachi</h1></header>
+<div id="offbar">Offline. Showing saved data and downloaded chapters.</div>
+<main id="view"></main>
+
+<nav class="tabs" id="tabs">
+  <a href="#/library" data-tab="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16.5 5.5l3.6 1-3.4 13-3.6-1z"/></svg>Library</a>
+  <a href="#/updates" data-tab="updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg>Updates<span class="tb" id="updbadge"></span></a>
+  <a href="#/history" data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>History</a>
+  <a href="#/search" data-tab="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Search</a>
+  <a href="#/settings" data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Settings</a>
+</nav>
+
+<div id="reader">
+  <div class="rbar" id="rtop">
+    <button id="rclose" aria-label="Close"><i data-ic="x"></i></button>
+    <div class="tt"><b id="rtitle"></b><span id="rch"></span></div>
+    <button id="rbm" aria-label="Bookmark this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg></button>
+    <button id="rauto" aria-label="Auto-scroll"><i data-ic="play"></i></button>
+    <button id="ropts" aria-label="Reader settings">Aa</button>
+  </div>
+  <div id="rpages"></div>
+  <div class="rbar" id="rbot">
+    <div class="rrow">
+      <button id="rprev"><i data-ic="left"></i>Prev</button>
+      <input id="rscrub" type="range" min="1" max="1" value="1" aria-label="Page">
+      <span id="rpage"></span>
+      <button id="rnext">Next<i data-ic="right"></i></button>
+    </div>
+    <div class="rquick" id="rquick">
+      <button class="qc tap" data-q="auto"><i data-ic="play"></i>Auto-scroll</button>
+      <button class="qc tap" data-q="mode" id="qmode">Mode: Strip</button>
+      <span class="qc speed">Speed<button data-q="speed:-1" aria-label="Slower">−</button><b id="qspeed"></b><button data-q="speed:1" aria-label="Faster">+</button></span>
+      <span class="qc" id="qthemes">Theme</span>
+      <span class="qc">Width<button data-q="width:-1" aria-label="Narrower">−</button><b id="qwidth"></b><button data-q="width:1" aria-label="Wider">+</button></span>
+      <span class="qc">Gap<button data-q="gap:-1" aria-label="Less gap">−</button><b id="qgap"></b><button data-q="gap:1" aria-label="More gap">+</button></span>
+      <button class="qc tap" data-q="advance">Auto-next chapter</button>
+      <button class="qc tap" data-q="more">More…</button>
+    </div>
+  </div>
+  <div id="rautoctl">
+    <button data-q="speed:-1" aria-label="Slower">−</button><b id="aspeed"></b><button data-q="speed:1" aria-label="Faster">+</button>
+    <button class="stop" data-q="auto"><i data-ic="pause"></i>Stop</button>
+  </div>
+</div>
+
+<div class="ovl" id="ovl"></div>
+<aside class="sheet" id="sheet">
+  <div class="opt" style="margin-top:0"><b>Reader</b><button data-close>Done</button></div>
+  <div class="dim" style="font-size:13px">Theme</div>
+  <div class="themes" id="sheetThemes"></div>
+  <div class="opt"><span>Page gap</span><input id="gap" type="range" min="0" max="40" step="4"></div>
+  <div class="opt"><span>Page width</span><input id="width" type="range" min="360" max="1400" step="20"></div>
+  <div class="opt"><span>Auto-scroll speed</span><input id="speed" type="range" min="20" max="600" step="10"></div>
+  <div class="opt"><span>Reading mode for new titles<br><span class="dim small">Change it per title with “Mode” in the reader</span></span>
+    <select id="defmode"><option value="strip">Long strip</option><option value="rtl">Pages, right to left (manga)</option><option value="ltr">Pages, left to right</option></select></div>
+  <div class="opt"><span>Flow into the next chapter as you scroll<br><span class="dim small">Long strip only</span></span><input id="continuous" type="checkbox"></div>
+  <div class="opt"><span>Go to the next chapter at the end of auto-scroll</span><input id="advance" type="checkbox"></div>
+  <div class="opt"><span>Tap the top/bottom of the screen to scroll<br><span class="dim small">Off: any tap shows or hides the bars</span></span><input id="tapscroll" type="checkbox"></div>
+  <div class="opt"><span>Hide the bars when you scroll down</span><input id="autohide" type="checkbox"></div>
+</aside>
+<aside class="sheet" id="asheet"></aside>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+// ================================================================ basics
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const view = $("#view"), topEl = $("#top"), root = document.documentElement;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ICONS = {
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
+  pause: '<path d="M8 5.5v13M16 5.5v13" stroke-width="3"/>',
+  down: '<path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  refresh: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/>',
+  heart: '<path d="M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/>',
+  heartf: '<path d="M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z" fill="currentColor"/>',
+  bookmark: '<path d="M6.5 4h11v16l-5.5-3.8L6.5 20z"/>',
+  filter: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+  chev: '<path d="M7 10l5 5 5-5"/>',
+  left: '<path d="M14.5 6l-6 6 6 6"/>',
+  right: '<path d="M9.5 6l6 6-6 6"/>',
+  up: '<path d="M12 19V5M6.5 10.5L12 5l5.5 5.5"/>',
+  dn: '<path d="M12 5v14M6.5 13.5L12 19l5.5-5.5"/>',
+  more: '<circle cx="5.5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor"/>',
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+$$("i[data-ic]").forEach(el => el.outerHTML = ic(el.dataset.ic));
+const enc = encodeURIComponent;
+
+// the access key comes in the link printed by `tachi serve`; keep it for Home Screen launches
+const urlKey = new URLSearchParams(location.search).get("key");
+if (urlKey) localStorage.setItem("tachi.key", urlKey);
+const KEY = urlKey || localStorage.getItem("tachi.key") || "";
+
+function setOffline(on) { document.body.classList.toggle("offline", on); }
+async function api(path, body) {
+  const opts = { headers: { "X-Tachi-Key": KEY } };
+  if (body !== undefined) { opts.method = "POST"; opts.body = JSON.stringify(body); opts.headers["Content-Type"] = "application/json"; }
+  let r;
+  try { r = await fetch(path, opts); }
+  catch { setOffline(true); const e = new Error("Can't reach your computer. Downloaded chapters still work."); e.offline = true; throw e; }
+  let j; try { j = await r.json(); } catch { throw new Error(`HTTP ${r.status}`); }
+  if (j && j.offline) { setOffline(true); const e = new Error("You're offline and this hasn't been downloaded."); e.offline = true; throw e; }
+  setOffline(r.headers.get("X-Tachi-Cache") === "1");
+  if (!r.ok) { const e = new Error(j.error || `HTTP ${r.status}`); e.status = r.status; e.password = j.password; throw e; }
+  if (body === undefined && !document.body.classList.contains("offline")) flushPending();
+  return j;
+}
+const withKey = u => u + (u.includes("?") ? "&" : "?") + "key=" + enc(KEY);
+const coverUrl = (src, u) => u ? withKey(`/cover?src=${enc(src)}&u=${enc(u)}`) : "";
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
+function ago(ts) { const s = Date.now() / 1000 - ts; for (const [u, n] of [["d", 86400], ["h", 3600], ["m", 60]]) if (s >= n) return `${Math.floor(s / n)}${u} ago`; return "just now"; }
+function relDate(s) {  // "2026-12-01" -> "5 days ago"
+  if (!/^\d{4}-\d{2}-\d{2}/.test(s || "")) return s || "";
+  const d = new Date(s.slice(0, 10) + "T12:00:00"), days = Math.round((Date.now() - d) / 86400000);
+  if (days <= 0) return "today";
+  if (days === 1) return "yesterday";
+  if (days < 7) return `${days} days ago`;
+  if (days < 30) return `${Math.round(days / 7)} wk ago`;
+  return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
+}
+const mangaHref = (src, url) => `#/manga?src=${enc(src)}&url=${enc(url)}`;
+const readHref = (src, manga, ch, opts = {}) => `#/read?src=${enc(src)}&manga=${enc(manga)}&ch=${enc(ch)}` +
+  (opts.resume ? "&resume=1" : "") + (opts.page != null ? `&page=${opts.page}` : "");
+const spinner = () => `<div class="spinner"></div>`;
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const normTitle = t => (t || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
+  .replace(/\[.*?\]|\(.*?\)/g, "").replace(/[^a-z0-9]+/g, "");
+const pageOf = h => h && h.pos >= 1 ? `page ${Math.floor(h.pos) + 1}${h.pages ? ` of ${h.pages}` : ""}` : "";
+
+function setTop(title, back) {
+  topEl.innerHTML = (back ? `<button class="back" onclick="goBack()" aria-label="Back">${ic("left")}</button>` : "") + `<h1>${esc(title)}</h1>`;
+}
+function goBack() { if (history.length > 1) history.back(); else location.hash = "#/library"; }
+function card(m, extra = "", showSource = true) {
+  return `<a class="card" href="${mangaHref(m.source, m.url)}">
+    <div class="cv" style="--cv:url('${coverUrl(m.source, m.cover)}')"></div>${extra}
+    <div class="t">${esc(m.title)}</div>${showSource ? `<div class="s">${esc(m.sourceName || m.source)}</div>` : ""}</a>`;
+}
+
+// action sheet: actionSheet("Title", [{label, fn, danger}])
+function actionSheet(title, items) {
+  const s = $("#asheet");
+  s.innerHTML = (title ? `<div class="ttl">${esc(title)}</div>` : "") +
+    items.map((it, i) => `<button class="act ${it.danger ? "danger" : ""}" data-i="${i}">${esc(it.label)}</button>`).join("") +
+    `<button class="act" data-close style="text-align:center;margin-top:14px">Cancel</button>`;
+  s.onclick = e => {
+    const b = e.target.closest("[data-i]"); if (!b) return;
+    closeSheets(); items[+b.dataset.i].fn();
+  };
+  openSheet(s);
+}
+function openSheet(s) { s.classList.add("open"); $("#ovl").classList.add("open"); }
+function closeSheets() { $$(".sheet.open").forEach(s => s.classList.remove("open")); $("#ovl").classList.remove("open"); }
+$("#ovl").onclick = closeSheets;
+document.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeSheets(); });
+
+// ================================================================ offline: service worker + downloads
+// Phones only allow offline storage on secure (https) pages; on the computer, localhost counts.
+const SECURE = window.isSecureContext && "serviceWorker" in navigator && "caches" in window;
+if (SECURE) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+  // the moment the offline helper takes over, save a copy of the library so it opens with no connection
+  navigator.serviceWorker.addEventListener("controllerchange", () => { api("/api/home").catch(() => {}); api("/api/bookmarks").catch(() => {}); });
+}
+
+function cacheKey(url) {  // must match sw.js
+  const u = new URL(url, location.origin);
+  ["key", "r"].forEach(k => u.searchParams.delete(k));
+  if (u.pathname === "/api/chapter") u.searchParams.delete("resume");
+  if (u.pathname === "/api/manga") u.searchParams.delete("fresh");
+  u.searchParams.sort();
+  return u.pathname + (u.searchParams.toString() ? "?" + u.searchParams : "");
+}
+const DL = JSON.parse(localStorage.getItem("tachi.dl") || "{}");  // chapter url -> {src, manga, title, cover, name, n, at}
+const saveDL = () => localStorage.setItem("tachi.dl", JSON.stringify(DL));
+const DLQ = [];  // queued/running downloads
+let dlRunning = false;
+const dlJob = url => DLQ.find(j => j.url === url);
+function dlLabel(url) {
+  const j = dlJob(url);
+  if (j) return j.total ? `Downloading ${j.done}/${j.total}` : "Queued";
+  return DL[url] ? `<span class="ok">Downloaded</span>` : "";
+}
+function dlChanged() {
+  $$("[data-dl]").forEach(el => el.innerHTML = dlLabel(el.dataset.dl));
+  if (location.hash.startsWith("#/downloads")) views.downloads(null, true);
+}
+function queueDownloads(meta, chapters) {
+  if (!SECURE) { location.hash = "#/offline"; return; }
+  navigator.storage?.persist?.().catch(() => {});
+  let n = 0;
+  for (const c of chapters) if (!DL[c.url] && !dlJob(c.url)) { DLQ.push({ ...meta, url: c.url, name: c.name, done: 0, total: 0 }); n++; }
+  toast(n ? `Downloading ${plural(n, "chapter")}` : "Already downloaded");
+  dlChanged(); pumpDownloads();
+}
+async function pumpDownloads() {
+  if (dlRunning) return;
+  dlRunning = true;
+  while (DLQ.length) {
+    const j = DLQ[0];
+    try { await downloadChapter(j); }
+    catch (e) { toast(`Couldn't download ${j.name}: ${e.message}`); }
+    DLQ.shift(); dlChanged();
+  }
+  dlRunning = false;
+}
+async function downloadChapter(j) {
+  const cache = await caches.open("dl");
+  const chPath = `/api/chapter?src=${enc(j.src)}&manga=${enc(j.manga)}&url=${enc(j.url)}`;
+  const d = await api(chPath);
+  if (d.redirect) throw new Error("chapter moved");
+  await cache.put(cacheKey(chPath), new Response(JSON.stringify(d), { headers: { "Content-Type": "application/json" } }));
+  j.total = d.pages.length; dlChanged();
+  let next = 0;
+  const worker = async () => {
+    while (next < d.pages.length) {
+      const p = d.pages[next++];
+      let r;
+      for (let t = 0; t < 3; t++) { try { r = await fetch(withKey(p)); if (r.ok) break; } catch {} await new Promise(ok => setTimeout(ok, 800 * (t + 1))); }
+      if (!r || !r.ok) throw new Error("a page failed to load");
+      await cache.put(cacheKey(p), r);
+      j.done++; dlChanged();
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  api("/api/home").catch(() => {});  // keep the saved library fresh for offline use
+  // the title page and cover too, so they open offline
+  for (const u of [`/api/manga?src=${enc(j.src)}&url=${enc(j.manga)}`, j.cover ? `/cover?src=${enc(j.src)}&u=${enc(j.cover)}` : null]) {
+    if (!u) continue;
+    try { const r = await fetch(u.startsWith("/cover") ? withKey(u) : u, { headers: { "X-Tachi-Key": KEY } }); if (r.ok) await cache.put(cacheKey(u), r); } catch {}
+  }
+  DL[j.url] = { src: j.src, manga: j.manga, title: j.title, cover: j.cover, name: j.name, n: d.pages.length, at: Date.now() / 1000 | 0 };
+  saveDL();
+}
+const storageUsed = () => !navigator.storage?.estimate ? Promise.resolve(null) : Promise.race([
+  navigator.storage.estimate().then(e => Math.round(e.usage / 1048576)), new Promise(ok => setTimeout(() => ok(null), 1500))]).catch(() => null);
+async function removeDownload(url) {
+  const it = DL[url]; if (!it) return;
+  const cache = await caches.open("dl");
+  const chKey = cacheKey(`/api/chapter?src=${enc(it.src)}&manga=${enc(it.manga)}&url=${enc(url)}`);
+  const r = await cache.match(chKey);
+  if (r) { const d = await r.json(); await Promise.all(d.pages.map(p => cache.delete(cacheKey(p)))); }
+  await cache.delete(chKey);
+  delete DL[url]; saveDL(); dlChanged();
+}
+
+// reading progress made offline is sent when the computer is reachable again
+const PENDING = JSON.parse(localStorage.getItem("tachi.pending") || "{}");
+let flushing = false;
+async function flushPending() {
+  if (flushing || !Object.keys(PENDING).length) return;
+  flushing = true;
+  for (const [k, body] of Object.entries(PENDING)) {
+    try { await api("/api/progress", body); delete PENDING[k]; } catch { break; }
+  }
+  localStorage.setItem("tachi.pending", JSON.stringify(PENDING));
+  flushing = false;
+}
+addEventListener("online", () => { flushPending(); if (!document.body.classList.contains("reading")) route(); });
+
+// ================================================================ prefs
+// [id, label, bg, panel-ish, accent] (preview colours for the swatches; the real values live in the CSS)
+const THEMES = [["dark", "Graphite", "#1a1b1f", "#2e3037", "#f0c84b"], ["oled", "Pure black", "#000", "#1a1a1a", "#f0c84b"],
+  ["midnight", "Midnight", "#0b1020", "#1f2a44", "#7aa7ff"], ["violet", "Violet", "#120f1c", "#2c2540", "#b794f6"],
+  ["forest", "Forest", "#0d1411", "#22322b", "#6fd08c"], ["rose", "Rose", "#170f12", "#3a252d", "#f27fa5"],
+  ["sepia", "Sepia", "#f1e7d0", "#d6c7a6", "#a0522d"], ["light", "Light", "#f7f7f8", "#e3e3e6", "#c2410c"]];
+const ACCENTS = ["", "#f0c84b", "#f2a65a", "#7aa7ff", "#6fd08c", "#f27fa5", "#b794f6", "#5ad1c8", "#ef5f5f"];
+const prefs = Object.assign({ theme: "dark", custom: "#1b2333", accent: "", width: 760, gap: 0, speed: 140, advance: true,
+  sources: null, tapScroll: false, autoHide: true, libSort: "recent", libFilter: "all", chOrder: "desc", hideRead: false,
+  mode: "strip", modes: {}, continuous: true },
+  JSON.parse(localStorage.getItem("tachi.prefs") || "{}"));
+const savePrefs = () => localStorage.setItem("tachi.prefs", JSON.stringify(prefs));
+function applyPrefs() {
+  root.dataset.theme = prefs.theme === "custom" ? "dark" : prefs.theme;
+  root.style.setProperty("--bg", prefs.theme === "custom" ? prefs.custom : "");
+  root.style.setProperty("--accent", prefs.accent || "");
+  root.style.setProperty("--w", prefs.width + "px");
+  root.style.setProperty("--gap", prefs.gap + "px");
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue("--bg").trim() || "#1a1b1f";
+  $$("[data-t]").forEach(b => b.classList.toggle(b.classList.contains("sw") ? "on" : "on-accent", b.dataset.t === prefs.theme));
+  $$("[data-ac]").forEach(b => b.classList.toggle("on", b.dataset.ac === (prefs.accent || "")));
+  $$(".custombg").forEach(i => i.value = prefs.custom);
+  $("#gap").value = prefs.gap; $("#width").value = prefs.width; $("#speed").value = prefs.speed;
+  $("#advance").checked = prefs.advance; $("#tapscroll").checked = prefs.tapScroll; $("#autohide").checked = prefs.autoHide;
+  $("#continuous").checked = prefs.continuous; $("#defmode").value = prefs.mode;
+  $("#qspeed").textContent = $("#aspeed").textContent = (prefs.speed / 140).toFixed(1) + "×";
+  $("#qwidth").textContent = prefs.width >= 1400 ? "Full" : prefs.width;
+  $("#qgap").textContent = prefs.gap;
+  $("[data-q=advance]").classList.toggle("on", prefs.advance);
+}
+const setTheme = t => { prefs.theme = t; savePrefs(); applyPrefs(); };
+const setAccent = a => { prefs.accent = a; savePrefs(); applyPrefs(); };
+const setCustomBg = v => { prefs.theme = "custom"; prefs.custom = v; savePrefs(); applyPrefs(); };
+$("#qthemes").insertAdjacentHTML("beforeend", THEMES.map(([id, label, bg]) =>
+  `<button class="dot" data-t="${id}" aria-label="${label}" style="background:${bg}"></button>`).join(""));
+$("#sheetThemes").innerHTML = THEMES.filter(t => ["dark", "oled", "sepia", "light"].includes(t[0]))
+  .map(([id, label, bg]) => `<button data-t="${id}" aria-label="${label}" style="background:${bg}"></button>`).join("") +
+  `<input class="custombg" type="color" aria-label="Custom background">`;
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-t]"); if (t) return setTheme(t.dataset.t);
+  const a = e.target.closest("[data-ac]"); if (a) return setAccent(a.dataset.ac);
+});
+document.addEventListener("input", e => { if (e.target.classList.contains("custombg")) setCustomBg(e.target.value); });
+for (const k of ["gap", "width", "speed"]) $("#" + k).oninput = e => { prefs[k] = +e.target.value; savePrefs(); applyPrefs(); };
+$("#advance").onchange = e => { prefs.advance = e.target.checked; savePrefs(); applyPrefs(); };
+$("#tapscroll").onchange = e => { prefs.tapScroll = e.target.checked; savePrefs(); };
+$("#autohide").onchange = e => { prefs.autoHide = e.target.checked; savePrefs(); };
+$("#continuous").onchange = e => { prefs.continuous = e.target.checked; savePrefs(); };
+$("#defmode").onchange = e => { prefs.mode = e.target.value; savePrefs(); toast("Used for titles you haven't set a mode for"); };
+// quick controls in the reader's bottom bar (and the floating auto-scroll pill)
+const QSTEP = { speed: [20, 20, 600], width: [80, 360, 1400], gap: [4, 0, 40] };  // step, min, max
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-q]"); if (!b) return;
+  const [k, dir] = b.dataset.q.split(":");
+  if (QSTEP[k]) {
+    const [step, lo, hi] = QSTEP[k];
+    prefs[k] = Math.max(lo, Math.min(hi, prefs[k] + step * +dir));
+    savePrefs(); applyPrefs();
+  } else if (k === "auto") setAuto(!R.auto);
+  else if (k === "advance") { prefs.advance = !prefs.advance; savePrefs(); applyPrefs(); toast(prefs.advance ? "Auto-scroll will go on to the next chapter" : "Auto-scroll stops at the end of the chapter"); }
+  else if (k === "more") openSheet($("#sheet"));
+  else if (k === "mode") pickMode();
+});
+applyPrefs();
+
+// ================================================================ shared data
+let home = null;
+async function loadHome() { home = await api("/api/home"); setBadge(home.unreadUpdates); return home; }
+const setBadge = n => { $("#updbadge").textContent = n > 0 ? (n > 99 ? "99+" : n) : ""; };
+function dayLabel(ts) {
+  const d = new Date(ts * 1000), today = new Date(); today.setHours(0, 0, 0, 0);
+  const diff = Math.round((today - new Date(d).setHours(0, 0, 0, 0)) / 86400000);
+  return diff <= 0 ? "Today" : diff === 1 ? "Yesterday" : diff < 7 ? d.toLocaleDateString(undefined, { weekday: "long" })
+    : d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: d.getFullYear() === today.getFullYear() ? undefined : "numeric" });
+}
+function groupByDay(items, key) {
+  const out = [];
+  for (const it of items) { const l = dayLabel(it[key]); if (!out.length || out[out.length - 1][0] !== l) out.push([l, []]); out[out.length - 1][1].push(it); }
+  return out;
+}
+async function checkUpdates(btn) {
+  btn.disabled = true; const label = btn.innerHTML; btn.innerHTML = `<span class="spinner sm"></span> Checking…`;
+  try {
+    const r = await api("/api/updates", {});
+    const n = r.updated.reduce((a, u) => a + u.new.length, 0);
+    toast(n ? `${plural(n, "new chapter")}` : "No new chapters" + (r.failed.length ? ` · ${r.failed.length} couldn't be checked` : ""));
+    route();
+  } catch (e) { toast(e.message); btn.disabled = false; btn.innerHTML = label; }
+}
+// where "Continue" goes for a history entry: the next chapter if the last one was finished
+function continueTarget(h) {
+  if (h.done && h.next) return { href: readHref(h.source, h.manga_url, h.next.url), label: `Read ${h.next.name}`, upNext: true };
+  if (h.done && h.left === 0) return { href: mangaHref(h.source, h.manga_url), label: "Caught up · open title", caughtUp: true };
+  // finished but the next chapter isn't known here: the server opens the next one (or resumes)
+  return { href: readHref(h.source, h.manga_url, h.chapter_url, { resume: true }), label: h.done ? "Next chapter" : "Continue" };
+}
+
+// ================================================================ views
+const views = {
+  async library() {
+    setTop("Library");
+    view.innerHTML = spinner();
+    const h = await loadHome();
+    const last = Object.fromEntries(h.history.map(x => [x.manga_url, x]));
+    let html = "";
+    const now = h.history.find(x => !(x.done && x.left === 0)) || h.history[0];
+    if (now) {
+      const t = continueTarget(now);
+      const where = t.upNext ? `Finished ${esc(now.chapter)}` : `${esc(now.chapter)}${pageOf(now) ? " · " + pageOf(now) : ""}`;
+      html += `<div class="cont"><a class="cv" href="${mangaHref(now.source, now.manga_url)}" style="--cv:url('${coverUrl(now.source, now.cover)}')"></a>
+        <div class="info"><span class="k">${t.upNext ? "Up next" : "Continue reading"}</span><b>${esc(now.title)}</b>
+          <span>${where} · ${ago(now.at)}${now.left ? ` · ${now.left} left` : ""}</span>
+          <div class="go"><a href="${t.href}"><button class="primary">${ic("play")}${esc(t.label)}</button></a></div></div></div>`;
+    }
+    const lib = h.library;
+    const started = e => !!last[e.url];
+    const test = {
+      all: () => true, reading: e => started(e) && e.left > 0, new: e => e.unread_new > 0, notstarted: e => !started(e),
+      done: e => started(e) && e.left === 0, dl: e => Object.values(DL).some(d => d.manga === e.url),
+    };
+    const counts = Object.fromEntries(Object.entries(test).map(([k, f]) => [k, lib.filter(f).length]));
+    if (prefs.libFilter === "unread") prefs.libFilter = "reading";
+    if (!counts[prefs.libFilter] && prefs.libFilter !== "all") prefs.libFilter = "all";
+    const filters = [["all", "All"], ["reading", "Reading"], ["new", "New chapters"], ["notstarted", "Not started"], ["done", "Caught up"], ["dl", "Downloaded"]]
+      .filter(([k]) => k === "all" || counts[k]);
+    html += `<div class="lbar"><input id="lf" type="search" placeholder="Filter ${lib.length} titles" autocomplete="off">
+        <select id="lsort" aria-label="Sort">
+          ${[["recent", "Recently read"], ["left", "Most left to read"], ["new", "New chapters"], ["az", "A–Z"], ["added", "Recently added"]]
+            .map(([k, l]) => `<option value="${k}" ${prefs.libSort === k ? "selected" : ""}>${l}</option>`).join("")}
+        </select></div>
+      <div class="chips" id="lfil">${filters.map(([k, l]) => `<span class="chip ${prefs.libFilter === k ? "on" : ""}" data-f="${k}">${l}<span class="n">${counts[k]}</span></span>`).join("")}</div>
+      <div class="toolbar" style="margin:10px 0 12px"><span class="dim small" style="flex:1">${h.lastCheck ? `Checked for new chapters ${ago(h.lastCheck)}` : "Not checked for new chapters yet"}</span>
+        <button id="upd" class="small">${ic("refresh")}Check for new</button></div>
+      <div id="lgrid"></div>`;
+    view.innerHTML = html;
+    const render = () => {
+      const f = normTitle($("#lf").value);
+      let items = lib.filter(e => !f || normTitle(e.title).includes(f)).filter(test[prefs.libFilter] || test.all);
+      const seen = e => last[e.url]?.at || 0;
+      const leftToRead = e => started(e) ? e.left || 0 : -1;  // titles you haven't started go last
+      const sorters = { recent: (a, b) => seen(b) - seen(a) || (b.added || 0) - (a.added || 0), left: (a, b) => leftToRead(b) - leftToRead(a),
+        new: (a, b) => (b.unread_new || 0) - (a.unread_new || 0) || seen(b) - seen(a), az: (a, b) => a.title.localeCompare(b.title),
+        added: (a, b) => (b.added || 0) - (a.added || 0) };
+      items = items.slice().sort(sorters[prefs.libSort] || sorters.recent);
+      $("#lgrid").innerHTML = items.length ? `<div class="grid">` + items.map(e => {
+        const l = last[e.url], total = e.total || 0, left = e.left;
+        const pct = l && total && left != null ? Math.round((total - left) / total * 100) : 0;
+        const sub = !l ? `Not started${total ? ` · ${total} ch` : ""}` : left === 0 ? "Caught up" : `${l.chapter}`;
+        return `<a class="card" href="${mangaHref(e.source, e.url)}">
+          <div class="cv" style="--cv:url('${coverUrl(e.source, e.cover)}')">${pct ? `<div class="prog"><i style="width:${pct}%"></i></div>` : ""}</div>
+          ${l && left > 0 ? `<span class="badge ${e.unread_new ? "" : "muted"}" title="${left} left to read">${left} left</span>` : ""}
+          ${e.unread_new ? `<span class="badge l">New</span>` : ""}
+          <div class="t">${esc(e.title)}</div><div class="s ${left === 0 ? "" : ""}">${esc(sub)}</div></a>`;
+      }).join("") + `</div>` : lib.length ? `<div class="empty">Nothing matches.</div>`
+        : `<div class="empty">Your library is empty.<br>Find something in <a href="#/search" style="color:var(--accent)">Search</a> and add it from the title page.</div>`;
+    };
+    render();
+    $("#lf").oninput = render;
+    $("#lsort").onchange = e => { prefs.libSort = e.target.value; savePrefs(); render(); };
+    $("#lfil").onclick = e => {
+      const c = e.target.closest("[data-f]"); if (!c) return;
+      prefs.libFilter = c.dataset.f; savePrefs();
+      $$("#lfil .chip").forEach(x => x.classList.toggle("on", x === c)); render();
+    };
+    $("#upd").onclick = e => checkUpdates(e.currentTarget);
+  },
+
+  async updates() {
+    setTop("Updates");
+    topEl.insertAdjacentHTML("beforeend", `<button id="upd">${ic("refresh")}Check</button>`);
+    $("#upd").onclick = e => checkUpdates(e.currentTarget);
+    view.innerHTML = spinner();
+    const d = await api("/api/feed");
+    setBadge(d.items.filter(i => !i.read).length);
+    const head = `<div class="dim" style="font-size:12px;margin:4px 0 6px">${d.checking ? "Checking now…" : d.lastCheck ? `Last checked ${ago(d.lastCheck)}` : "Not checked yet"} ·
+      tachi also checks by itself every few hours while it's running.</div>`;
+    if (!d.items.length) {
+      view.innerHTML = head + `<div class="empty">No new chapters yet.<br>New chapters of titles in your library show up here.</div>`;
+      return;
+    }
+    view.innerHTML = head + groupByDay(d.items, "found").map(([day, items]) => `<h2>${esc(day)}</h2>` + items.map(x => `
+      <div class="row ${x.read ? "read" : ""}">
+        <a class="cv" href="${mangaHref(x.source, x.manga_url)}" style="--cv:url('${coverUrl(x.source, x.cover)}')"></a>
+        <a class="meta" href="${readHref(x.source, x.manga_url, x.chapter_url)}"><b>${esc(x.title)}</b><span>${esc(x.chapter)}${x.read ? " · read" : ""}</span></a>
+        <span class="dot"></span>
+        <button class="icon" data-dlone='${esc(JSON.stringify({ src: x.source, manga: x.manga_url, title: x.title, cover: x.cover, url: x.chapter_url, name: x.chapter }))}' aria-label="Download">${ic("down")}</button></div>`).join("")).join("");
+    view.onclick = e => {
+      const b = e.target.closest("[data-dlone]"); if (!b) return;
+      const j = JSON.parse(b.dataset.dlone);
+      queueDownloads({ src: j.src, manga: j.manga, title: j.title, cover: j.cover }, [{ url: j.url, name: j.name }]);
+    };
+  },
+
+  async history(q) {
+    const tab = q.get("tab") || "history";
+    setTop("History");
+    view.innerHTML = spinner();
+    const [h, bm] = await Promise.all([loadHome(), api("/api/bookmarks").catch(() => ({ items: [] }))]);
+    const seg = `<div class="seg"><a href="#/history" class="${tab === "history" ? "on" : ""}">Recently read</a>
+      <a href="#/history?tab=bookmarks" class="${tab === "bookmarks" ? "on" : ""}">Bookmarks${bm.items.length ? ` · ${bm.items.length}` : ""}</a></div>`;
+    if (tab === "bookmarks") {
+      view.innerHTML = seg + (bm.items.length ? bm.items.map(b => `
+        <div class="row">
+          <a class="cv" href="${mangaHref(b.source, b.manga_url)}" style="--cv:url('${coverUrl(b.source, b.cover)}')"></a>
+          <a class="meta" href="${readHref(b.source, b.manga_url, b.chapter_url, { page: b.pos })}"><b>${esc(b.title)}</b>
+            <span>${esc(b.chapter)} · page ${b.page + 1} · ${ago(b.at)}</span>${b.note ? `<span class="note">“${esc(b.note)}”</span>` : ""}</a>
+          <button class="icon" data-rm="${b.id}" aria-label="Remove bookmark">${ic("x")}</button></div>`).join("")
+        : `<div class="empty">No bookmarks yet.<br>While reading, tap the <b>bookmark</b> button at the top to save the page you're on.</div>`);
+      view.onclick = async e => {
+        const b = e.target.closest("[data-rm]"); if (!b) return;
+        await api("/api/bookmark", { action: "remove", id: b.dataset.rm }); toast("Bookmark removed"); route();
+      };
+      return;
+    }
+    view.innerHTML = seg + (h.history.length ? groupByDay(h.history, "at").map(([day, items]) => `<h2>${esc(day)}</h2>` + items.map(x => {
+      const t = continueTarget(x);
+      const state = x.done ? (x.left === 0 ? `${esc(x.chapter)} · caught up` : `Finished ${esc(x.chapter)}`) : `${esc(x.chapter)}${pageOf(x) ? " · " + pageOf(x) : ""}`;
+      return `<div class="row">
+        <a class="cv" href="${mangaHref(x.source, x.manga_url)}" style="--cv:url('${coverUrl(x.source, x.cover)}')"></a>
+        <a class="meta" href="${mangaHref(x.source, x.manga_url)}"><b>${esc(x.title)}</b>
+          <span>${state} · ${new Date(x.at * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}${x.left ? ` · ${x.left} left` : ""}</span></a>
+        <a href="${t.href}" aria-label="${esc(t.label)}"><button>${t.upNext ? "Next" : "Resume"}</button></a>
+        <button class="icon" data-more="${esc(x.manga_url)}" aria-label="More">${ic("more")}</button></div>`;
+    }).join("")).join("") : `<div class="empty">Nothing read yet.</div>`);
+    view.onclick = e => {
+      const b = e.target.closest("[data-more]"); if (!b) return;
+      const x = h.history.find(i => i.manga_url === b.dataset.more);
+      actionSheet(x.title, [
+        { label: "Open title", fn: () => location.hash = mangaHref(x.source, x.manga_url) },
+        { label: "Remove from history", danger: true, fn: async () => { await api("/api/history/remove", { manga: x.manga_url }); toast("Removed from history"); route(); } },
+      ]);
+    };
+  },
+
+  async search(q) {
+    setTop("Search");
+    const query = q.get("q") || "";
+    if (!home) await loadHome();
+    const all = await (views._sources ||= api("/api/sources"));
+    const chosen = prefs.sources || home.defaultSources;
+    const byId = Object.fromEntries(all.map(s => [s.id, s]));
+    const chipIds = [...new Set([...chosen, ...home.defaultSources])].filter(id => byId[id]);
+    const recent = JSON.parse(localStorage.getItem("tachi.recent") || "[]");
+    view.innerHTML = `${searchSeg("search")}<form class="search" id="sf"><input id="q" type="search" placeholder="Search every site…" value="${esc(query)}" autocomplete="off" enterkeyhint="search">
+      <button class="primary">Search</button></form>
+      <div class="chips" id="chips">${chipIds.map(id => `<span class="chip ${chosen.includes(id) ? "on" : ""}" data-id="${id}">${esc(byId[id].name)}</span>`).join("")}
+      <span class="chip" id="morechips">+ more sites</span></div>
+      <div id="results"></div>`;
+    $("#sf").onsubmit = e => {
+      e.preventDefault(); const v = $("#q").value.trim(); if (!v) return;
+      localStorage.setItem("tachi.recent", JSON.stringify([v, ...recent.filter(r => r.toLowerCase() !== v.toLowerCase())].slice(0, 8)));
+      location.hash = `#/search?q=${enc(v)}`;
+    };
+    $("#chips").onclick = e => {
+      const c = e.target.closest(".chip"); if (!c) return;
+      if (c.id === "morechips") return pickSources(all);
+      c.classList.toggle("on");
+      prefs.sources = $$("#chips .chip.on").map(x => x.dataset.id); savePrefs();
+      if (query) route();  // search again with the new set of sites
+    };
+    const out = $("#results");
+    if (!query) {
+      out.innerHTML = (recent.length ? `<h2>Recent searches</h2><div class="chips" style="flex-wrap:wrap">${recent.map(r =>
+        `<a class="chip" href="#/search?q=${enc(r)}">${esc(r)}</a>`).join("")}<span class="chip" id="clr">Clear</span></div>` : "") +
+        chosen.slice(0, 2).map(id => `<div class="h2link"><h2>Popular on ${esc(byId[id]?.name || id)}</h2><a href="#/browse?src=${enc(id)}">See all</a></div>
+          <div class="hscroll" data-pop="${id}">${spinner()}</div>`).join("");
+      if ($("#clr")) $("#clr").onclick = () => { localStorage.removeItem("tachi.recent"); route(); };
+      if (!recent.length) $("#q").focus();
+      for (const id of chosen.slice(0, 2)) {
+        api(`/api/popular?src=${enc(id)}`).then(r => {
+          const el = $(`[data-pop="${id}"]`); if (el) el.innerHTML = r.results.slice(0, 20).map(m => card(m)).join("") || `<span class="dim small">Nothing.</span>`;
+        }).catch(e => { const el = $(`[data-pop="${id}"]`); if (el) el.innerHTML = `<span class="dim small">${esc(e.message)}</span>`; });
+      }
+      return;
+    }
+    // search every site at once and show results as each site answers, one row per series
+    const libByUrl = Object.fromEntries(home.library.map(e => [e.url, e]));
+    const histByUrl = Object.fromEntries(home.history.map(e => [e.manga_url, e]));
+    const libByTitle = {};
+    for (const e of home.library) libByTitle[normTitle(e.title)] = e;
+    for (const e of home.history) libByTitle[normTitle(e.title)] ||= { ...e, url: e.manga_url, _hist: true };
+    const groups = new Map(), failed = [];
+    let pending = chosen.length, order = 0;
+    const statusLine = () => `<div class="status">${pending ? `<span class="spinner sm"></span> Searching ${chosen.length - pending} of ${chosen.length} sites…`
+      : `Searched ${plural(chosen.length, "site")}`}${failed.length ? ` · couldn't reach ${failed.map(esc).join(", ")}` : ""}</div>`;
+    const render = () => {
+      const rows = [...groups.values()].sort((a, b) => (b.mine ? 1 : 0) - (a.mine ? 1 : 0) || b.items.length - a.items.length || a.order - b.order);
+      out.innerHTML = statusLine() + (rows.length ? rows.map(g => {
+        const best = g.items.find(m => libByUrl[m.url] || histByUrl[m.url]) || g.items[0];
+        const mine = g.mine, h = mine && (histByUrl[mine.url] || histByUrl[best.url]);
+        const tag = mine ? (libByUrl[mine.url] || !mine._hist ? `<span class="tag">In library${h ? ` · ${esc(h.chapter)}` : ""}</span>` : `<span class="tag soft">Read before · ${esc(mine.chapter || "")}</span>`) : "";
+        const cover = g.items.find(m => m.cover) || best;
+        return `<div class="sres"><a class="cv" href="${mangaHref(best.source, best.url)}" style="--cv:url('${coverUrl(cover.source, cover.cover)}')"></a>
+          <div class="meta"><a href="${mangaHref(best.source, best.url)}"><b>${esc(best.title)}</b></a>${tag}
+            <div class="srcs">${g.items.map(m => `<a class="${m === best ? "best" : ""}" href="${mangaHref(m.source, m.url)}">${esc(m.sourceName)}</a>`).join("")}</div></div></div>`;
+      }).join("") : pending ? "" : `<div class="empty">Nothing found. Try fewer words, or turn on more sites above.</div>`);
+    };
+    render();
+    chosen.forEach(id => api(`/api/search?q=${enc(query)}&src=${enc(id)}`).then(r => {
+      for (const m of r.results) {
+        const k = normTitle(m.title) || m.url;
+        if (!groups.has(k)) groups.set(k, { items: [], order: order++, mine: libByTitle[k] || null });
+        const g = groups.get(k);
+        if (!g.items.some(x => x.source === m.source)) g.items.push(m);
+        if (!g.mine && (libByUrl[m.url] || histByUrl[m.url])) g.mine = libByUrl[m.url] || { ...histByUrl[m.url], url: m.url, _hist: true };
+      }
+      for (const f of r.failed) failed.push(f.source);
+    }).catch(() => failed.push(byId[id]?.name || id)).finally(() => { pending--; render(); }));
+  },
+
+  async settings() {
+    setTop("Settings");
+    if (!home) await loadHome();
+    const t = home.trackers;
+    view.innerHTML = `
+      <h2>Theme</h2>
+      <div class="swatches">${THEMES.map(([id, label, bg, line, ac]) => `<button class="sw" data-t="${id}">
+        <div class="pv" style="background:${bg}"><i style="background:${line}"></i><i style="background:${ac};flex:.6"></i></div><span>${label}</span></button>`).join("")}
+        <label class="sw" style="cursor:pointer"><div class="pv" style="background:${esc(prefs.custom)}"><i style="background:#fff3"></i></div>
+          <span>Custom… <input class="custombg" type="color" style="width:0;height:0;opacity:0;position:absolute"></span></label></div>
+      <h2>Accent colour</h2>
+      <div class="accents">${ACCENTS.map(a => `<button class="ac ${a ? "" : "auto"}" data-ac="${a}" style="${a ? `background:${a}` : ""}" aria-label="${a || "Theme default"}"></button>`).join("")}</div>
+      <h2>Reading</h2>
+      <label class="setrow"><span>Tap the top/bottom of the page to scroll<span class="d">Off: any tap shows or hides the bars</span></span><input type="checkbox" id="s_tap" ${prefs.tapScroll ? "checked" : ""}></label>
+      <label class="setrow"><span>Hide the bars when you scroll down</span><input type="checkbox" id="s_hide" ${prefs.autoHide ? "checked" : ""}></label>
+      <div class="setrow"><span>Page width, gap, auto-scroll speed</span><button id="openSheet">Adjust…</button></div>
+      <h2>Offline reading</h2>
+      <div class="setrow"><span>${SECURE ? "On: download chapters from a title's page" : "Needs a one-time setup on this phone"}
+        ${SECURE ? `<span class="d" id="usage">${plural(Object.keys(DL).length, "chapter")} downloaded</span>` : ""}</span>
+        ${SECURE ? `<a href="#/downloads"><button>Downloads</button></a>` : `<a href="#/offline"><button class="primary">Set up</button></a>`}</div>
+      <h2>Search</h2>
+      <div class="setrow"><span>Sites to search<span class="d">${(prefs.sources || home.defaultSources).length} selected</span></span><button id="srcs">Choose…</button></div>
+      <h2>Sync &amp; trackers</h2>
+      <div class="setrow"><span>Connected to <b>${esc(location.host)}</b><span class="d">Library, history, bookmarks and reading position live on that computer, so this phone and the terminal always match.</span></span>
+        <button id="signout">Sign out</button></div>
+      <div class="setrow"><span>AniList: ${t.anilist ? "connected" : "not connected"}<br>MyAnimeList: ${t.mal ? "connected" : "not connected"}
+        <span class="d">To connect, run <code>tachi track login anilist</code> on the computer.</span></span></div>
+      <h2>Install</h2>
+      <p class="dim small">In Safari, tap Share, then <b>Add to Home Screen</b>, to open tachi like an app.</p>`;
+    applyPrefs();
+    storageUsed().then(mb => { if (mb != null && $("#usage")) $("#usage").textContent = `${plural(Object.keys(DL).length, "chapter")} downloaded · ${mb} MB`; });
+    $("#s_tap").onchange = e => { prefs.tapScroll = e.target.checked; savePrefs(); applyPrefs(); };
+    $("#s_hide").onchange = e => { prefs.autoHide = e.target.checked; savePrefs(); applyPrefs(); };
+    $("#openSheet").onclick = () => openSheet($("#sheet"));
+    $("#signout").onclick = () => actionSheet("Sign out of this device?", [{ label: "Sign out (you'll need the password or the link again)", danger: true,
+      fn: async () => { await api("/api/logout", {}).catch(() => {}); localStorage.removeItem("tachi.key"); location.replace("/"); } }]);
+    $("#srcs").onclick = async () => pickSources(await (views._sources ||= api("/api/sources")));
+  },
+
+  async offline() {
+    setTop("Offline reading", true);
+    if (SECURE) {
+      view.innerHTML = `<p>Offline reading is on for this ${/iPhone|iPad|Android/.test(navigator.userAgent) ? "phone" : "browser"}.</p>
+        <p class="dim">On a title's page, tap <b>Download</b> (or the menu next to a chapter). Downloaded chapters open with no internet,
+        and your reading position is sent to the computer next time it's reachable.</p><a href="#/downloads"><button class="primary">Open downloads</button></a>`;
+      return;
+    }
+    if (!home) await loadHome().catch(() => {});
+    const port = home?.httpsPort;
+    const secureUrl = port ? `https://${location.hostname}:${port}/?key=${enc(KEY)}` : "";
+    view.innerHTML = `<p>iPhones only let web apps save chapters on a <b>secure (https)</b> connection.
+      tachi has one, signed by its own little certificate that you install once. It takes about a minute.</p>
+      ${port ? `<ol class="steps">
+        <li><a href="/ca.crt"><button class="primary">1 · Download the certificate</button></a><br><span class="dim small">Safari asks to download a configuration profile: tap <b>Allow</b>.</span></li>
+        <li>Open the <b>Settings</b> app → <b>Profile Downloaded</b> (near the top) → <b>Install</b>.</li>
+        <li>In Settings → <b>General → About → Certificate Trust Settings</b>, turn on <b>tachi local CA</b>.</li>
+        <li><a href="${secureUrl}"><button class="primary">4 · Open the secure version</button></a></li>
+        <li>In it, tap Share, then <b>Add to Home Screen</b>, and delete the old tachi icon.</li></ol>
+        <p class="dim small">The certificate only works for your own computer's tachi; nothing else on the internet trusts it.</p>`
+      : `<p class="err">Your computer isn't offering https yet. Run <code>manhwa restart</code> on it, then come back here.</p>`}`;
+  },
+
+  async downloads(_q, rerender) {
+    if (!rerender) setTop("Downloads", true);
+    if (!SECURE) { location.replace("#/offline"); return; }
+    const byManga = {};
+    for (const [url, d] of Object.entries(DL)) (byManga[d.manga] ||= { ...d, chapters: [] }).chapters.push({ url, ...d });
+    const groups = Object.values(byManga).sort((a, b) => a.title.localeCompare(b.title));
+    view.innerHTML = `<p class="dim small" id="usage">${plural(Object.keys(DL).length, "chapter")}</p>` +
+      (DLQ.length ? `<h2>Downloading</h2>` + DLQ.map(j => `<div class="row"><div class="meta"><b>${esc(j.title)}</b><span>${esc(j.name)} · ${dlLabel(j.url)}</span></div></div>`).join("") : "") +
+      (groups.length ? groups.map(g => `<div class="toolbar" style="margin-top:18px"><h2 style="flex:1;margin:0">${esc(g.title)}</h2>
+          <button class="small" data-rmall="${esc(g.manga)}">Delete all</button></div>` +
+        g.chapters.sort((a, b) => b.at - a.at).map(c => `<div class="row"><a class="meta" href="${readHref(c.src, c.manga, c.url, { resume: true })}"><b>${esc(c.name)}</b><span>${c.n} pages</span></a>
+          <button class="icon" data-rm="${esc(c.url)}" aria-label="Delete">${ic("x")}</button></div>`).join("")).join("")
+        : DLQ.length ? "" : `<div class="empty">No downloads yet.<br>Open a title and tap <b>Download</b>.</div>`);
+    storageUsed().then(mb => { if (mb != null && $("#usage")) $("#usage").textContent = `${plural(Object.keys(DL).length, "chapter")} · ${mb} MB used`; });
+    view.onclick = async e => {
+      const one = e.target.closest("[data-rm]"), allB = e.target.closest("[data-rmall]");
+      if (one) { await removeDownload(one.dataset.rm); toast("Deleted"); }
+      if (allB) { for (const [u, d] of Object.entries(DL)) if (d.manga === allB.dataset.rmall) await removeDownload(u); toast("Deleted"); }
+    };
+  },
+
+  async browse(q) {
+    setTop("Browse");
+    if (!home) await loadHome();
+    const all = await (views._sources ||= api("/api/sources"));
+    const byId = Object.fromEntries(all.map(s => [s.id, s]));
+    const chosen = (prefs.sources || home.defaultSources).filter(id => byId[id]);
+    let src = q.get("src") || prefs.browseSrc || chosen[0];
+    if (!byId[src]) src = chosen[0] || all[0].id;
+    const query = (q.get("q") || "").trim();
+    const chosenF = Object.fromEntries([...q.entries()].filter(([k, v]) => k.startsWith("f_") && v).map(([k, v]) => [k.slice(2), v]));
+    prefs.browseSort ||= {};
+    let sort = q.get("sort") || prefs.browseSort[src] || "";
+    prefs.browseSrc = src; savePrefs();
+    const site = byId[src];
+    const go = (o = {}) => {
+      const f = o.f ?? (o.src && o.src !== src ? {} : chosenF);
+      return `#/browse?src=${enc(o.src ?? src)}${(o.sort ?? sort) ? `&sort=${enc(o.sort ?? sort)}` : ""}${o.q ? `&q=${enc(o.q)}` : ""}` +
+        Object.entries(f).filter(([, v]) => v).map(([k, v]) => `&f_${enc(k)}=${enc(v)}`).join("");
+    };
+    view.innerHTML = `${searchSeg("browse")}
+      <div class="toolbar"><button id="site" class="sitebtn" aria-label="Choose a site">${esc(site.name)}${ic("chev")}</button>
+        <span class="dim small" id="sitehost" style="flex:1">${site.nsfw ? "18+" : ""}</span></div>
+      <form class="search" id="bf" style="margin-top:10px"><input id="bq" type="search" placeholder="Search ${esc(site.name)}" value="${esc(query)}" autocomplete="off" enterkeyhint="search">
+        ${query ? `<a href="${go({ q: "" })}"><button type="button" aria-label="Clear">${ic("x")}</button></a>` : `<button>Go</button>`}</form>
+      <div class="chips" id="sorts"></div>
+      <div class="chips" id="bfil"></div>
+      <div class="grid" id="bres" style="margin-top:12px"></div><div id="bmore" style="text-align:center;padding:20px 0"></div>`;
+    const bres = $("#bres"), bmore = $("#bmore"), sortsEl = $("#sorts"), bfil = $("#bfil"), sitehost = $("#sitehost");
+    let filterDefs = [];
+    const renderFilters = () => {
+      if (query || !filterDefs.length) { bfil.innerHTML = ""; return; }
+      const label = (f, v) => f.options.find(o => o.value === v)?.label || v;
+      const on = filterDefs.filter(f => chosenF[f.key]);
+      bfil.innerHTML = `<span class="chip ${on.length ? "on" : ""}" id="openf">${ic("filter")}Filters${on.length ? `<span class="n">${on.length}</span>` : ""}</span>` +
+        on.map(f => `<a class="chip" href="${go({ f: { ...chosenF, [f.key]: "" } })}">${esc(f.label)}: ${esc(label(f, chosenF[f.key]))}${ic("x")}</a>`).join("");
+      $("#openf").onclick = () => {
+        const s = $("#asheet");
+        s.innerHTML = `<div class="opt" style="margin:0"><b>Filter ${esc(site.name)}</b><button data-close>Close</button></div>` +
+          filterDefs.map(f => `<div class="opt"><span>${esc(f.label)}</span><select data-fk="${esc(f.key)}">${f.options.map(o =>
+            `<option value="${esc(o.value)}" ${chosenF[f.key] === o.value ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select></div>`).join("") +
+          `<div class="btns" style="display:flex;gap:8px;margin-top:14px"><button id="fclear" style="flex:1">Clear</button><button class="primary" id="fapply" style="flex:2">Show results</button></div>`;
+        s.onclick = null;
+        $("#fapply").onclick = () => {
+          const f = Object.fromEntries($$("#asheet [data-fk]").map(x => [x.dataset.fk, x.value]));
+          closeSheets(); location.hash = go({ f });
+        };
+        $("#fclear").onclick = () => { closeSheets(); location.hash = go({ f: {} }); };
+        openSheet(s);
+      };
+    };
+    $("#site").onclick = () => pickSite(all, src, chosen, id => location.hash = go({ src: id, sort: prefs.browseSort[id] || "" }));
+    $("#bf").onsubmit = e => { e.preventDefault(); location.hash = go({ q: $("#bq").value.trim() }); };
+    // what you already have: in library / read before
+    const libByUrl = new Set(home.library.map(e => e.url)), libByTitle = new Set(home.library.map(e => normTitle(e.title)));
+    const hist = new Set(home.history.map(e => e.manga_url)), histT = new Set(home.history.map(e => normTitle(e.title)));
+    const mark = m => libByUrl.has(m.url) || libByTitle.has(normTitle(m.title)) ? `<span class="mine">In library</span>`
+      : hist.has(m.url) || histT.has(normTitle(m.title)) ? `<span class="mine soft">Read</span>` : "";
+    let page = 0, loading = false, done = false;
+    const seen = new Set();
+    const loadPage = async () => {
+      if (loading || done) return;
+      loading = true;
+      bmore.innerHTML = spinner();
+      try {
+        const fq = Object.entries(chosenF).map(([k, v]) => `&f_${enc(k)}=${enc(v)}`).join("");
+        const r = await api(`/api/browse?src=${enc(src)}&page=${page + 1}${sort ? `&sort=${enc(sort)}` : ""}${query ? `&q=${enc(query)}` : fq}`);
+        if (page === 0) {
+          sort = r.sort;
+          filterDefs = r.filters || [];
+          renderFilters();
+          sitehost.textContent = [site.nsfw ? "18+" : "", r.source.url.replace(/^https?:\/\//, "")].filter(Boolean).join(" · ");
+          sortsEl.innerHTML = query ? `<span class="dim small" style="padding:6px 2px">Results for “${esc(query)}”</span>`
+            : r.sorts.length > 1 ? r.sorts.map(o => `<a class="chip ${o.key === sort ? "on" : ""}" href="${go({ sort: o.key })}" data-sort="${esc(o.key)}">${esc(o.label)}</a>`).join("")
+            : `<span class="dim small" style="padding:6px 2px">${esc(r.sorts[0].label)}</span>`;
+        }
+        page++;
+        const fresh = r.results.filter(m => !seen.has(m.url));
+        fresh.forEach(m => seen.add(m.url));
+        bres.insertAdjacentHTML("beforeend", fresh.map(m => card(m, mark(m), false)).join(""));
+        if (!fresh.length) done = true;
+        bmore.innerHTML = done ? `<span class="dim small">${seen.size ? `That's all · ${seen.size} titles` : query ? "Nothing found on this site."
+            : Object.keys(chosenF).length ? "Nothing matches these filters." : "Nothing here."}</span>`
+          : `<button id="loadmore">Load more</button>`;
+      } catch (e) {
+        bmore.innerHTML = `<div class="err small">${esc(e.message)}</div><button id="loadmore" style="margin-top:8px">Try again</button>`;
+      } finally { loading = false; }
+    };
+    sortsEl.onclick = e => { const c = e.target.closest("[data-sort]"); if (c) { prefs.browseSort[src] = c.dataset.sort; savePrefs(); } };
+    bmore.onclick = e => { if (e.target.closest("#loadmore")) loadPage(); };
+    // keep loading as you scroll to the bottom
+    views._obs = new IntersectionObserver(es => { if (bmore.isConnected && es.some(x => x.isIntersecting)) loadPage(); }, { rootMargin: "600px" });
+    views._obs.observe(bmore);
+    await loadPage();
+  },
+
+  async manga(q) {
+    const src = q.get("src"), url = q.get("url");
+    setTop("", true);
+    view.innerHTML = spinner();
+    let d;
+    try { d = await api(`/api/manga?src=${enc(src)}&url=${enc(url)}${q.get("fresh") ? "&fresh=1" : ""}`); }
+    catch (e) { view.innerHTML = `<div class="empty err">${esc(e.message)}<br><br><button onclick="route()">Retry</button></div>`; return; }
+    const m = d.manga, h = d.history, chs = d.chapters;
+    setTop(m.title, true);
+    const meta = { src, manga: m.url, title: m.title, cover: m.cover };
+    const href = (c, o) => readHref(src, m.url, c.url, o);
+    const cur = h && chs.find(c => c.url === h.chapter_url);
+    const curIdx = cur ? chs.indexOf(cur) : -1;
+    // chapters left: newer than the furthest read one (the current one counts until it's finished)
+    const furthest = chs.findIndex(c => c.read);
+    let left = chs.length;
+    if (curIdx >= 0 && (furthest < 0 || curIdx < furthest)) left = curIdx + (h.done ? 0 : 1);
+    else if (furthest >= 0) left = furthest;
+    const readN = chs.length - left;
+    const nextAfter = curIdx > 0 ? chs[curIdx - 1] : null;
+    let primary;
+    if (cur && h.done && nextAfter) primary = `<a class="grow" href="${href(nextAfter)}"><button class="primary">${ic("play")}<span class="lbl">Read ${esc(nextAfter.name)}</span></button></a>`;
+    else if (cur && !h.done) primary = `<a class="grow" href="${href(cur, { resume: true })}"><button class="primary">${ic("play")}<span class="lbl">Continue ${esc(cur.name)}${h.pos >= 1 ? `, p.${Math.floor(h.pos) + 1}` : ""}</span></button></a>`;
+    else if (cur && h.done) primary = `<button class="primary" style="flex:1" disabled>${ic("check")}All caught up</button>`;
+    else if (chs.length) primary = `<a class="grow" href="${href(chs[chs.length - 1])}"><button class="primary">${ic("play")}<span class="lbl">Start ${esc(chs[chs.length - 1].name)}</span></button></a>`;
+    else primary = "";
+    const bmCount = {};
+    for (const b of d.bookmarks) bmCount[b.chapter_url] = (bmCount[b.chapter_url] || 0) + 1;
+    view.innerHTML = `
+      <div class="hero"><div class="cv" style="--cv:url('${coverUrl(src, m.cover)}')"></div>
+        <div class="info"><h3>${esc(m.title)}</h3><div class="dim small">${esc(m.sourceName)} · ${plural(chs.length, "chapter")}</div>
+          ${chs.length ? `<div class="small" style="margin-top:8px">${readN ? `Read ${readN} of ${chs.length}` : "Not started"}${left && readN ? ` · <b style="color:var(--accent)">${left} left</b>` : !left ? " · caught up" : ""}</div>
+          <div class="pbar"><i style="width:${chs.length ? readN / chs.length * 100 : 0}%"></i></div>` : ""}
+          ${d.tracking.length ? `<div class="dim small" style="margin-top:6px">Tracking: ${esc(d.tracking.join(", "))}</div>` : ""}
+        </div></div>
+      <div class="det" id="det">${detailsHtml(d.details)}</div>
+      <div class="actions">${primary}
+        <button id="fav" class="${d.inLibrary ? "on-accent" : ""}" aria-label="${d.inLibrary ? "Remove from library" : "Add to library"}">${d.inLibrary ? ic("heartf") : ic("heart")}</button>
+        <button id="dlbtn" aria-label="Download">${ic("down")}</button>
+        <button id="mmore" aria-label="More">${ic("more")}</button></div>
+      ${d.bookmarks.length ? `<h2>Bookmarks</h2><div class="bms">${d.bookmarks.map(b =>
+        `<a href="${readHref(src, m.url, b.chapter_url, { page: b.pos })}">${ic("bookmark")}${esc(b.chapter)} · p.${b.page + 1}${b.note ? ` · “${esc(b.note.slice(0, 24))}”` : ""}</a>`).join("")}</div>` : ""}
+      <div class="toolbar" style="margin:18px 0 4px"><h2 style="margin:0;flex:1">Chapters</h2>
+        ${cur ? `<button class="small" id="jump">Jump to ${esc(cur.name.length > 16 ? "current" : cur.name)}</button>` : ""}
+        <button class="small" id="hideread">${prefs.hideRead ? "Show read" : "Hide read"}</button>
+        <button class="small" id="order" aria-label="Sort order">${prefs.chOrder === "desc" ? ic("dn") + "Newest" : ic("up") + "Oldest"}</button></div>
+      <div id="chlist"></div>`;
+    const renderList = () => {
+      let list = chs.map((c, i) => ({ c, i }));
+      if (prefs.hideRead) list = list.filter(({ c }) => !c.read || c === cur);
+      if (prefs.chOrder === "asc") list.reverse();
+      $("#chlist").innerHTML = list.map(({ c }) => {
+        const isCur = c === cur;
+        const bits = [relDate(c.date)];
+        if (isCur && !h.done && h.pos >= 1) bits.push(`on p.${Math.floor(h.pos) + 1}`);
+        if (bmCount[c.url]) bits.push(plural(bmCount[c.url], "bookmark"));
+        return `<div class="ch ${c.read ? "read" : ""} ${isCur ? "cur" : ""}" data-u="${esc(c.url)}">
+          <a class="main" href="${href(c)}"><div class="nm">${esc(c.name)}</div>
+            <div class="sub">${bits.filter(Boolean).map(esc).join(" · ")} <span data-dl="${esc(c.url)}">${dlLabel(c.url)}</span></div></a>
+          <button class="icon" data-chmore aria-label="More">${ic("more")}</button></div>`;
+      }).join("") || `<div class="empty">${chs.length ? "Everything's read. Tap “Show read” to see them." : "No chapters."}</div>`;
+    };
+    renderList();
+    const wireDet = () => { const b = $("#detmore"); if (b) b.onclick = () => { $("#det .desc").classList.toggle("open"); b.textContent = $("#det .desc.open") ? "Less" : "More"; }; };
+    wireDet();
+    if (!d.details) api(`/api/details?src=${enc(src)}&url=${enc(m.url)}`).then(x => { const el = $("#det"); if (el) { el.innerHTML = detailsHtml(x); wireDet(); } })
+      .catch(() => { const el = $("#det"); if (el) el.innerHTML = ""; });
+    const reload = () => location.replace(mangaHref(src, url) + "&fresh=1");
+    const mark = async (body, msg) => {
+      try { await api("/api/mark", { src, manga: m.url, title: m.title, cover: m.cover, ...body }); toast(msg); route(); }
+      catch (e) { toast(e.message); }
+    };
+    $("#chlist").onclick = e => {
+      const b = e.target.closest("[data-chmore]"); if (!b) return;
+      const c = chs.find(x => x.url === b.closest(".ch").dataset.u);
+      const older = chs.length - chs.indexOf(c) - 1;
+      actionSheet(c.name, [
+        c.read ? { label: "Mark as unread", fn: () => mark({ urls: [c.url], read: false }, "Marked unread") }
+               : { label: "Mark as read", fn: () => mark({ urls: [c.url], read: true }, "Marked read") },
+        ...(older ? [{ label: `Mark this and the ${plural(older, "earlier chapter")} as read`, fn: () => mark({ upTo: c.url, read: true }, "Marked as read") }] : []),
+        DL[c.url] ? { label: "Delete download", danger: true, fn: () => removeDownload(c.url) }
+                  : { label: "Download", fn: () => queueDownloads(meta, [c]) },
+        { label: "Read from the start of this chapter", fn: () => location.hash = href(c, { page: 0 }) },
+      ]);
+    };
+    if ($("#jump")) $("#jump").onclick = () => {
+      if (prefs.hideRead && !$(".ch.cur")) { prefs.hideRead = false; savePrefs(); renderList(); }
+      $(".ch.cur")?.scrollIntoView({ block: "center", behavior: "smooth" });
+    };
+    $("#hideread").onclick = e => { prefs.hideRead = !prefs.hideRead; savePrefs(); e.target.textContent = prefs.hideRead ? "Show read" : "Hide read"; renderList(); };
+    $("#order").onclick = e => { prefs.chOrder = prefs.chOrder === "desc" ? "asc" : "desc"; savePrefs(); e.currentTarget.innerHTML = prefs.chOrder === "desc" ? ic("dn") + "Newest" : ic("up") + "Oldest"; renderList(); };
+    $("#fav").onclick = async () => {
+      const r = await api("/api/library", { src, url: m.url, action: d.inLibrary ? "remove" : "add" });
+      d.inLibrary = r.inLibrary; $("#fav").innerHTML = ic(r.inLibrary ? "heartf" : "heart"); $("#fav").setAttribute("aria-label", r.inLibrary ? "Remove from library" : "Add to library"); $("#fav").classList.toggle("on-accent", r.inLibrary);
+      toast(r.inLibrary ? "Added to library" : "Removed from library");
+    };
+    const unread = chs.filter(c => !c.read).reverse();  // reading order
+    const fromHere = curIdx >= 0 ? chs.slice(0, curIdx + (h.done ? 0 : 1)).reverse() : unread;
+    $("#dlbtn").onclick = () => actionSheet("Download for offline reading", [
+      ...(fromHere.length ? [{ label: `Next ${Math.min(5, fromHere.length)} chapters`, fn: () => queueDownloads(meta, fromHere.slice(0, 5)) }] : []),
+      ...(fromHere.length > 5 ? [{ label: `Next ${Math.min(20, fromHere.length)} chapters`, fn: () => queueDownloads(meta, fromHere.slice(0, 20)) }] : []),
+      ...(unread.length ? [{ label: `All unread (${unread.length})`, fn: () => queueDownloads(meta, unread) }] : []),
+      ...(Object.values(DL).some(x => x.manga === m.url) ? [{ label: "Delete this title's downloads", danger: true, fn: async () => {
+        for (const [u, x] of Object.entries(DL)) if (x.manga === m.url) await removeDownload(u); toast("Deleted"); } }] : []),
+    ]);
+    $("#mmore").onclick = () => actionSheet(m.title, [
+      { label: "Refresh chapter list", fn: reload },
+      ...(chs.length ? [{ label: "Mark every chapter as read", fn: () => mark({ upTo: chs[0].url, read: true }, "All marked read") }] : []),
+      ...(readN ? [{ label: "Mark every chapter as unread", danger: true, fn: () => mark({ urls: chs.map(c => c.url), read: false }, "All marked unread") }] : []),
+      { label: "Search other sites for this title", fn: () => location.hash = `#/search?q=${enc(m.title)}` },
+    ]);
+  },
+};
+
+function detailsHtml(x) {
+  if (!x) return `<div class="dim small" style="margin-top:12px"><span class="spinner sm"></span> Loading details…</div>`;
+  const facts = [x.status, x.type, x.author ? `by ${x.author}` : ""].filter(Boolean);
+  if (!facts.length && !x.genres.length && !x.description) return "";
+  return `${facts.length ? `<div class="small" style="margin-top:12px">${facts.map(esc).join(" · ")}</div>` : ""}
+    ${x.genres.length ? `<div class="gen">${x.genres.map(g => `<span>${esc(g)}</span>`).join("")}</div>` : ""}
+    ${x.description ? `<div class="desc">${esc(x.description)}</div>${x.description.length > 220 ? `<button class="linkbtn" id="detmore">More</button>` : ""}` : ""}`;
+}
+
+function searchSeg(on) {
+  return `<div class="seg"><a href="#/search" class="${on === "search" ? "on" : ""}">Search all sites</a>
+    <a href="#/browse" class="${on === "browse" ? "on" : ""}">Browse a site</a></div>`;
+}
+function pickSite(all, current, chosen, onPick) {
+  const s = $("#asheet");
+  const byId = Object.fromEntries(all.map(x => [x.id, x]));
+  const list = [...chosen.map(id => byId[id]), ...all.filter(x => !chosen.includes(x.id)).sort((a, b) => a.name.localeCompare(b.name))];
+  s.innerHTML = `<div class="opt" style="margin:0"><b>Browse a site</b><button data-close>Close</button></div>
+    <input class="finput" id="sitef" type="search" placeholder="Filter ${list.length} sites" autocomplete="off"><div id="sitel"></div>`;
+  const render = () => {
+    const f = $("#sitef").value.trim().toLowerCase();
+    const rows = list.filter(x => !f || x.name.toLowerCase().includes(f) || x.id.includes(f));
+    $("#sitel").innerHTML = rows.slice(0, 120).map((x, i) => `${i === chosen.length && !f ? `<h2>All sites</h2>` : i === 0 && !f ? `<h2>Your search sites</h2>` : ""}
+      <button class="act ${x.id === current ? "on-accent" : ""}" data-id="${x.id}">${esc(x.name)} <span class="dim small">${esc(x.theme)}${x.nsfw ? " · 18+" : ""}</span></button>`).join("")
+      + (rows.length > 120 ? `<p class="dim small">${rows.length - 120} more: type to filter</p>` : "") + (rows.length ? "" : `<p class="dim">No site matches.</p>`);
+  };
+  render();
+  $("#sitef").oninput = render;
+  s.onclick = e => { const b = e.target.closest("[data-id]"); if (b) { closeSheets(); onPick(b.dataset.id); } };
+  openSheet(s);
+}
+
+function pickSources(all) {
+  const chosen = new Set(prefs.sources || home.defaultSources);
+  setTop("Search sites", true);
+  view.innerHTML = `<p class="dim">Pick which sites Search uses. Hand-picked English sites first.</p>` +
+    all.sort((a, b) => (a.theme === "custom" ? -1 : 0) - (b.theme === "custom" ? -1 : 0) || a.name.localeCompare(b.name)).map(s => `
+    <label class="row" style="cursor:pointer"><input type="checkbox" data-id="${s.id}" ${chosen.has(s.id) ? "checked" : ""}>
+      <div class="meta"><b>${esc(s.name)}${s.nsfw ? ' <span class="dim">18+</span>' : ""}</b><span>${esc(s.theme)} · ${esc(s.lang)}</span></div></label>`).join("");
+  view.onchange = e => {
+    if (!e.target.dataset.id) return;
+    e.target.checked ? chosen.add(e.target.dataset.id) : chosen.delete(e.target.dataset.id);
+    prefs.sources = [...chosen]; savePrefs();
+  };
+}
+
+// ================================================================ reader
+// Long strip (manhwa) or one page at a time (manga: right to left, or left to right), with pinch and
+// double-tap zoom. In long strip, the next chapter is added below as you near the end, so chapters flow on.
+const R = { src: null, manga: null, data: null, cur: null, secs: [], saveT: 0, userMoved: false, target: null, auto: false,
+  finished: false, bms: [], page: 0, zoom: 1, mode: "strip", appending: false };
+const rd = $("#reader"), rpages = $("#rpages");
+const MODES = [["strip", "Long strip", "Strip"], ["rtl", "Pages, right to left (manga)", "Pages RTL"], ["ltr", "Pages, left to right", "Pages LTR"]];
+const modeFor = manga => (prefs.modes || {})[manga] || prefs.mode || "strip";
+const paged = () => R.mode !== "strip";
+
+// position inside a chapter section: page index plus how far down that page you are
+function secPos(sec) {
+  if (!sec) return 0;
+  if (paged()) return R.page;
+  const imgs = sec.el.querySelectorAll(".pg");
+  const y = rd.scrollTop + 80;
+  for (let i = 0; i < imgs.length; i++) {
+    const el = imgs[i];
+    if (el.offsetTop + el.offsetHeight > y) return i + Math.max(0, Math.min(.999, (y - el.offsetTop) / (el.offsetHeight || 1)));
+  }
+  const last = imgs[imgs.length - 1];
+  return last && rd.scrollTop + rd.clientHeight >= last.offsetTop + last.offsetHeight ? imgs.length : Math.max(0, imgs.length - 1);
+}
+const readerPos = () => secPos(R.cur);
+function scrollToPage(p) {
+  if (paged()) return showPage(Math.floor(p));
+  const imgs = R.cur ? R.cur.el.querySelectorAll(".pg") : [];
+  const i = Math.max(0, Math.min(Math.floor(p), imgs.length - 1)), el = imgs[i];
+  if (el) rd.scrollTop = el.offsetTop + (p - i) * el.offsetHeight - 80;
+}
+function applyTarget() { if (R.target != null && !R.userMoved) scrollToPage(R.target); }
+function saveProgress(opened = false, newlyFinished = false, sec = R.cur) {
+  if (!sec || R.loading) return;  // never save a position for a chapter that isn't on screen yet
+  const d = sec.d;
+  const body = { src: R.src, manga: R.manga, title: d.mangaTitle, cover: R.cover, chapter: d.url, chapterName: d.name,
+    pos: opened && sec.first ? (R.target || 0) : secPos(sec), pages: d.pages.length, finished: sec.finished, newlyFinished, opened };
+  return api("/api/progress", body).catch(e => {
+    if (e.offline) { PENDING[R.manga] = body; localStorage.setItem("tachi.pending", JSON.stringify(PENDING)); }
+  });
+}
+
+function buildSection(d, first) {
+  const el = document.createElement("section");
+  el.className = "rsec"; el.dataset.url = d.url;
+  const sec = { d, el, first, finished: false };
+  let ratioSet = false;
+  d.pages.forEach((p, i) => {
+    const img = new Image();
+    img.className = "pg"; img.decoding = "async";
+    const near = first && R.target != null && Math.abs(i - R.target) < 4;
+    img.loading = i < 4 || near ? "eager" : "lazy";
+    img.alt = `Page ${i + 1}`;
+    let tries = 0;
+    img.onload = () => {
+      img.classList.add("ok");
+      if (!ratioSet && img.naturalWidth) { ratioSet = true; el.style.setProperty("--pr", (img.naturalHeight / img.naturalWidth).toFixed(3)); }
+      if (first && R.target != null && i <= R.target + 1) applyTarget();
+      if (i === d.pages.length - 1) checkFinished(sec);  // e.g. jumped to the end with the slider before it loaded
+    };
+    img.onerror = () => { if (tries++ < 2) setTimeout(() => img.src = withKey(p) + "&r=" + tries, 900 * tries); };
+    img.src = withKey(p);
+    el.appendChild(img);
+  });
+  const flow = !paged() && prefs.continuous && d.next;
+  const end = document.createElement("div");
+  end.className = "rend" + (flow ? " flow" : "");
+  end.innerHTML = `<h3 class="rendh">End of ${esc(d.name)}</h3>${d.next ? `${flow ? "Keep scrolling for" : "Next:"} ${esc(d.next.name)}` : "That's the latest chapter."}
+    <div class="btns">${d.next ? `<button class="primary" data-go="${esc(d.next.url)}">Next chapter</button>` : ""}<button data-back>Back to title</button></div>`;
+  if (!d.pages.length) end.insertAdjacentHTML("afterbegin", `<p class="err">No pages found.</p>`);
+  el.appendChild(end);
+  return sec;
+}
+
+function setCurrent(sec, fromScroll) {
+  R.cur = sec; R.data = sec.d; R.finished = sec.finished;
+  const d = sec.d;
+  $("#rtitle").textContent = d.mangaTitle; $("#rch").textContent = d.name;
+  document.title = `${d.name} · ${d.mangaTitle}`;
+  $("#rprev").disabled = !d.prev; $("#rnext").disabled = !d.next;
+  $("#rscrub").max = Math.max(1, d.pages.length);
+  R.bms = []; updateBm();
+  api("/api/bookmarks").then(b => { if (R.cur === sec) { R.bms = b.items.filter(x => x.chapter_url === d.url); updateBm(); } }).catch(() => {});
+  if (fromScroll) {  // scrolled into the next chapter: the address follows, without reloading anything
+    const href = readHref(R.src, R.manga, d.url);
+    history.replaceState(history.state, "", href); prevHash = href;
+    toast(d.name);
+  }
+}
+
+async function openReader(src, manga, ch, resume, page) {
+  document.body.classList.add("reading");
+  if (!R.auto) document.body.classList.remove("chrome-off");  // keep the page clear while auto-scrolling into the next chapter
+  clearTimeout(R.saveT);
+  Object.assign(R, { src, manga, userMoved: false, target: null, loading: true, data: null, cur: null, secs: [], finished: false,
+    bms: [], page: 0, appending: false, mode: modeFor(manga) });
+  if (paged() && R.auto) setAuto(false);
+  rd.classList.toggle("paged", paged());
+  document.body.classList.toggle("paged-mode", paged());
+  resetZoom();
+  updateModeUI();
+  rpages.innerHTML = spinner();
+  rd.scrollTop = 0; rd.scrollLeft = 0;
+  updateBm();
+  let d;
+  try { d = await api(`/api/chapter?src=${enc(src)}&manga=${enc(manga)}&url=${enc(ch)}${resume ? "&resume=1" : ""}`); }
+  catch (e) { rpages.innerHTML = `<div class="rend"><h3>Couldn't load chapter</h3>${esc(e.message)}<div class="btns"><button onclick="route()">Retry</button><button onclick="closeReader()">Back</button></div></div>`; return; }
+  if (d.redirect) {  // finished that chapter last time: continue with the next one
+    location.replace(`#/read?src=${enc(src)}&manga=${enc(manga)}&ch=${enc(d.redirect)}`);
+    return;
+  }
+  if (!home) await loadHome().catch(() => {});
+  const h = home?.history.find(x => x.manga_url === manga);
+  R.cover = h?.cover || home?.library.find(e => e.url === manga)?.cover;
+  if (page != null && !isNaN(page)) R.target = page;
+  else if (d.resume != null) R.target = d.resume;  // the server's saved spot is always current, on every device
+  rpages.innerHTML = "";
+  const sec = buildSection(d, true);
+  R.secs = [sec];
+  rpages.appendChild(sec.el);
+  setCurrent(sec, false);
+  if (paged()) showPage(Math.floor(R.target || 0)); else applyTarget();
+  R.loading = false;
+  updatePage();
+  saveProgress(true);
+  if (paged() && !prefs.pagedHint) {
+    prefs.pagedHint = true; savePrefs();
+    toast(R.mode === "rtl" ? "Tap the left edge or swipe right for the next page" : "Tap the right edge or swipe left for the next page");
+  } else if (page != null) { if (page) toast(`Page ${Math.floor(page) + 1}`); }
+  else if (R.target != null) toast(`Resumed on page ${Math.floor(R.target) + 1}`);
+  home = null;  // history changed: refresh it next time a list is shown
+}
+function goChapter(url) {
+  const there = R.secs.find(s => s.d.url === url);
+  if (there && !paged()) { rd.scrollTo({ top: there.el.offsetTop - 40, behavior: "smooth" }); return; }  // already below: scroll to it
+  saveProgress();
+  location.replace(`#/read?src=${enc(R.src)}&manga=${enc(R.manga)}&ch=${enc(url)}`);
+}
+function closeReader() {
+  saveProgress(); setAuto(false);
+  document.body.classList.remove("reading");
+  if (history.length > 1 && R.cameFromApp) history.back(); else location.hash = mangaHref(R.src, R.manga);
+}
+$("#rclose").onclick = closeReader;
+$("#rprev").onclick = () => R.data?.prev && goChapter(R.data.prev.url);
+$("#rnext").onclick = () => R.data?.next && goChapter(R.data.next.url);
+$("#ropts").onclick = () => openSheet($("#sheet"));
+
+// continuous chapters (long strip): add the next one below before you reach the end
+function secAt() {
+  const y = rd.scrollTop + 80;
+  let s = R.secs[0];
+  for (const x of R.secs) if (x.el.offsetTop <= y) s = x;
+  return s;
+}
+function maybeAppend() {
+  const last = R.secs[R.secs.length - 1];
+  if (paged() || !prefs.continuous || R.appending || R.loading || !last?.d.next) return;
+  if (rd.scrollTop + rd.clientHeight < last.el.offsetTop + last.el.offsetHeight - rd.clientHeight * 3) return;
+  appendNext(last);
+}
+async function appendNext(last) {
+  R.appending = true;
+  const manga = R.manga;
+  try {
+    const d = await api(`/api/chapter?src=${enc(R.src)}&manga=${enc(manga)}&url=${enc(last.d.next.url)}`);
+    if (R.manga !== manga || R.secs[R.secs.length - 1] !== last || d.redirect || paged()) return;
+    const sec = buildSection(d, false);
+    rpages.appendChild(sec.el);
+    R.secs.push(sec);
+    // keep at most 3 chapters on the page: drop the oldest (above you) and keep your place
+    while (R.secs.length > 3 && R.secs[0] !== R.cur) {
+      const old = R.secs.shift(), shift = R.secs[0].el.offsetTop - old.el.offsetTop;
+      old.el.remove(); rd.scrollTop -= shift;
+    }
+  } catch { /* the end-of-chapter button still works */ }
+  finally { R.appending = false; }
+}
+
+// page by page
+function showPage(i) {
+  const sec = R.cur; if (!sec) return;
+  const imgs = sec.el.querySelectorAll(".pg"), n = imgs.length;
+  i = Math.max(0, Math.min(n, i));  // n = the end-of-chapter panel
+  R.page = i;
+  imgs.forEach((im, k) => { im.classList.toggle("cur", k === i); if (Math.abs(k - i) <= 3 && im.loading !== "eager") im.loading = "eager"; });
+  sec.el.querySelector(".rend").classList.toggle("cur", i >= n);
+  resetZoom();
+  rd.scrollTop = 0; rd.scrollLeft = 0;
+  updatePage(); checkFinished();
+  clearTimeout(R.saveT); R.saveT = setTimeout(() => saveProgress(), 1200);
+}
+function turn(dir) {  // +1 = next page in reading order
+  if (!R.cur) return;
+  const n = R.cur.d.pages.length;
+  if (dir > 0 && R.page >= n) { if (R.data.next) goChapter(R.data.next.url); else toast("That's the latest chapter"); return; }
+  if (dir < 0 && R.page <= 0) { toast(R.data.prev ? "First page. Prev opens the previous chapter." : "First page"); return; }
+  R.userMoved = true;
+  showPage(R.page + dir);
+}
+
+// zoom: the page gets bigger and you pan by scrolling, in both modes
+function resetZoom() {
+  R.zoom = 1; rpages.style.setProperty("--zoom", 1); rd.classList.remove("zoomed");
+  rpages.querySelectorAll(".pg[style]").forEach(im => im.style.width = "");
+}
+function setZoom(z, cx = innerWidth / 2, cy = innerHeight / 2) {
+  z = Math.max(1, Math.min(4, z));
+  const k = z / R.zoom;
+  if (Math.abs(k - 1) < 0.002) return;
+  const sl = rd.scrollLeft, st = rd.scrollTop;
+  if (paged()) {
+    const img = R.cur?.el.querySelector(".pg.cur");
+    if (!img) return;
+    if (R.zoom === 1) img.dataset.fw = img.getBoundingClientRect().width || innerWidth;
+    img.style.width = z === 1 ? "" : (+img.dataset.fw * z) + "px";
+  } else rpages.style.setProperty("--zoom", z);
+  R.zoom = z;
+  rd.classList.toggle("zoomed", z > 1);
+  rd.scrollLeft = (sl + cx) * k - cx;  // keep the point under your fingers in place
+  rd.scrollTop = (st + cy) * k - cy;
+}
+let pinch = null, swipe = null;
+rd.addEventListener("touchstart", e => {
+  if (e.touches.length === 2) {
+    const [a, b] = e.touches;
+    pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1, z: R.zoom, cx: (a.clientX + b.clientX) / 2, cy: (a.clientY + b.clientY) / 2 };
+    swipe = null;
+  } else if (e.touches.length === 1) swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+}, { passive: true });
+rd.addEventListener("touchmove", e => {
+  if (!pinch || e.touches.length !== 2) return;
+  e.preventDefault();
+  const [a, b] = e.touches;
+  setZoom(pinch.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d, pinch.cx, pinch.cy);
+}, { passive: false });
+rd.addEventListener("touchend", e => {
+  if (pinch) { if (e.touches.length < 2) { pinch = null; if (R.zoom < 1.08) resetZoom(); R.swiped = Date.now(); } return; }
+  if (swipe && paged() && R.zoom === 1 && e.changedTouches.length) {
+    const dx = e.changedTouches[0].clientX - swipe.x, dy = e.changedTouches[0].clientY - swipe.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - swipe.t < 700) {
+      // left to right: swipe left for the next page; right to left (manga): swipe right
+      turn((dx < 0) === (R.mode === "ltr") ? 1 : -1);
+      R.swiped = Date.now();
+    }
+  }
+  swipe = null;
+}, { passive: true });
+["gesturestart", "gesturechange"].forEach(ev => rd.addEventListener(ev, e => e.preventDefault()));  // iOS: our zoom, not Safari's
+
+// reading mode
+function updateModeUI() {
+  const m = MODES.find(x => x[0] === R.mode) || MODES[0];
+  $("#qmode").textContent = `Mode: ${m[2]}`;
+  $("#rauto").hidden = paged();
+}
+function pickMode() {
+  actionSheet("Reading mode for this title", MODES.map(([k, label]) => ({
+    label: label + (k === R.mode ? " (current)" : ""),
+    fn: () => {
+      prefs.modes = { ...(prefs.modes || {}), [R.manga]: k }; savePrefs();
+      if (k === R.mode || !R.data) return;
+      const pos = readerPos(), url = R.data.url;
+      openReader(R.src, R.manga, url, false, pos).then(() => toast(label));
+    },
+  })));
+}
+
+// bookmarks
+const curPage = () => Math.max(0, Math.min((R.data?.pages.length || 1) - 1, Math.floor(readerPos())));
+function updateBm() { $("#rbm").classList.toggle("on", !!R.data && R.bms.some(b => b.page === curPage())); }
+$("#rbm").onclick = async () => {
+  if (!R.data) return;
+  const page = curPage(), have = R.bms.find(b => b.page === page);
+  try {
+    if (have) {
+      await api("/api/bookmark", { action: "remove", id: have.id });
+      R.bms = R.bms.filter(b => b !== have); toast(`Bookmark on page ${page + 1} removed`);
+    } else {
+      const r = await api("/api/bookmark", { src: R.src, manga: R.manga, title: R.data.mangaTitle, cover: R.cover,
+        chapter: R.data.url, chapterName: R.data.name, page, pos: readerPos() });
+      R.bms.push(r.bookmark); toast(`Bookmarked page ${page + 1}. Find it in History, under Bookmarks.`);
+    }
+  } catch (e) { toast(e.offline ? "Bookmarks need a connection to your computer" : e.message); }
+  updateBm();
+};
+
+// page scrubber + counter
+let scrubbing = false;
+$("#rscrub").addEventListener("input", e => {
+  scrubbing = true; R.userMoved = true;
+  scrollToPage(+e.target.value - 1);
+  $("#rpage").textContent = `${e.target.value} / ${R.data?.pages.length || 0}`;
+});
+$("#rscrub").addEventListener("change", () => { scrubbing = false; });
+function updatePage() {
+  const n = R.data?.pages.length || 0;
+  const p = Math.min(n, Math.floor(readerPos()) + 1);
+  if (!scrubbing) { $("#rpage").textContent = n ? `${p} / ${n}` : ""; $("#rscrub").value = p || 1; }
+  updateBm();
+}
+// a chapter counts as read once you reach the bottom of its last page (or, page by page, the last page)
+function checkFinished(sec = R.cur) {
+  if (!sec || sec.finished || R.loading || !sec.d.pages.length) return;
+  if (paged()) { if (R.page >= sec.d.pages.length - 1) markFinished(sec); return; }
+  const imgs = sec.el.querySelectorAll(".pg"), last = imgs[imgs.length - 1];
+  if (last && last.classList.contains("ok") && rd.scrollTop + rd.clientHeight >= last.offsetTop + last.offsetHeight * 0.85) markFinished(sec);
+}
+function markFinished(sec) {
+  sec.finished = true;
+  if (sec === R.cur) R.finished = true;
+  sec.el.querySelector(".rendh").textContent = `Finished ${sec.d.name}`;
+  saveProgress(false, true, sec);
+}
+
+["touchstart", "wheel", "keydown"].forEach(ev => rd.addEventListener(ev, () => { R.userMoved = true; }, { passive: true }));
+let lastY = 0;
+rd.addEventListener("scroll", () => {
+  if (paged()) return;  // page by page, scrolling only pans a zoomed page
+  if (prefs.autoHide && !R.auto && rd.scrollTop > lastY + 6 && rd.scrollTop > 120) document.body.classList.add("chrome-off");
+  lastY = rd.scrollTop;
+  if (!R.loading && R.secs.length > 1) {
+    const s = secAt();
+    if (s && s !== R.cur) {
+      const old = R.cur;
+      if (R.secs.indexOf(s) > R.secs.indexOf(old) && !old.finished) markFinished(old);  // scrolled past its end
+      else saveProgress(false, false, old);
+      setCurrent(s, true); saveProgress(true);
+    }
+  }
+  updatePage(); checkFinished(); maybeAppend();
+  clearTimeout(R.saveT); R.saveT = setTimeout(() => saveProgress(), 2000);
+}, { passive: true });
+let tapT = 0, lastTap = null;
+rpages.addEventListener("click", e => {
+  const go = e.target.closest("[data-go]"), back = e.target.closest("[data-back]");
+  if (go) return goChapter(go.dataset.go);
+  if (back) { R.cameFromApp = false; return closeReader(); }
+  if (e.target.closest("button")) return;
+  if (Date.now() - (R.swiped || 0) < 450) return;
+  if (R.auto) { setAuto(false); document.body.classList.remove("chrome-off"); return; }  // any tap stops auto-scroll
+  const now = Date.now();
+  if (lastTap && now - lastTap.t < 300 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 40) {
+    clearTimeout(tapT); lastTap = null;  // double tap: zoom in there, or back out
+    if (R.zoom > 1) setZoom(1, e.clientX, e.clientY), resetZoom(); else setZoom(2.2, e.clientX, e.clientY);
+    return;
+  }
+  lastTap = { t: now, x: e.clientX, y: e.clientY };
+  const x = e.clientX / innerWidth, y = e.clientY / innerHeight;
+  clearTimeout(tapT);
+  tapT = setTimeout(() => singleTap(x, y), 260);
+});
+function singleTap(x, y) {
+  if (paged() && R.zoom === 1) {
+    if (x < .3) return turn(R.mode === "rtl" ? 1 : -1);
+    if (x > .7) return turn(R.mode === "rtl" ? -1 : 1);
+  } else if (!paged() && prefs.tapScroll) {
+    if (y < .25) return rd.scrollBy({ top: -innerHeight * .8, behavior: "smooth" });
+    if (y > .75) return rd.scrollBy({ top: innerHeight * .8, behavior: "smooth" });
+  }
+  document.body.classList.toggle("chrome-off");
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden && document.body.classList.contains("reading")) saveProgress(); });
+addEventListener("keydown", e => {
+  if (!document.body.classList.contains("reading") || e.target.tagName === "INPUT") return;
+  if (paged() && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { turn((e.key === "ArrowRight") === (R.mode !== "rtl") ? 1 : -1); return; }
+  if ((e.key === "ArrowRight" || e.key === "]") && R.data?.next) goChapter(R.data.next.url);
+  if ((e.key === "ArrowLeft" || e.key === "[") && R.data?.prev) goChapter(R.data.prev.url);
+  if (e.key === "Escape") closeReader();
+  if (e.key === "b") $("#rbm").click();
+  if (e.key === "+" || e.key === "=") setZoom(R.zoom * 1.25);
+  if (e.key === "-") { setZoom(R.zoom / 1.25); if (R.zoom < 1.05) resetZoom(); }
+  if (e.key === "0") resetZoom();
+  if (!paged() && (e.key === "a" || e.key === " ")) { e.preventDefault(); setAuto(!R.auto); }
+});
+
+// auto-scroll
+let lastT = 0, carry = 0, advancing = false;
+function autoStep(t) {
+  if (!R.auto) return;
+  const dt = lastT ? (t - lastT) / 1000 : 0; lastT = t;
+  carry += prefs.speed * dt; const px = Math.floor(carry);
+  if (px) { rd.scrollTop += px; carry -= px; }
+  if (rd.scrollTop + rd.clientHeight >= rd.scrollHeight - 2 && !advancing && !R.appending) {
+    const last = R.secs[R.secs.length - 1];
+    if (prefs.continuous && last?.d.next) maybeAppend();  // the next chapter is on its way
+    else if (prefs.advance && R.data?.next) { advancing = true; goChapter(R.data.next.url); setTimeout(() => advancing = false, 1500); }
+    else return setAuto(false);
+  }
+  requestAnimationFrame(autoStep);
+}
+function setAuto(on) {
+  if (on && paged()) { toast("Auto-scroll is for long-strip mode"); return; }
+  const was = R.auto;
+  R.auto = on; lastT = 0; carry = 0;
+  $("#rauto").innerHTML = ic(on ? "pause" : "play"); $("#rauto").classList.toggle("on-accent", on);
+  const q = $("#rquick [data-q=auto]");
+  q.innerHTML = on ? ic("pause") + "Stop auto-scroll" : ic("play") + "Auto-scroll"; q.classList.toggle("on", on);
+  document.body.classList.toggle("autoscrolling", on);
+  if (was && !on) toast("Auto-scroll stopped");
+  if (on) { document.body.classList.add("chrome-off"); requestAnimationFrame(autoStep); }
+}
+$("#rauto").onclick = () => setAuto(!R.auto);
+
+// ================================================================ router
+// Going back to Search or Browse brings back the page as you left it (results, how far you'd scrolled and
+// loaded) instead of loading it again; other lists are rebuilt (they change as you read) at the same scroll spot.
+let prevHash = "", viewHash = "";
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";  // we put you back ourselves
+const STASH = new Map(), SCROLLS = {};
+const keepable = h => /^#\/(search\?q=|browse)/.test(h);
+function leaveView() {
+  if (!viewHash) return;
+  const y = scrollY;  // read it before the page empties out (that snaps the scroll to the top)
+  SCROLLS[viewHash] = y;
+  if (keepable(viewHash) && view.firstChild) {
+    const frag = document.createDocumentFragment(), top = document.createDocumentFragment();
+    while (view.firstChild) frag.appendChild(view.firstChild);
+    while (topEl.firstChild) top.appendChild(topEl.firstChild);
+    STASH.delete(viewHash);
+    STASH.set(viewHash, { frag, top, onclick: view.onclick, onchange: view.onchange, obs: views._obs, scroll: y, at: Date.now() });
+    views._obs = null;
+    while (STASH.size > 4) { const [k, v] = STASH.entries().next().value; v.obs?.disconnect(); STASH.delete(k); }
+  } else if (views._obs) { views._obs.disconnect(); views._obs = null; }
+}
+function showLogin(hasPassword) {
+  setTop("tachi");
+  view.innerHTML = hasPassword ? `<form class="login" id="login"><h3>Sign in to tachi</h3>
+      <p class="dim">Type the password you set on your computer with <code>tachi password</code>. You only do this once on each device.</p>
+      <input id="pw" type="password" autocomplete="current-password" placeholder="Password" required>
+      <button class="primary">Sign in</button><p class="err small" id="pwerr"></p></form>`
+    : `<div class="empty">This device isn't connected yet.<br><br>Open the link (or scan the QR code) that <code>manhwa phone</code> shows on your computer,
+      or set a password there with <code>tachi password</code> and reload this page.</div>`;
+  if (!hasPassword) return;
+  $("#pw").focus();
+  $("#login").onsubmit = async e => {
+    e.preventDefault();
+    const btn = e.target.querySelector("button"); btn.disabled = true; $("#pwerr").textContent = "";
+    try {
+      const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: $("#pw").value }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+      localStorage.setItem("tachi.key", j.key);
+      location.reload();
+    } catch (err) { $("#pwerr").textContent = err.message; btn.disabled = false; $("#pw").select(); }
+  };
+}
+async function route() {
+  closeSheets();
+  const hash = location.hash || "#/library";
+  const [path, qs] = hash.slice(2).split("?");
+  const q = new URLSearchParams(qs || "");
+  const from = prevHash;
+  if (path === "read") {
+    R.cameFromApp = !!prevHash && !prevHash.startsWith("#/read");
+    prevHash = hash;
+    const page = q.get("page");
+    return openReader(q.get("src"), q.get("manga"), q.get("ch"), q.get("resume") === "1", page != null ? parseFloat(page) : null);
+  }
+  prevHash = hash;
+  if (document.body.classList.contains("reading")) { saveProgress(); setAuto(false); document.body.classList.remove("reading"); document.title = "tachi"; }
+  const tab = { offline: "settings", downloads: "settings", manga: "", browse: "search" }[path] ?? path;
+  $$("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
+  if (hash !== viewHash) leaveView();
+  const kept = STASH.get(hash);
+  if (kept && hash !== viewHash && Date.now() - kept.at < 30 * 60e3) {  // back to a page you left: as it was
+    STASH.delete(hash);
+    viewHash = hash;
+    view.replaceChildren(kept.frag); topEl.replaceChildren(kept.top);
+    view.onclick = kept.onclick; view.onchange = kept.onchange; views._obs = kept.obs;
+    scrollTo(0, kept.scroll); requestAnimationFrame(() => scrollTo(0, kept.scroll));
+    return;
+  }
+  const comingBack = /^#\/(manga|read)/.test(from) && SCROLLS[hash] != null;
+  viewHash = hash;
+  view.onchange = null; view.onclick = null;
+  window.scrollTo(0, 0);
+  try {
+    await (views[path] || views.library)(q);
+    if (comingBack && viewHash === hash) { scrollTo(0, SCROLLS[hash]); requestAnimationFrame(() => scrollTo(0, SCROLLS[hash])); }
+  } catch (e) {
+    if (e.status === 401) return showLogin(e.password);
+    view.innerHTML = `<div class="empty err">${esc(e.message)}<br><br><button onclick="route()">Retry</button>${e.offline && SECURE ? ` <a href="#/downloads"><button>Downloads</button></a>` : ""}</div>`;
+  }
+}
+addEventListener("hashchange", route);
+// keep ?key= in the address bar: iOS saves the current URL on "Add to Home Screen",
+// and Home Screen apps don't share storage with Safari
+route();
+if (!/^(#\/library.*)?$/.test(location.hash)) loadHome().catch(() => {});  // fill the Updates badge
+document.addEventListener("visibilitychange", () => {  // coming back to the app: refresh the badge
+  if (!document.hidden && !document.body.classList.contains("reading")) loadHome().catch(() => {});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tachi reader</title>
+<style>
+  :root {
+    --bg: #1a1b1f; --panel: rgba(26,27,31,.97); --line: #2e3037; --ctl: #26282e;
+    --fg: #eceae4; --dim: #92949c; --accent: #f0c84b; --ph: #24262c;
+    --w: 760px; --gap: 0px;
+  }
+  [data-theme="oled"]  { --bg: #000; --panel: rgba(0,0,0,.94); --line: #1d1d1d; --ctl: #0b0b0b; --ph: #070707; }
+  [data-theme="sepia"] { --bg: #f1e7d0; --panel: rgba(236,225,199,.95); --line: #d3c4a2; --ctl: #e6d9bb;
+                         --fg: #3b2f1e; --dim: #7a6a50; --accent: #a0522d; --ph: #e8dcc0; }
+  [data-theme="light"] { --bg: #fafafa; --panel: rgba(255,255,255,.95); --line: #e2e2e2; --ctl: #f0f0f0;
+                         --fg: #1b1b1f; --dim: #6b6b72; --accent: #c2410c; --ph: #ededed; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 14px/1.4 ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif; }
+  button, select { font: inherit; color: var(--fg); background: var(--ctl); border: 1px solid var(--line);
+    border-radius: 7px; padding: 6px 10px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; }
+  button svg { width: 18px; height: 18px; }
+  button.on svg path:first-child { fill: currentColor; }
+  #auto.on svg path { fill: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button:hover:not(:disabled), select:hover { border-color: var(--accent); }
+  button:disabled { opacity: .35; cursor: default; }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  select { max-width: 38vw; }
+
+  #bar { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; align-items: center; gap: 8px;
+    padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line);
+    transition: transform .2s ease; }
+  #bar.hidden { transform: translateY(-100%); }
+  #title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #title b { font-weight: 600; }
+  #title span { color: var(--dim); margin-left: 8px; }
+  #progress { position: fixed; top: 0; left: 0; height: 2px; background: var(--accent); z-index: 11; width: 0; }
+
+  #settings { position: fixed; top: 56px; right: 14px; z-index: 12; width: 280px; padding: 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    display: none; }
+  #settings.open { display: block; }
+  #settings h3 { margin: 0 0 10px; font-size: 14px; font-weight: 650; color: var(--fg); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0; }
+  .row label { color: var(--dim); }
+  .row input[type=range] { width: 140px; accent-color: var(--accent); }
+  .themes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 4px; }
+  .themes button { height: 34px; padding: 0; position: relative; }
+  .themes button[data-t="dark"]  { background: #1a1b1f; }
+  .themes button[data-t="oled"]  { background: #000; }
+  .themes button[data-t="sepia"] { background: #f1e7d0; }
+  .themes button[data-t="light"] { background: #fafafa; }
+  .themes input { width: 100%; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer; }
+  .hint { color: var(--dim); font-size: 12px; margin-top: 8px; }
+
+  main { width: min(var(--w), 100%); margin: 0 auto; padding-top: 52px; }
+  .page { display: block; width: 100%; min-height: 40vh; background: var(--ph); margin-bottom: var(--gap); }
+  .page.loaded { min-height: 0; background: none; }
+  .failed { display: flex; align-items: center; justify-content: center; gap: 10px; height: 30vh;
+    color: var(--dim); border: 1px dashed var(--line); margin: 4px 0; }
+
+  .end { text-align: center; padding: 56px 16px 120px; color: var(--dim); }
+  .end h2 { color: var(--fg); font-weight: 600; margin: 0 0 6px; }
+  .end .go { margin-top: 18px; padding: 12px 22px; background: var(--accent); color: #1f1a05; border: none; font-weight: 600; }
+  .status { text-align: center; color: var(--dim); padding: 30vh 16px; }
+  .status.err { color: #e5634f; }
+  kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header id="bar">
+  <button id="prev" title="Previous chapter (Left arrow)" aria-label="Previous chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+  <div id="title"><b></b><span></span></div>
+  <select id="chapters" aria-label="Chapter"></select>
+  <button id="lib" title="Add to library" aria-label="Add to library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></svg></button>
+  <button id="auto" title="Auto-scroll (A)" aria-label="Auto-scroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+  <button id="gear" title="Reader settings (S)">Aa</button>
+  <button id="next" title="Next chapter (Right arrow)" aria-label="Next chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+</header>
+
+<aside id="settings" aria-label="Reader settings">
+  <h3>Theme</h3>
+  <div class="themes">
+    <button data-t="dark" title="Graphite"></button>
+    <button data-t="oled" title="Pure black (OLED)"></button>
+    <button data-t="sepia" title="Sepia"></button>
+    <button data-t="light" title="Light"></button>
+    <input id="custom" type="color" title="Custom background">
+  </div>
+  <div class="row"><label for="width">Page width</label><input id="width" type="range" min="360" max="1400" step="20"></div>
+  <div class="row"><label for="gap">Page gap</label><input id="gap" type="range" min="0" max="48" step="4"></div>
+  <div class="row"><label for="speed">Auto-scroll speed</label><input id="speed" type="range" min="20" max="600" step="10"></div>
+  <div class="row"><label for="advance">Auto-advance chapters</label><input id="advance" type="checkbox"></div>
+  <div class="hint" id="trackhint"></div>
+  <div class="hint"><kbd>[</kbd> <kbd>]</kbd> or arrow keys change chapter. <kbd>A</kbd> auto-scroll, <kbd>S</kbd> settings, <kbd>space</kbd> next screen.</div>
+</aside>
+
+<main id="main"><div class="status">Loading…</div></main>
+
+<script>
+const $ = s => document.querySelector(s);
+const main = $("#main"), bar = $("#bar"), sel = $("#chapters"), root = document.documentElement;
+let state, current = null;
+
+// ---------------------------------------------------------------- settings
+const prefs = Object.assign({ theme: "dark", custom: "#1b2333", width: 760, gap: 0, speed: 120, advance: true },
+  JSON.parse(localStorage.getItem("tachi.prefs") || "{}"));
+const savePrefs = () => localStorage.setItem("tachi.prefs", JSON.stringify(prefs));
+
+function applyPrefs() {
+  root.dataset.theme = prefs.theme === "custom" ? "dark" : prefs.theme;
+  root.style.setProperty("--bg", prefs.theme === "custom" ? prefs.custom : "");
+  root.style.setProperty("--w", prefs.width + "px");
+  root.style.setProperty("--gap", prefs.gap + "px");
+  document.querySelectorAll(".themes button").forEach(b => b.classList.toggle("on", b.dataset.t === prefs.theme));
+  $("#custom").value = prefs.custom;
+  $("#width").value = prefs.width; $("#gap").value = prefs.gap; $("#speed").value = prefs.speed;
+  $("#advance").checked = prefs.advance;
+}
+document.querySelectorAll(".themes button").forEach(b => b.onclick = () => { prefs.theme = b.dataset.t; savePrefs(); applyPrefs(); });
+$("#custom").oninput = e => { prefs.theme = "custom"; prefs.custom = e.target.value; savePrefs(); applyPrefs(); };
+for (const k of ["width", "gap", "speed"]) $("#" + k).oninput = e => { prefs[k] = +e.target.value; savePrefs(); applyPrefs(); };
+$("#advance").onchange = e => { prefs.advance = e.target.checked; savePrefs(); };
+$("#gear").onclick = () => $("#settings").classList.toggle("open");
+applyPrefs();
+
+// ------------------------------------------------------------- auto-scroll
+let autoOn = false, lastT = 0, carry = 0;
+function autoStep(t) {
+  if (!autoOn) return;
+  const dt = lastT ? (t - lastT) / 1000 : 0;
+  lastT = t;
+  carry += prefs.speed * dt;
+  const px = Math.floor(carry);
+  if (px) { scrollBy(0, px); carry -= px; }
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  if (atEnd && !loading) {
+    if (prefs.advance && current?.next != null) { load(current.next); }
+    else { setAuto(false); return; }
+  }
+  requestAnimationFrame(autoStep);
+}
+function setAuto(on) {
+  autoOn = on; lastT = 0; carry = 0;
+  $("#auto").classList.toggle("on", on); $("#auto").innerHTML = on ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13" stroke-width="3"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+  if (on) requestAnimationFrame(autoStep);
+}
+$("#auto").onclick = () => setAuto(!autoOn);
+
+// ------------------------------------------------------------------- data
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function setLib(on) {
+  
+  $("#lib").classList.toggle("on", on);
+  $("#lib").title = on ? "In your library (click to remove)" : "Add to library";
+}
+$("#lib").onclick = async () => {
+  try { setLib((await api("/api/library", { method: "POST", headers: { "X-Tachi": "1" } })).inLibrary); }
+  catch (e) { alert(e.message); }
+};
+
+function pageImg(src, n) {
+  const img = new Image();
+  img.className = "page"; img.loading = n < 3 ? "eager" : "lazy"; img.decoding = "async";
+  img.alt = `Page ${n + 1}`;
+  let tries = 0;
+  img.onload = () => img.classList.add("loaded");
+  img.onerror = () => {
+    if (tries++ < 2) { setTimeout(() => img.src = src + "?r=" + tries, 800 * tries); return; }
+    const box = document.createElement("div");
+    box.className = "failed";
+    box.innerHTML = `Page ${n + 1} failed to load <button>Retry</button>`;
+    box.querySelector("button").onclick = () => { tries = 0; box.replaceWith(img); img.src = src + "?r=" + Date.now(); };
+    img.replaceWith(box);
+  };
+  img.src = src;
+  return img;
+}
+
+let loading = false;
+async function load(i) {
+  main.innerHTML = `<div class="status">Loading ${esc(state.chapters[i])}…</div>`;
+  window.scrollTo(0, 0);
+  loading = true;
+  try {
+    current = await api(`/api/chapter/${i}`);
+  } catch (e) {
+    loading = false;
+    setAuto(false);
+    main.innerHTML = `<div class="status err">Couldn't load this chapter: ${esc(e.message)}<br><br><button onclick="load(${i})">Retry</button></div>`;
+    return;
+  }
+  main.innerHTML = "";
+  if (!current.pages.length) main.innerHTML = `<div class="status err">No pages found for this chapter.</div>`;
+  current.pages.forEach((src, n) => main.appendChild(pageImg(src, n)));
+
+  const end = document.createElement("div");
+  end.className = "end";
+  end.innerHTML = current.next !== null
+    ? `<h2>End of ${esc(current.name)}</h2>Next: ${esc(state.chapters[current.next])}<br><button class="go">Next chapter</button>`
+    : `<h2>You're caught up</h2>That was the latest chapter.`;
+  const btn = end.querySelector("button");
+  if (btn) btn.onclick = () => load(current.next);
+  main.appendChild(end);
+
+  sel.value = i;
+  $("#title span").textContent = current.name;
+  document.title = `${current.name} · ${state.title}`;
+  $("#prev").disabled = current.prev === null;
+  $("#next").disabled = current.next === null;
+  history.replaceState(null, "", `?start=${i}`);
+  loading = false;
+}
+
+// ------------------------------------------------------------- navigation
+let lastY = 0;
+addEventListener("scroll", () => {
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  $("#progress").style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+  if (!autoOn) bar.classList.toggle("hidden", y > lastY && y > 120 && !$("#settings").classList.contains("open"));
+  lastY = y;
+}, { passive: true });
+
+addEventListener("keydown", e => {
+  if (["SELECT", "INPUT"].includes(e.target.tagName) || !current) return;
+  if ((e.key === "ArrowRight" || e.key === "]") && current.next !== null) load(current.next);
+  if ((e.key === "ArrowLeft" || e.key === "[") && current.prev !== null) load(current.prev);
+  if (e.key === "a" || e.key === "A") setAuto(!autoOn);
+  if (e.key === "s" || e.key === "S") $("#settings").classList.toggle("open");
+  if (e.key === "Escape") $("#settings").classList.remove("open");
+  if (e.key === " " && !e.shiftKey) { e.preventDefault(); scrollBy({ top: innerHeight * .85, behavior: "smooth" }); }
+});
+$("#prev").onclick = () => current?.prev !== null && load(current.prev);
+$("#next").onclick = () => current?.next !== null && load(current.next);
+sel.onchange = () => load(+sel.value);
+
+(async () => {
+  const start = new URLSearchParams(location.search).get("start");
+  state = await api(`/api/state`);
+  $("#title b").textContent = state.title;
+  $("#title b").title = `${state.title} — ${state.source}`;
+  setLib(state.inLibrary);
+  $("#trackhint").textContent = state.tracking.length
+    ? `Progress syncs to ${state.tracking.join(" & ")} as you read.`
+    : "Link a tracker with `tachi track link` to sync progress.";
+  state.chapters.forEach((name, i) => sel.add(new Option(name, i)));
+  load(start !== null ? +start : state.chapters.length - 1);
+})().catch(e => main.innerHTML = `<div class="status err">${esc(e.message)}</div>`);
+</script>
+</body>
+</html>

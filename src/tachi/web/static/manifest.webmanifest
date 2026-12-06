@@ -1,0 +1,13 @@
+{
+  "name": "tachi",
+  "short_name": "tachi",
+  "description": "Read manga and manhwa from hundreds of sources, synced with your computer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1b1f",
+  "theme_color": "#1a1b1f",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
