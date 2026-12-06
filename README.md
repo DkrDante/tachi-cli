@@ -73,7 +73,13 @@ manhwa              # starts tachi in the background if needed, then opens the a
 | `manhwa phone` | prints a link and QR code for your phone |
 | `manhwa status`, `stop`, `restart`, `log` | manage the background server |
 | `manhwa autostart on` | macOS: keep tachi running whenever you're logged in |
+| `manhwa check` | refresh the source list and test every source now |
 | `manhwa solo leveling`, `manhwa updates`, ... | anything else goes to the `tachi` CLI |
+
+**It keeps itself up to date.** Once a week, `manhwa` refreshes the source list from keiyoushi (new sites,
+sites that moved domain) and runs `tachi doctor` on every source, in the background, so the app still opens
+straight away. The running server switches to the new list by itself, and the next `manhwa` tells you how the
+check went. Change how often with `tachi config --auto-check-days N` (0 turns it off). The refresh needs git.
 
 <table>
 <tr>

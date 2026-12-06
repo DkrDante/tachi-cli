@@ -381,13 +381,16 @@ def update_sources():
 @click.option("--port", type=int, help="Fixed reader port (0 = random).")
 @click.option("--auto-backup-hours", type=int, help="Hours between automatic backups (0 = off).")
 @click.option("--auto-backup-keep", type=int, help="How many automatic backups to keep.")
-def config(default_sources, lang, nsfw, port, auto_backup_hours, auto_backup_keep):
+@click.option("--auto-check-days", type=int, help="Days between manhwa's source refresh and check (0 = off).")
+def config(default_sources, lang, nsfw, port, auto_backup_hours, auto_backup_keep, auto_check_days):
     """Show or change settings."""
     cfg = load_config()
     if auto_backup_hours is not None:
         cfg["auto_backup_hours"] = auto_backup_hours
     if auto_backup_keep is not None:
         cfg["auto_backup_keep"] = auto_backup_keep
+    if auto_check_days is not None:
+        cfg["auto_check_days"] = auto_check_days
     if default_sources:
         cfg["default_sources"] = [s.strip() for s in default_sources.split(",") if s.strip()]
     if lang:
@@ -396,7 +399,7 @@ def config(default_sources, lang, nsfw, port, auto_backup_hours, auto_backup_kee
         cfg["show_nsfw"] = nsfw
     if port is not None:
         cfg["reader_port"] = port
-    if any(v is not None for v in (default_sources, lang, nsfw, port, auto_backup_hours, auto_backup_keep)):
+    if any(v is not None for v in (default_sources, lang, nsfw, port, auto_backup_hours, auto_backup_keep, auto_check_days)):
         save_config(cfg)
     for k, v in cfg.items():
         console.print(f"[cyan]{k}[/] = {v}")

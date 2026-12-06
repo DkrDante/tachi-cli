@@ -7,6 +7,7 @@ background and opens the app.
     manhwa stop       stop the background server
     manhwa restart    restart it (e.g. after updating tachi)
     manhwa log        show the server log
+    manhwa check      refresh the source list and test every source now (it also runs by itself weekly)
     manhwa autostart on|off   start the server automatically when you log in (macOS)
     manhwa <anything else>    passed to the tachi CLI, e.g. `manhwa solo leveling`, `manhwa updates`
 """
@@ -167,6 +168,20 @@ def autostart(on: bool) -> None:
     print(f"Autostart on: tachi now runs in the background whenever you're logged in ({PLIST}).")
 
 
+def weekly_check() -> None:
+    """Every few days (config `auto_check_days`, default 7) refresh the source list and test the
+    sources, in the background. Shows the result of the last one once it has finished."""
+    from . import maintenance
+    try:
+        line = maintenance.take_unseen_summary()
+        if line:
+            print(line + " Details: tachi doctor, or " + str(maintenance.log_path()))
+        if maintenance.due() and maintenance.start_background():
+            print("Running the weekly check in the background: refreshing the source list and testing sources.")
+    except Exception as e:  # noqa: BLE001 - never stand between you and the app
+        print(f"(weekly check skipped: {e})", file=sys.stderr)
+
+
 def main(argv: list[str] | None = None) -> None:
     args = sys.argv[1:] if argv is None else argv
     cmd = args[0] if args else "open"
@@ -179,6 +194,7 @@ def main(argv: list[str] | None = None) -> None:
             print(f"Opened {local.split('?')[0]} in your browser.")
         if lan:
             print(f"Phone: {lan[0]}   (`manhwa phone` for a QR code)")
+        weekly_check()
     elif cmd == "phone":
         if start(quiet=True):
             phone()
@@ -195,6 +211,12 @@ def main(argv: list[str] | None = None) -> None:
         stop()
         if start():
             print("Restarted.")
+    elif cmd == "check":
+        from . import maintenance
+        if maintenance.running():
+            print("A check is already running in the background. Follow it with: tail -f " + str(maintenance.log_path()))
+        else:
+            maintenance.run()
     elif cmd == "log":
         f = _log_file()
         print(f.read_text(errors="replace")[-6000:] if f.exists() else "No log yet.")

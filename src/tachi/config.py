@@ -18,6 +18,7 @@ DEFAULT_CONFIG = {
     "auto_backup_hours": 24,  # 0 disables automatic backups
     "auto_backup_keep": 7,
     "auto_update_hours": 6,  # tachi serve checks the library for new chapters this often (0 = off)
+    "auto_check_days": 7,  # manhwa refreshes the source list and tests sources this often (0 = off)
 }
 
 

@@ -28,8 +28,19 @@ def registry_path() -> Path:
     return user if user.exists() else BUNDLED
 
 
-@lru_cache(maxsize=1)
 def all_sources() -> dict[str, Source]:
+    """Every source, built once per version of the source list: when the weekly check (or
+    `tachi update-sources`) writes a new list, a running server picks it up on its next request."""
+    path = registry_path()
+    try:
+        mtime = path.stat().st_mtime
+    except OSError:
+        mtime = 0.0
+    return _build(str(path), mtime)
+
+
+@lru_cache(maxsize=1)
+def _build(path: str, mtime: float) -> dict[str, Source]:
     out: dict[str, Source] = {}
     for cls in [AsuraScans, *CUSTOM_EN, Webtoons]:  # hand-written English sources
         src = cls()
@@ -37,7 +48,7 @@ def all_sources() -> dict[str, Source]:
     for lang in MANGADEX_LANGS:
         sid = "mangadex" if lang == "en" else f"mangadex-{lang}"
         out[sid] = MangaDex({"id": sid, "name": f"MangaDex ({lang})", "lang": lang})
-    for meta in json.loads(registry_path().read_text()):
+    for meta in json.loads(Path(path).read_text()):
         cls = THEMES.get(meta["theme"])
         if cls and meta["id"] not in out:
             out[meta["id"]] = cls(meta)
