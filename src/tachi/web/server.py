@@ -407,7 +407,7 @@ def make_handler(app: App, key: str):
                                 "total": len(known), "left": _chapters_left(known, by_url.get(e["url"]))})
                 left = {e["url"]: e["left"] for e in lib}
                 hist = [{**{k: v for k, v in h.items() if k != "read"}, "left": left.get(h["manga_url"]),
-                         "done": entry_done(h)} for h in full]
+                         "done": entry_done(h), "readCount": len(h.get("read") or [])} for h in full]
                 return self._json({
                     "library": lib, "history": hist, "httpsPort": app.https_port,
                     "defaultSources": cfg["default_sources"],
